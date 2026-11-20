@@ -27,7 +27,7 @@
 
 
 import re
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 import pyramid.request
 import sqlalchemy.orm.query
@@ -67,10 +67,13 @@ class FullTextSearchView:
 
     @staticmethod
     @CACHE_REGION.cache_on_arguments()
-    def _get_interface_id(interface: str) -> int | None:
+    def _get_interface_ids(interface: str) -> tuple[int, ...]:
+        """Get the IDs of all the interfaces with the given name (the name is not unique)."""
         assert DBSession is not None
 
-        return cast("int | None", DBSession.query(Interface.id).filter_by(name=interface).scalar())
+        return tuple(
+            interface_id for (interface_id,) in DBSession.query(Interface.id).filter_by(name=interface).all()
+        )
 
     def _get_user_filter(self) -> ColumnElement[bool]:
         """Get the filter on the entries visible by the current user."""
@@ -88,12 +91,12 @@ class FullTextSearchView:
     def _get_interface_filter(self) -> ColumnElement[bool]:
         """Get the filter on the interface requested by the user."""
         if "interface" in self.request.params:
-            interface_id = self._get_interface_id(self.request.params["interface"])
-            if interface_id is None:
+            interface_ids = self._get_interface_ids(self.request.params["interface"])
+            if not interface_ids:
                 raise HTTPBadRequest(detail="unknown interface")
             return or_(
                 FullTextSearch.interface_id.is_(None),
-                FullTextSearch.interface_id == interface_id,
+                FullTextSearch.interface_id.in_(interface_ids),
             )
         interface_filter: ColumnElement[bool] = FullTextSearch.interface_id.is_(None)
         return interface_filter
