@@ -74,3 +74,7 @@ ENV VISIBLE_ENTRY_POINT=/ \
     OTHER_LOG_LEVEL=WARNING \
     DEVELOPMENT=0 \
     LOG_TYPE=console
+
+# Run as the www-data user instead of root (Trivy DS-0002), the geomapfish image
+# adds www-data to the root group and /etc/static-ngeo is group-writable
+USER www-data

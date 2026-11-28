@@ -290,3 +290,6 @@ WORKDIR /opt/c2cgeoportal
 # For mypy
 RUN touch "$(echo /venv/lib/python3.*/site-packages/)/zope/__init__.py" \
     && touch "$(echo /venv/lib/python3.*/site-packages/)/c2c/__init__.py"
+
+# Run as the www-data user instead of root (Trivy DS-0002)
+USER www-data

@@ -74,3 +74,8 @@ VOLUME /etc/geomapfish \
     /usr/local/tomcat/webapps/ROOT/print-apps \
     /etc/haproxy_dev \
     /etc/haproxy
+
+# Run as the www-data user instead of root (Trivy DS-0002), the config image
+# adds www-data to the root group and the configuration directories are
+# group-writable
+USER www-data

@@ -1,6 +1,19 @@
 This file includes migration steps for each release of c2cgeoportal.
 
 ==============
+Version 2.11.0
+==============
+
+Breaking changes
+================
+
+1. The runtime images now run as the `www-data` user instead of root
+   (Trivy DS-0002): `geomapfish-qgisserver` and the application image generated
+   by the scaffolds. The `geomapfish`, `geomapfish-tools` and
+   `geomapfish-config` images are unchanged; `geomapfish-config` already runs as
+   `www-data` via the Kubernetes `securityContext` of the deployments.
+
+==============
 Version 2.10.0
 ==============
 

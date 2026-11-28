@@ -1,0 +1,32 @@
+misconfigurations:
+  # Images used only to generate the documentation or in the tests, not
+  # published and not running in production, they keep running as root
+  - id: DS-0002
+    statement: Test and documentation generation image, not a published runtime image
+    paths:
+      - admin/Dockerfile
+      - doc/Dockerfile
+      - docker/test-db/Dockerfile
+      - docker/test-mapserver/Dockerfile
+
+  # Images used only in the tests, not
+  # published and not running in production, they keep running as root
+  - id: DS-0031
+    statement: Default password of a local test database image, not a real secret
+    paths:
+      - docker/test-db/Dockerfile
+
+  # The config container is only user as base image and the following build steps needs
+  # to be root
+  - id: DS-0002
+    statement: The container runs as www-data via the Kubernetes security context of the deployment
+    paths:
+      - docker/config/Dockerfile
+
+secrets:
+  # Self-signed certificate for localhost used only by the haproxy_dev local
+  # development configuration, a placeholder and not a real secret
+  - id: private-key
+    statement: Throwaway self-signed localhost development certificate, not a real secret
+    paths:
+      - docker/config/haproxy_dev/localhost.pem
