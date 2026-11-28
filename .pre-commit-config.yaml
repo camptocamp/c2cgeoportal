@@ -39,7 +39,7 @@ repos:
             |\.github/publish/.*
           )$
         additional_dependencies:
-          - poetry==1.6.1 # pypi
+          - poetry==2.4.1 # pypi
       - id: poetry-lock
         exclude: |-
           (?x)^(
@@ -47,7 +47,7 @@ repos:
             |\.github/publish/.*
           )$
         additional_dependencies:
-          - poetry==1.6.1 # pypi
+          - poetry==2.4.1 # pypi
       - id: uv-lock
         additional_dependencies:
           - uv==0.13.7 # pypi
