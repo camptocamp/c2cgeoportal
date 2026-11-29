@@ -35,7 +35,6 @@ import subprocess
 import sys
 
 import requests
-import security_md
 import yaml
 
 parser = argparse.ArgumentParser(description="Get and upgrade the minor version.")
@@ -103,7 +102,10 @@ if args.full:
     print(full)
     sys.exit(0)
 
+# Imported only here, the simple version queries above must run on runners
+# (QGIS build, ci/test-app) that do not install the CI requirements.
 import c2cciutils
+import security_md
 import tag_publish.configuration
 
 latest = False
