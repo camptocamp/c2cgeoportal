@@ -137,8 +137,7 @@ class PCreateCommand:
 
         for scaffold_name in self.args.scaffold_names:
             # Needed to be backward compatible for the `test-upgrade init` command
-            if scaffold_name.startswith("c2cgeoportal_"):
-                scaffold_name = scaffold_name[len("c2cgeoportal_") :]
+            scaffold_name = scaffold_name.removeprefix("c2cgeoportal_")
             self.out(f"Rendering scaffold: {scaffold_name}")
             cookiecutter(
                 template=os.path.join(SCAFFOLDS_DIR, scaffold_name),
