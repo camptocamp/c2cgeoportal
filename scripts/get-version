@@ -35,6 +35,7 @@ import subprocess
 import sys
 
 import requests
+import security_md
 import yaml
 
 parser = argparse.ArgumentParser(description="Get and upgrade the minor version.")
@@ -119,7 +120,7 @@ if (
     security_response.ok
     and docker_config.get("latest", tag_publish.configuration.DOCKER_LATEST_DEFAULT) is True
 ):
-    security = c2cciutils.security.Security(security_response.text)
+    security = security_md.Security(security_response.text)
     version_index = security.headers.index("Version")
     latest = security.data[-1][version_index] == major_version
 
