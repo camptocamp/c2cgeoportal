@@ -1,6 +1,11 @@
 ARG VERSION
 
 FROM ghcr.io/camptocamp/qgis-server:${VERSION} AS base-all
+
+# The camptocamp/qgis-server image runs as www-data, the build needs root again
+# hadolint ignore=DL3002
+USER root
+
 LABEL org.opencontainers.image.authors="Camptocamp <info@camptocamp.com>"
 
 # Fail on error on pipe, see: https://github.com/hadolint/hadolint/wiki/DL4006.
