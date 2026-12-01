@@ -722,22 +722,21 @@ class Theme:
                 errors |= gp_errors
                 if group_theme is not None:
                     children.append(group_theme)
-            elif self._layer_included(tree_item):
-                if tree_item.name in layers:
-                    layers_name.append(tree_item.name)
-                    if isinstance(tree_item, main.LayerWMS):
-                        wms_layers.extend(tree_item.layer.split(","))
+            elif self._layer_included(tree_item) and tree_item.name in layers:
+                layers_name.append(tree_item.name)
+                if isinstance(tree_item, main.LayerWMS):
+                    wms_layers.extend(tree_item.layer.split(","))
 
-                    layer_theme, l_errors = await self._layer(tree_item, mixed=mixed, time_=time_, dim=dim)
-                    errors |= l_errors
-                    if layer_theme is not None:
-                        if depth < min_levels:
-                            errors.add(
-                                f"The Layer '{path + '/' + tree_item.name}' is under indented "
-                                f"({depth:d}/{min_levels:d}).",
-                            )
-                        else:
-                            children.append(layer_theme)
+                layer_theme, l_errors = await self._layer(tree_item, mixed=mixed, time_=time_, dim=dim)
+                errors |= l_errors
+                if layer_theme is not None:
+                    if depth < min_levels:
+                        errors.add(
+                            f"The Layer '{path + '/' + tree_item.name}' is under indented "
+                            f"({depth:d}/{min_levels:d}).",
+                        )
+                    else:
+                        children.append(layer_theme)
 
         if children:
             group_theme = {
