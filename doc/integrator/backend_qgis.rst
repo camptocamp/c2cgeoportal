@@ -236,15 +236,48 @@ the actual WMS layer name as exposed by the QGIS server must be used in this con
 Landing page
 ============
 
-`The QGIS documentation <https://docs.qgis.org/latest/en/docs/server_manual/services.html#qgis-server-catalog>`_.
+`The QGIS Server catalog documentation
+<https://docs.qgis.org/latest/en/docs/server_manual/catalog.html>`_, the related environment
+variables are listed in `the configuration documentation
+<https://docs.qgis.org/latest/en/docs/server_manual/config.html>`_.
 
-To have the landing page you should:
+To have the landing page behind the map server proxy you should:
 
-- Don't define the ``QGIS_PROJECT_FILE`` environment variable (the map should be defined in the OGC server,
-  in the ``MAP`` attribute of the query string).
-- Define the ``QGIS_SERVER_LANDING_PAGE_PROJECTS_DIRECTORIES`` or the
+- Don't define the ``QGIS_PROJECT_FILE`` environment variable, the project should be defined in the
+  URL of the OGC server, e.-g. ``config://qgisserver?map=<project_file>``, see the section
+  `Access Restriction on QGIS OGC server`_.
+- Define the ``QGIS_SERVER_LANDING_PAGE_PROJECTS_DIRECTORIES`` (forwarded by the scaffolded
+  ``docker-compose-lib.yaml`` and set to ``/etc/qgisserver/`` in the ``env.default`` file) or the
   ``QGIS_SERVER_LANDING_PAGE_PROJECTS_PG_CONNECTIONS`` environment variable.
-- Create a new OGC server with a name e.g. ``qgis`` and no ``MAP`` in the query string.
-- Define the ``QGIS_SERVER_LANDING_PAGE_PREFIX`` to, in our example, ``/mapserv_proxy/qgis``.
+- Define the ``QGIS_SERVER_LANDING_PAGE_PREFIX`` (without ending slash) to the proxy path of the
+  OGC server, in our example ``/mapserv_proxy/qgis_edit``.
+- As the ``QGIS_SERVER_LANDING_PAGE_PREFIX`` and the
+  ``QGIS_SERVER_LANDING_PAGE_PROJECTS_PG_CONNECTIONS`` variables are not forwarded by the
+  scaffolded ``docker-compose-lib.yaml``, define them in the ``environment`` of the
+  ``qgisserver`` service of your project ``docker-compose.yaml`` file:
 
-Then open the landing page in your browser with ``https://<host>/mapserv_proxy/qgis/``.
+.. code:: yaml
+
+   services:
+     qgisserver:
+       environment:
+         - QGIS_SERVER_LANDING_PAGE_PREFIX=/mapserv_proxy/qgis_edit
+         # Or
+         - QGIS_SERVER_LANDING_PAGE_PROJECTS_PG_CONNECTIONS=...
+
+- Create an OGC server named as the last element of the prefix, e.-g. ``qgis_edit``, with the
+  *OGC API path forwarding* checkbox enabled, see :ref:`integrator_ogc_api`.
+- Set the ``HTTPS`` environment variable to ``on`` when the application is served in HTTPS, so that
+  QGIS Server builds https URLs in the landing page, see :ref:`integrator_ogc_api`.
+
+Then you can open the OGC API landing page in your browser with
+``https://<host>/mapserv_proxy/qgis_edit/ogcapi``, as on the
+:demo:`Demo </mapserv_proxy/qgis_edit/ogcapi>`, with the other OGC API endpoints below the same path
+(``/collections``, ``/api``, …).
+
+.. note::
+
+   The catalog pages served by QGIS Server directly on the ``QGIS_SERVER_LANDING_PAGE_PREFIX`` path,
+   e.-g. ``/mapserv_proxy/qgis_edit/`` or ``/mapserv_proxy/qgis_edit/index.json``, are not reachable
+   through the map server proxy, the proxy has no matching route and answers with a 404, see
+   https://github.com/camptocamp/c2cgeoportal/pull/12995.
