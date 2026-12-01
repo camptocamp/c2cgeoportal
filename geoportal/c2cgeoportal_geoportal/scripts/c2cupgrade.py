@@ -74,7 +74,10 @@ def fix_style() -> None:
     if os.path.isfile(config):
         print("Run pre-commit to fix the style.")
         sys.stdout.flush()
-        subprocess.run(["pre-commit", "run", "--all-files", "--config", config])
+        subprocess.run(
+            ["pre-commit", "run", "--all-files", "--config", config],
+            check=False,  # Some files may not be parsable by the formatters
+        )
 
 
 def main() -> None:
