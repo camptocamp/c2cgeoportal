@@ -836,7 +836,9 @@ Parameters
 * ``application``: Application identifier.
 * ``permalink``: The current map permalink URL.
 * ``email``: User email address.
-* ``email_optional``: Email address to send a notification to (optional).
+* ``email_optional``: Email address to send an acknowledgment to (optional),
+  the administrators listed in the ``feedback.email_to`` configuration are
+  always notified of the new feedback.
 * ``feedback``: The feedback text.
 
 Result
