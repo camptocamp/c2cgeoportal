@@ -29,6 +29,9 @@ The detailed commands are in `doc/developer/build_release.rst`.
   - Pull the Transifex branch resources
     (`tx pull --source --branch=<version> --force --resources=...` and the translations).
   - Verify that the change log creation is working (`ci/changelog`).
+- In the `gh-pages` branch root `index.html`, add a `Version <version>` link to the version list
+  (before `Version master`) and push directly to `gh-pages`; the documentation itself is published
+  under `<version>/` on this branch by `ci/publish-documentation`.
 - The branch protection is automatically applied by the repository rulesets, they match the
   `refs/heads/[0-9].[0-9]` and `refs/heads/[0-9].[0-9][0-9]` branches.
 - In `ngeo`, create the `<version>` branch from `ngeo` `master` and open a `start-<version + 1>` pull
