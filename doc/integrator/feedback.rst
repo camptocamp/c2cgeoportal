@@ -19,6 +19,8 @@ The configuration in ``vars.yaml`` looks like this:
         # Used to send a feedback notification email
         email_from: info@camptocamp.com
         email_subject: Feedback - Map viewer
+        email_to:
+            - admin@example.com
         email_body: |
             This is an automated email. A new feedback has been inserted in the database.
 
@@ -44,8 +46,10 @@ The service exposes a ``POST /feedback`` endpoint. The frontend can access it
 through the ``feedbackUrl`` route entrypoint, configured in
 ``interfaces_config.default.routes.feedbackUrl`` in the ``vars.yaml`` file.
 
-When a user provides an email address in the ``email_optional`` field, a
-notification email is sent to that address using the configured SMTP server.
+On every new feedback, a notification email is sent to all the addresses
+configured in ``feedback.email_to`` using the configured SMTP server.
+In addition, when a user provides an email address in the ``email_optional``
+field, an acknowledgment email is sent to that address.
 
 If the SMTP host ends with a colon (`:`) followed by a number, and
 there is no port specified, that suffix will be stripped off and the
