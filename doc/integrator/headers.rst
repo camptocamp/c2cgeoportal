@@ -77,6 +77,13 @@ Notes::
   According the 'Access-Control-Allow-Origin' standard, when we specify a '*' the browser can read the
   content from all origins, but the browser will not send the credentials.
 
+OPTIONS requests
+----------------
+
+On the routes configured for CORS, the ``OPTIONS`` method is allowed (preflight and real requests) and the
+``Allow`` header listing the supported methods is exposed through ``Access-Control-Expose-Headers``, to let
+the OGC API Features clients discover with an ``OPTIONS`` request the CRUD operations supported by a
+collection.
 
 Global headers
 --------------
