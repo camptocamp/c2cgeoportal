@@ -120,4 +120,6 @@ waitress = "3.0.2"
 pre-commit = "4.6.2"
 prek = "0.5.9"
 # To be able to upgrade project from version <= 2.8
-c2cciutils = { version = "1.5.16", extras = ["checks"] }
+# c2cciutils < 1.5.19 depends on markdown-table, removed from PyPI
+# PATCH series pinned (~), requires Python >= 3.10, the tools images are built with Python 3.10
+c2cciutils = { version = "~1.5.19", extras = ["checks"], python = ">=3.10" }
