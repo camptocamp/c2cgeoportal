@@ -18,6 +18,19 @@ function pcreate {
         run /src pcreate --scaffold="$2" testgeomapfish ${PCREATE_ARGS}
 }
 
+# $1: project folder
+function format {
+    # Use the tools image of the branch as the upgrade of the old project versions is done with it
+    docker run --rm \
+        --volume="$1:/src/testgeomapfish" "ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}" \
+        run "$(id -u)" "$(id -g)" /src/testgeomapfish bash -c \
+        'mv ci/config.yaml ci/config.yaml_ || true;
+        c2cciutils-checks --fix --check=isort;
+        c2cciutils-checks --fix --check=black;
+        c2cciutils-checks --fix --check=prettier;
+        mv ci/config.yaml_ ci/config.yaml || true'
+}
+
 # $1: folder
 # $2: version
 function create {
@@ -177,8 +190,7 @@ if [ "$1" = "init" ]; then
     # shellcheck disable=SC2046
     rm --recursive --force $(find c2cgeoportal/scaffolds -name __pycache__)
     create-advance "${WORKSPACE}/ref" "${MAJOR_VERSION}"
-    cd "${WORKSPACE}/ref/testgeomapfish"
-    cd -
+    format "${WORKSPACE}/ref/testgeomapfish"
 
     create "${WORKSPACE}/v210" "${MAJOR_VERSION}"
     create-old "${WORKSPACE}/v290" 2.9.0.133
