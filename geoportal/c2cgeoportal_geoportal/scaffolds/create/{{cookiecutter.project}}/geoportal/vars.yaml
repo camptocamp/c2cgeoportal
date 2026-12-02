@@ -378,6 +378,7 @@ vars:
     print: *auth_header
     fulltextsearch: *auth_header
     mapserver: *auth_header
+    mapserver_ogcapi: *auth_header
     tinyows: *auth_header
     layers: *auth_header
     shortener: *auth_header
@@ -423,6 +424,7 @@ update_paths:
   - headers.print.headers
   - headers.fulltextsearch.headers
   - headers.mapserver.headers
+  - headers.mapserver_ogcapi.headers
   - headers.tinyows.headers
   - headers.layers.headers
   - headers.shortener.headers
