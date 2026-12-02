@@ -148,7 +148,11 @@ function upgrade {
     git clean -Xf
     find -type d -empty -delete
     cd -
-    diff --recursive --exclude=.git --exclude=locale ${WORKSPACE}/ref ${WORKSPACE}/v$1
+    # The upgrade formats the project with the pre-commit hooks pinned in its
+    # configuration, which are not the same tool versions as the tools image,
+    # so format both projects with the same tools before comparing them
+    format "${WORKSPACE}/v$1/testgeomapfish"
+    diff --recursive --exclude=.git --exclude=locale "${WORKSPACE}/ref" "${WORKSPACE}/v$1"
 }
 
 if [ "$1" = "init" ]
