@@ -72,7 +72,7 @@ from c2cgeoportal_geoportal.lib import (
 )
 from c2cgeoportal_geoportal.lib.cacheversion import version_cache_buster
 from c2cgeoportal_geoportal.lib.caching import get_region
-from c2cgeoportal_geoportal.lib.common_headers import Cache, set_common_headers
+from c2cgeoportal_geoportal.lib.common_headers import CORS_METHODS, Cache, set_common_headers
 from c2cgeoportal_geoportal.lib.i18n import available_locale_names
 from c2cgeoportal_geoportal.lib.metrics import (
     MemoryCacheSizeCollector,
@@ -593,11 +593,16 @@ class MapserverproxyRoutePredicate:
     phash = text
 
 
-def add_cors_route(config: pyramid.config.Configurator, pattern: str, service: str) -> None:
+def add_cors_route(
+    config: pyramid.config.Configurator,
+    pattern: str,
+    service: str,
+    allowed_methods: str | None = None,
+) -> None:
     """Add the OPTIONS route and view need for services supporting CORS."""
 
     def view(request: pyramid.request.Request) -> pyramid.response.Response:
-        return set_common_headers(request, service, Cache.PRIVATE_NO)
+        return set_common_headers(request, service, Cache.PRIVATE_NO, allowed_methods=allowed_methods)
 
     name = pattern + "_options"
     config.add_route(name, pattern, request_method="OPTIONS")
@@ -760,8 +765,18 @@ def includeme(config: pyramid.config.Configurator) -> None:
         request_method=("GET", "POST", "PUT", "DELETE", "PATCH"),
     )
     add_cors_route(config, "/mapserv_proxy", "mapserver")
-    add_cors_route(config, "/mapserv_proxy/{ogcserver}/ogcapi", "mapserver_ogcapi_mapserver")
-    add_cors_route(config, "/mapserv_proxy/{ogcserver}/ogcapi/*path", "mapserver_ogcapi_mapserver")
+    add_cors_route(
+        config,
+        "/mapserv_proxy/{ogcserver}/ogcapi",
+        "mapserver_ogcapi_mapserver",
+        CORS_METHODS,
+    )
+    add_cors_route(
+        config,
+        "/mapserv_proxy/{ogcserver}/ogcapi/*path",
+        "mapserver_ogcapi_mapserver",
+        CORS_METHODS,
+    )
 
     # Add route to the tinyows proxy
     config.add_route("tinyowsproxy", "/tinyows_proxy", pregenerator=C2CPregenerator(role=True))

@@ -47,13 +47,19 @@ class TestSetCorsHeaders(TestCase):
     SETTINGS = {"access_control_allow_origin": [ORIGIN1, ORIGIN2], "access_control_max_age": MAX_AGE}
 
     @staticmethod
-    def _do(method, headers, credentials=False, settings=SETTINGS):
+    def _do(method, headers, credentials=False, settings=SETTINGS, allowed_methods=None):
         request = DummyRequest({}, method=method, headers=headers)
         if settings is not None:
             request.registry.settings = {"headers": {"foo": settings}}
         else:
             request.registry.settings = {"headers": {}}
-        set_common_headers(request, "foo", Cache.PRIVATE_NO, credentials=credentials)
+        set_common_headers(
+            request,
+            "foo",
+            Cache.PRIVATE_NO,
+            credentials=credentials,
+            allowed_methods=allowed_methods,
+        )
 
         return dict(request.response.headers)
 
@@ -90,6 +96,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Origin": self.ORIGIN2,
             "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
             "Access-Control-Allow-Credentials": "true",
         }
 
@@ -100,7 +107,7 @@ class TestSetCorsHeaders(TestCase):
         # 4. If the list of exposed headers is not empty add one or more
         #    Access-Control-Expose-Headers headers, with as values the header
         #    field names given in the list of exposed headers.
-        # Not implemented
+        # Implemented with the "Allow" header, tested in all the CORS cases below
 
     def test_preflight(self) -> None:
         """Tests specified in http://www.w3.org/TR/cors/#resource-preflight-requests."""
@@ -122,12 +129,18 @@ class TestSetCorsHeaders(TestCase):
         }
 
         # 3. If there is no Access-Control-Request-Method header or if parsing
-        #    failed, do not set any additional headers and terminate this set
-        #    of steps. The request is outside the scope of this specification.
+        #    failed, this is not a preflight but a real request (an OPTIONS
+        #    request is used by the OGC API Features to get the Allow header),
+        #    it gets the normal CORS response headers.
         assert self._do("OPTIONS", {"Origin": self.ORIGIN1}) == {
             "Content-Length": "0",
             "Content-Type": "text/html; charset=UTF-8",
             "Vary": "Origin, Access-Control-Request-Headers, Access-Control-Request-Method",
+            "Access-Control-Allow-Origin": self.ORIGIN1,
+            "Access-Control-Max-Age": self.MAX_AGE,
+            "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
+            "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
         # 4. If there are no Access-Control-Request-Headers headers let header
@@ -139,6 +152,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
@@ -168,6 +182,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Credentials": "true",
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
@@ -197,8 +212,44 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
             "Access-Control-Allow-Headers": "X-Foo, X-Bar",
+            "Access-Control-Expose-Headers": "Allow",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
+
+    def test_allow(self) -> None:
+        """The Allow header is set on the OPTIONS requests of the configured services."""
+        # Preflight OPTIONS request
+        assert self._do(
+            "OPTIONS",
+            {"Origin": self.ORIGIN1, "Access-Control-Request-Method": "OPTIONS"},
+            allowed_methods=CORS_METHODS,
+        ) == {
+            "Content-Length": "0",
+            "Content-Type": "text/html; charset=UTF-8",
+            "Vary": "Origin, Access-Control-Request-Headers, Access-Control-Request-Method",
+            "Access-Control-Allow-Origin": self.ORIGIN1,
+            "Access-Control-Max-Age": self.MAX_AGE,
+            "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
+            "Allow": CORS_METHODS,
+            "Cache-Control": "max-age=" + self.MAX_AGE,
+        }
+
+        # Real OPTIONS request, the OGC API Features discovery of the supported operations
+        assert self._do("OPTIONS", {"Origin": self.ORIGIN1}, allowed_methods=CORS_METHODS) == {
+            "Content-Length": "0",
+            "Content-Type": "text/html; charset=UTF-8",
+            "Vary": "Origin, Access-Control-Request-Headers, Access-Control-Request-Method",
+            "Access-Control-Allow-Origin": self.ORIGIN1,
+            "Access-Control-Max-Age": self.MAX_AGE,
+            "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
+            "Allow": CORS_METHODS,
+            "Cache-Control": "max-age=" + self.MAX_AGE,
+        }
+
+        # No Allow header on the other methods
+        assert "Allow" not in self._do("GET", {"Origin": self.ORIGIN1}, allowed_methods=CORS_METHODS)
 
     def test_not_configured(self) -> None:
         # If the service is not configured, then no CORS head.
@@ -225,6 +276,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
             "Access-Control-Allow-Credentials": "true",
         }
 
@@ -238,6 +290,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
         }
 
         # 7. If the resource supports credentials add a single
@@ -257,6 +310,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
+            "Access-Control-Expose-Headers": "Allow",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
