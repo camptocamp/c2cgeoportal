@@ -1,4 +1,4 @@
-c2cciutils[checks]==1.7.5
+c2cciutils[checks]==1.5.19
 pre-commit==4.7.0
 setuptools==84.2.1
 tag-publish==1.4.1
