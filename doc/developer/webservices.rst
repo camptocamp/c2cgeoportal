@@ -92,6 +92,10 @@ The ``protocol`` can be ``WMS``, ``WMS/GetFeatureInfo``, ``WFS/GetFeature``,
 
 The ``uses`` is used by ``GeoGirafe``, not by ``ngeo``.
 
+The ``edit`` entry is present only if the ``Edit protocol`` of the OGC server is
+enabled in the administration. When it is set to ``Disable (Not editable)``, the
+``uses.edit`` is not published and the features of that OGC server are not editable.
+
 The ``urlWfs`` and ``wfsSupport`` are used by ``ngeo``, not by ``GeoGirafe`` (=> deprecated, will be removed in future version).
 
 The ``isSingleTile`` isn't used by any clients (=> deprecated, will be removed in future version).
