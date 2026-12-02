@@ -979,11 +979,7 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
                 # Required to be able to save a NULL value, otherwise the default value is used.
                 "missing": None,
                 "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
-                    _(
-                        "The protocol to use for the feature editing requests, if disabled the "
-                        "<code>uses.edit</code> is not published in the themes and the features are "
-                        "not editable. Not used by ngeo."
-                    ),
+                    _("The protocol to use for the feature editing requests. Not used by ngeo."),
                     _OGCSERVER_PROTOCOL_HELP,
                 ),
                 "widget": SelectWidget(
