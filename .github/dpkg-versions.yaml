@@ -4628,7 +4628,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libldap2: 2.6.10+dfsg-1ubuntu5
   ubuntu_26_04/liblerc4: 4.0.0+ds-5ubuntu2
   ubuntu_26_04/libllhttp9.3: 9.3.3~really9.3.0+~cs12.11.8-3build1
-  ubuntu_26_04/libllvm21: 1:21.1.8-6ubuntu1
+  ubuntu_26_04/libllvm22: 1:22.1.2-1ubuntu1
   ubuntu_26_04/liblmdb0: 0.9.31-1build2
   ubuntu_26_04/liblsan0: 16-20260322-1ubuntu1
   ubuntu_26_04/liblz4-1: 1.10.0-8
@@ -4751,6 +4751,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libxtables12: 1.8.11-2ubuntu3
   ubuntu_26_04/libxtst6: 2:1.2.5-1ubuntu0.1
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
+  ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
@@ -5296,7 +5297,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libldap2: 2.6.10+dfsg-1ubuntu5
   ubuntu_26_04/liblerc4: 4.0.0+ds-5ubuntu2
   ubuntu_26_04/libllhttp9.3: 9.3.3~really9.3.0+~cs12.11.8-3build1
-  ubuntu_26_04/libllvm21: 1:21.1.8-6ubuntu1
+  ubuntu_26_04/libllvm22: 1:22.1.2-1ubuntu1
   ubuntu_26_04/liblz4-1: 1.10.0-8
   ubuntu_26_04/liblzma5: 5.8.3-1ubuntu0.1
   ubuntu_26_04/libmd0: 1.1.0-2build4
@@ -5395,6 +5396,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libxss1: 1:1.2.3-1build4
   ubuntu_26_04/libxtst6: 2:1.2.5-1ubuntu0.1
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
+  ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
   ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
@@ -5920,7 +5922,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libldap2: 2.6.10+dfsg-1ubuntu5
   ubuntu_26_04/liblerc4: 4.0.0+ds-5ubuntu2
   ubuntu_26_04/libllhttp9.3: 9.3.3~really9.3.0+~cs12.11.8-3build1
-  ubuntu_26_04/libllvm21: 1:21.1.8-6ubuntu1
+  ubuntu_26_04/libllvm22: 1:22.1.2-1ubuntu1
   ubuntu_26_04/liblz4-1: 1.10.0-8
   ubuntu_26_04/liblzma5: 5.8.3-1ubuntu0.1
   ubuntu_26_04/libmd0: 1.1.0-2build4
@@ -6019,6 +6021,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libxss1: 1:1.2.3-1build4
   ubuntu_26_04/libxtst6: 2:1.2.5-1ubuntu0.1
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
+  ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
   ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
