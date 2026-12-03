@@ -174,7 +174,7 @@ class Login:
                                     "otp_uri": pyotp.TOTP(
                                         cast("str", user.tech_data["2fa_totp_secret"]),
                                     ).provisioning_uri(
-                                        user.email,
+                                        name=user.email,
                                         issuer_name=self.two_factor_issuer_name,
                                     ),
                                 },
