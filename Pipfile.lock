@@ -2273,13 +2273,6 @@
             "markers": "python_version >= '3.8'",
             "version": "==1.34.162"
         },
-        "c2cciutils": {
-            "hashes": [
-                "sha256:b7963874ec20c2727caa7f9df8e69e8d6be6c10ea964d48222f9c8c09bb3ce7f"
-            ],
-            "index": "pypi",
-            "version": "==1.1.67"
-        },
         "cachetools": {
             "hashes": [
                 "sha256:486471dfa8799eb7ec503a8059e263db000cdda20075ce5e48903087f79d5fd6",
@@ -2878,12 +2871,6 @@
             ],
             "markers": "python_version >= '3.10'",
             "version": "==4.2.0"
-        },
-        "markdown-table": {
-            "hashes": [
-                "sha256:df0de8e86d14183b1dab61aaa5a78ad683f8f7ca7dddda182ecbd403b321193f"
-            ],
-            "version": "==2020.12.3"
         },
         "markupsafe": {
             "hashes": [
