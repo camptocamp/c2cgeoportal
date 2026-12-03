@@ -254,5 +254,18 @@
       dependencyDashboardApproval: true,
       matchFileNames: ['geoportal/package.json'],
     },
+    /**
+     * Disable auto-merge on the stabilization branches: updates must be reviewed
+     * and merged manually there.
+     * The `force` is needed because the `lockFileMaintenance` and
+     * `vulnerabilityAlerts` configurations are merged with a higher priority
+     * and would otherwise override a plain `automerge: false`.
+     */
+    {
+      matchBaseBranches: ['!master'],
+      force: {
+        automerge: false,
+      },
+    },
   ],
 }
