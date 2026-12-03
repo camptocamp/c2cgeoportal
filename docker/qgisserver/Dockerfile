@@ -100,3 +100,6 @@ RUN mv tests/geomapfish.yaml /etc/qgisserver/geomapfish.yaml \
 #############################################################################################################
 
 FROM runner AS final
+
+# Run as the www-data user instead of root (Trivy DS-0002)
+USER www-data
