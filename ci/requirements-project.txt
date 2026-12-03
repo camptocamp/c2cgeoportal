@@ -2,4 +2,4 @@
 # in the documentation: doc/integrator/requirements.rst
 PyYAML==6.0
 requests==2.33.0
-c2cciutils==1.7.3
+c2cciutils==1.8.1
