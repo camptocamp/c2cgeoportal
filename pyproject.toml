@@ -79,7 +79,7 @@ prospector-profile-duplicated = "1.6.0"
 prospector-profile-utils  = "1.9.1"
 beautifulsoup4 = "4.12.3"
 certifi = "2026.11.20"
-cryptography = "50.0.2"
+cryptography = "51.0.0"
 cryptojwt = "1.11.0"
 setuptools = "78.1.1"
 urllib3 = "2.8.0"
@@ -120,4 +120,4 @@ waitress = "3.0.2"
 pre-commit = "4.6.2"
 prek = "0.5.9"
 # To be able to upgrade project from version <= 2.8
-c2cciutils = { version = "1.5.16", extras = ["checks"] }
+c2cciutils = { version = "1.5.19", extras = ["checks"] }
