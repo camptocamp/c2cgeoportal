@@ -8,10 +8,10 @@
     "snyk-protect": "snyk-protect"
   },
   "dependencies": {
-    "@snyk/protect": "1.1308.3",
+    "@snyk/protect": "1.1309.0",
     "ngeo": "2.10.0-version-2.10-latest.20261125T071811Z.8e3081da6.2.10",
     "ol": "10.11.0",
-    "puppeteer": "25.16.0"
+    "puppeteer": "25.19.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.7",
@@ -20,7 +20,7 @@
     "@sentry/browser": "10.78.0",
     "angular-gettext-tools": "2.5.3",
     "angular-mocks": "1.8.3",
-    "commander": "15.0.0",
+    "commander": "15.1.0",
     "copy-webpack-plugin": "14.0.0",
     "css-loader": "7.1.5",
     "cy-mobile-commands": "0.3.0",
@@ -41,15 +41,15 @@
     "minify-html-literals-loader": "1.1.1",
     "neat-csv": "7.0.0",
     "parse-absolute-css-unit": "1.0.2",
-    "sass": "1.107.0",
+    "sass": "1.108.2",
     "sass-loader": "16.0.8",
     "simple-html-tokenizer": "0.5.11",
     "svgo": "4.1.0",
     "svgo-loader": "4.0.0",
-    "terser": "5.51.3",
+    "terser": "5.51.4",
     "terser-webpack-plugin": "5.6.1",
     "url-parse": "1.5.10",
-    "webpack": "5.112.2",
+    "webpack": "5.113.0",
     "webpack-cli": "6.0.1",
     "webpack-dev-server": "6.1.0",
     "webpack-merge": "6.0.1"
