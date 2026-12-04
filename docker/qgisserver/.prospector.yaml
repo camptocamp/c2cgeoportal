@@ -1,9 +1,13 @@
 strictness: veryhigh
 max-line-length: 110
 
+ignore-paths:
+  - acceptance-tests
+
 pylint:
   disable:
     - too-many-arguments
+    - too-many-positional-arguments # Imposed by the QGIS server access control plugin API
 
 pycodestyle:
   disable:
@@ -16,6 +20,10 @@ mccabe:
 
 mypy:
   run: true
+  options:
+    # prospector >= 1.10 enables --strict via its veryhigh strictness profile,
+    # which reports new errors on this code base; keep the previous behaviour
+    strict: false
 
 bandit:
   run: true
