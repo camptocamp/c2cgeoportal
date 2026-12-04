@@ -981,7 +981,9 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         },
     )
     edit_protocol: Mapped[OGCServerEditProtocol | None] = mapped_column(
-        Enum(*get_args(OGCServerEditProtocol), native_enum=False),
+        # `evaluates_none()` is required to be able to save a NULL value on insert,
+        # otherwise the default value is used.
+        Enum(*get_args(OGCServerEditProtocol), native_enum=False).evaluates_none(),
         default=OGCSERVER_EDIT_PROTOCOL_OGCAPI,
         nullable=True,
         info={
