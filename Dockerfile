@@ -126,7 +126,7 @@ WORKDIR /opt/c2cgeoportal
 
 COPY ci/applications*.yaml .
 ENV PATH=/root/.local/bin/:${PATH}
-RUN c2cciutils-download-applications --applications-file=applications.yaml --versions-file=applications-versions.yaml
+RUN applications-download --applications=applications.yaml --versions=applications-versions.yaml install --all
 
 WORKDIR /opt/c2cgeoportal/geoportal
 COPY geoportal/package.json geoportal/package-lock.json geoportal/.snyk ./
