@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import atexit
+import contextlib
 import filecmp
 import os
 import re
@@ -48,7 +49,7 @@ import yaml
 from c2cgeoportal_geoportal.lib.bashcolor import Color, colorize
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterator
 
 REQUIRED_TEMPLATE_KEYS = ["package", "srid", "extent"]
 TEMPLATE_EXAMPLE = {"package": "${package}", "srid": "${srid}", "extent": "489246, 78873, 837119, 296543"}
@@ -63,12 +64,46 @@ DIFF_NOTICE = (
 )
 
 
+@contextlib.contextmanager
+def _use_create_template_prettierignore() -> Iterator[None]:
+    """
+    Temporarily use the `.prettierignore` file of the create template.
+
+    During an upgrade, the project still has the `.prettierignore` of the previous version
+    when the style is fixed, while `CONST_create_template` already contains the files of the
+    new version. Without this, Prettier reformats the files that the new version ignores
+    (e.g. the ngeo application `Controller*.js`), and those reformatted files are then copied
+    into the project, which makes an upgraded project different from a newly created one.
+    """
+    template_prettierignore = os.path.join("CONST_create_template", ".prettierignore")
+    if not os.path.isfile(template_prettierignore):
+        yield
+        return
+    project_prettierignore = ".prettierignore"
+    original_content: str | None = None
+    if os.path.isfile(project_prettierignore):
+        with open(project_prettierignore, encoding="utf8") as prettierignore_file:
+            original_content = prettierignore_file.read()
+    shutil.copyfile(template_prettierignore, project_prettierignore)
+    try:
+        yield
+    finally:
+        if original_content is None:
+            os.remove(project_prettierignore)
+        else:
+            with open(project_prettierignore, "w", encoding="utf8") as prettierignore_file:
+                prettierignore_file.write(original_content)
+
+
 def fix_style() -> None:
     """Fix the style of all the project files using isort, Black and Prettier."""
     if os.path.exists(".pre-commit-config.yaml"):
         print("Run pre-commit to fix the style.")
         sys.stdout.flush()
-        subprocess.run(["pre-commit", "run", "--all-files"], check=False)  # pylint: disable=subprocess-run-check
+        with _use_create_template_prettierignore():
+            subprocess.run(  # pylint: disable=subprocess-run-check
+                ["pre-commit", "run", "--all-files"], check=False
+            )
 
 
 def main() -> None:
