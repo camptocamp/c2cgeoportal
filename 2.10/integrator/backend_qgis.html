@@ -220,17 +220,37 @@ the actual WMS layer name as exposed by the QGIS server must be used in this con
 </section>
 <section id="landing-page">
 <h2>Landing page<a class="headerlink" href="#landing-page" title="Link to this heading">¶</a></h2>
-<p><a class="reference external" href="https://docs.qgis.org/latest/en/docs/server_manual/services.html#qgis-server-catalog">The QGIS documentation</a>.</p>
-<p>To have the landing page you should:</p>
+<p>To have the landing page behind the map server proxy you should:</p>
 <ul class="simple">
-<li><p>Don’t define the <code class="docutils literal notranslate"><span class="pre">QGIS_PROJECT_FILE</span></code> environment variable (the map should be defined in the OGC server,
-in the <code class="docutils literal notranslate"><span class="pre">MAP</span></code> attribute of the query string).</p></li>
-<li><p>Define the <code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PROJECTS_DIRECTORIES</span></code> or the
+<li><p>Don’t define the <code class="docutils literal notranslate"><span class="pre">QGIS_PROJECT_FILE</span></code> environment variable, the project should be defined in the
+URL of the OGC server, e.-g. <code class="docutils literal notranslate"><span class="pre">config://qgisserver?map=&lt;project_file&gt;</span></code>, see the section
+<a class="reference internal" href="#access-restriction-on-qgis-ogc-server">Access Restriction on QGIS OGC server</a>.</p></li>
+<li><p>Define the <code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PROJECTS_DIRECTORIES</span></code> (forwarded by the scaffolded
+<code class="docutils literal notranslate"><span class="pre">docker-compose-lib.yaml</span></code> and set to <code class="docutils literal notranslate"><span class="pre">/etc/qgisserver/</span></code> in the <code class="docutils literal notranslate"><span class="pre">env.default</span></code> file) or the
 <code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PROJECTS_PG_CONNECTIONS</span></code> environment variable.</p></li>
-<li><p>Create a new OGC server with a name e.g. <code class="docutils literal notranslate"><span class="pre">qgis</span></code> and no <code class="docutils literal notranslate"><span class="pre">MAP</span></code> in the query string.</p></li>
-<li><p>Define the <code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PREFIX</span></code> to, in our example, <code class="docutils literal notranslate"><span class="pre">/mapserv_proxy/qgis</span></code>.</p></li>
+<li><p>Define the <code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PREFIX</span></code> (without ending slash) to the proxy path of the
+OGC server, in our example <code class="docutils literal notranslate"><span class="pre">/mapserv_proxy/qgis</span></code>.</p></li>
+<li><p>As the <code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PREFIX</span></code> and the
+<code class="docutils literal notranslate"><span class="pre">QGIS_SERVER_LANDING_PAGE_PROJECTS_PG_CONNECTIONS</span></code> variables are not forwarded by the
+scaffolded <code class="docutils literal notranslate"><span class="pre">docker-compose-lib.yaml</span></code>, define them in the <code class="docutils literal notranslate"><span class="pre">environment</span></code> of the
+<code class="docutils literal notranslate"><span class="pre">qgisserver</span></code> service of your project <code class="docutils literal notranslate"><span class="pre">docker-compose.yaml</span></code> file:</p></li>
 </ul>
-<p>Then open the landing page in your browser with <code class="docutils literal notranslate"><span class="pre">https://&lt;host&gt;/mapserv_proxy/qgis/</span></code>.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">qgisserver</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QGIS_SERVER_LANDING_PAGE_PREFIX=/mapserv_proxy/qgis</span>
+<span class="w">      </span><span class="c1"># Or</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QGIS_SERVER_LANDING_PAGE_PROJECTS_PG_CONNECTIONS=...</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Create an OGC server named as the last element of the prefix, e.-g. <code class="docutils literal notranslate"><span class="pre">qgis</span></code>, with the
+<em>OGC API path forwarding</em> checkbox enabled, see <a class="reference internal" href="ogc_api.html#integrator-ogc-api"><span class="std std-ref">OGC API Features</span></a>.</p></li>
+</ul>
+<p>Then you can open the OGC API landing page in your browser with
+<code class="docutils literal notranslate"><span class="pre">https://&lt;host&gt;/mapserv_proxy/qgis/ogcapi</span></code>, as on the
+<a class="extlink-demo reference external" href="https://geomapfish-demo-2-10.camptocamp.com/mapserv_proxy/qgis/ogcapi">Demo</a>, with the other OGC API endpoints below the same path
+(<code class="docutils literal notranslate"><span class="pre">/collections</span></code>, <code class="docutils literal notranslate"><span class="pre">/api</span></code>, …).</p>
 </section>
 </section>
 
