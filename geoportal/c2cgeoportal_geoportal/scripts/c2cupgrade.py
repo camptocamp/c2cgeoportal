@@ -60,24 +60,11 @@ DIFF_NOTICE = (
 
 
 def fix_style() -> None:
-    """
-    Fix the style of all the project files using isort, Black and Prettier.
-
-    The old projects have no valid pre-commit configuration at their root,
-    in this case we use the one from the new version create template.
-    """
-    config = (
-        ".pre-commit-config.yaml"
-        if os.path.isfile(".pre-commit-config.yaml")
-        else "CONST_create_template/.pre-commit-config.yaml"
-    )
-    if os.path.isfile(config):
+    """Fix the style of all the project files using isort, Black and Prettier."""
+    if os.path.exists(".pre-commit-config.yaml"):
         print("Run pre-commit to fix the style.")
         sys.stdout.flush()
-        subprocess.run(
-            ["pre-commit", "run", "--all-files", "--config", config],
-            check=False,  # Some files may not be parsable by the formatters
-        )
+        subprocess.run(["pre-commit", "run", "--all-files"], check=False)  # pylint: disable=subprocess-run-check
 
 
 def main() -> None:
