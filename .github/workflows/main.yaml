@@ -47,8 +47,7 @@ jobs:
     env:
       # When we upgrade this we should also upgrade the requirements
       # in the documentation: doc/integrator/requirements.rst
-      # and the first pyupgrade pre-commit hook in .pre-commit-config.yaml
-      MIN_PYTHON_VERSION: '3.10'
+      MIN_PYTHON_VERSION: '3.11'
       PRE_COMMIT_HOME: /home/runner/.cache/pre-commit
 
     steps:
