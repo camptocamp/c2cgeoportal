@@ -271,6 +271,9 @@ vars:
     # Used to send a feedback notification email
     email_from: info@camptocamp.com
     email_subject: Feedback - Map viewer
+    # The addresses that are notified of every new feedback
+    email_to:
+      - info@camptocamp.com
     # Email template, can contain:
     # - {instance}
     # - {id_feedback}
