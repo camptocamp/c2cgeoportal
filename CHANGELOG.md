@@ -1,3 +1,7 @@
+##### 2.10.rc.34
+
+- Update all patch/minor versions (2.10) [c2cgeoportal#13813](https://github.com/camptocamp/c2cgeoportal/pull/13813)
+
 ##### 2.10.rc.33
 
 - Document the feedback table conflict with the custom project models [c2cgeoportal#13787](https://github.com/camptocamp/c2cgeoportal/pull/13787)
