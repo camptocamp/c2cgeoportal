@@ -23,8 +23,10 @@ function format {
     # Use the tools image of the branch as the upgrade of the old project versions is done with it,
     # and mount the project at /src as it is the only allowed safe Git directory in this image
     docker run --rm \
-        --volume="$1:/src" "ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}" \
-        run "$(id -u)" "$(id -g)" /src bash -c \
+        --volume="$1:/src" \
+        --user="$(id -u):$(id -g)" \
+        "ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}" \
+        run /src bash -c \
         'mv ci/config.yaml ci/config.yaml_ || true;
         c2cciutils-checks --fix --check=isort;
         c2cciutils-checks --fix --check=black;
