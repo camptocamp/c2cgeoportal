@@ -60,52 +60,24 @@ DIFF_NOTICE = (
 
 
 def fix_style() -> None:
-    """Fix the style of all the project files using isort, Black and Prettier."""
+    """
+    Fix the style of all the project files using isort, Black and Prettier.
 
-    file_to_clean = []
-    for filename, content in (
-        (".prettierignore", "*.min.js\n"),
-        ("pyproject.toml", "[tool.black]\nline-length = 110\ntarget-version = ['py39']\n"),
-        (".prettierrc.yaml", "bracketSpacing: false\nquoteProps: preserve\n"),
-        (
-            ".editorconfig",
-            """root = true
-[*]
-max_line_length = 110
-""",
-        ),
-    ):
-        if not os.path.exists(filename):
-            file_to_clean.append(filename)
-            if os.path.exists(os.path.join("CONST_create_template", filename)):
-                shutil.copyfile(os.path.join("CONST_create_template", filename), filename)
-            else:
-                with open(filename, "w", encoding="utf8") as file_:
-                    file_.write(content)
-
-    if os.path.exists("ci/config.yaml"):
-        os.rename("ci/config.yaml", "ci/config.yaml_")
-    if os.path.exists(".pre-commit-config.yaml"):
+    The old projects have no valid pre-commit configuration at their root,
+    in this case we use the one from the new version create template.
+    """
+    config = (
+        ".pre-commit-config.yaml"
+        if os.path.isfile(".pre-commit-config.yaml")
+        else "CONST_create_template/.pre-commit-config.yaml"
+    )
+    if os.path.isfile(config):
         print("Run pre-commit to fix the style.")
         sys.stdout.flush()
-        subprocess.run(["pre-commit", "run", "--all-files"])  # pylint: disable=subprocess-run-check
-    else:
-        print("Run c2cciutils-checks to fix the style.")
-        sys.stdout.flush()
-        subprocess.run(  # pylint: disable=subprocess-run-check
-            ["c2cciutils-checks", "--fix", "--check=isort"]
+        subprocess.run(
+            ["pre-commit", "run", "--all-files", "--config", config],
+            check=False,  # Some files may not be parsable by the formatters
         )
-        subprocess.run(  # pylint: disable=subprocess-run-check
-            ["c2cciutils-checks", "--fix", "--check=black"]
-        )
-        subprocess.run(  # pylint: disable=subprocess-run-check
-            ["c2cciutils-checks", "--fix", "--check=prettier"]
-        )
-    if os.path.exists("ci/config.yaml_"):
-        os.rename("ci/config.yaml_", "ci/config.yaml")
-
-    for filename in file_to_clean:
-        os.remove(filename)
 
 
 def main() -> None:
