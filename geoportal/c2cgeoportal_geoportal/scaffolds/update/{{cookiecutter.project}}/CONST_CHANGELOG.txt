@@ -93,6 +93,14 @@ Changes to apply
 
    - Once the copied rows are verified, the `feedback_legacy` table can be dropped.
 
+4. The `mapserver_ogcapi_mapserver` headers service is renamed to `mapserver_ogcapi` and the
+   unused `mapserver_ogcapi_qgisserver` headers service is removed (it was used by the removed
+   `/wfs3` paths), rename your `geoportal/vars.yaml` customization accordingly.
+   The OGC API proxy responses now use the `headers.mapserver_ogcapi` configuration instead of
+   `headers.mapserver`, if you customized `headers.mapserver` (e.g. `access_control_allow_origin`)
+   apply the same customization to `headers.mapserver_ogcapi`. The related environment variable
+   overrides are renamed accordingly.
+
 =============
 Version 2.9.0
 =============

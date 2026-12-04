@@ -21,9 +21,8 @@ You may wish to override the values being written. All this is done in the confi
           headers: {} # list of additional headers
 
 Where ``<view>`` can be: ``altcha``, ``api``, ``apihelp``, ``config``, ``dynamic``, ``error``, ``feedback``,
-``fulltextsearch``, ``index``, ``layers``, ``login``, ``mapserver``, ``mapserver_ogcapi_mapserver``,
-``mapserver_ogcapi_qgisserver``, ``print``, ``profile``, ``raster``, ``shortener``, ``themes``, ``tinyows``,
-``user_settings``, ``vector_tiles``.
+``fulltextsearch``, ``index``, ``layers``, ``login``, ``mapserver``, ``mapserver_ogcapi``, ``print``,
+``profile``, ``raster``, ``shortener``, ``themes``, ``tinyows``, ``user_settings``, ``vector_tiles``.
 
 Content-Security-Policy
 -----------------------
