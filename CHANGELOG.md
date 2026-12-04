@@ -1,3 +1,7 @@
+##### 2.8.1.422
+
+- Audit Trivy filesystem check/fix 2.8 [c2cgeoportal#13801](https://github.com/camptocamp/c2cgeoportal/pull/13801)
+
 ##### 2.8.1.421
 
 - Audit Dpkg 2.8 [c2cgeoportal#13789](https://github.com/camptocamp/c2cgeoportal/pull/13789)
