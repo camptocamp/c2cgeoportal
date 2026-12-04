@@ -1,3 +1,7 @@
+##### 2.10.rc.33
+
+- Document the feedback table conflict with the custom project models [c2cgeoportal#13787](https://github.com/camptocamp/c2cgeoportal/pull/13787)
+
 ##### 2.10.rc.32
 
 - Update the QGIS server landing page documentation [c2cgeoportal#13829](https://github.com/camptocamp/c2cgeoportal/pull/13829)
