@@ -1,3 +1,17 @@
+##### 2.7.1.369
+
+- Audit Dpkg 2.7 [c2cgeoportal#13794](https://github.com/camptocamp/c2cgeoportal/pull/13794)
+- Audit Snyk check/fix 2.7 [c2cgeoportal#13799](https://github.com/camptocamp/c2cgeoportal/pull/13799)
+- Update CI dependencies (2.7) [c2cgeoportal#13807](https://github.com/camptocamp/c2cgeoportal/pull/13807)
+- Update dependency camptocamp/tag-publish to v1.3.5 (2.7) [c2cgeoportal#13808](https://github.com/camptocamp/c2cgeoportal/pull/13808)
+- Audit Dpkg 2.7 [c2cgeoportal#13832](https://github.com/camptocamp/c2cgeoportal/pull/13832)
+- Update CI dependencies (2.7) [c2cgeoportal#13836](https://github.com/camptocamp/c2cgeoportal/pull/13836)
+- Ignore the pre-existing Trivy findings in the pull request scan [c2cgeoportal#13842](https://github.com/camptocamp/c2cgeoportal/pull/13842)
+- Audit Dpkg 2.7 [c2cgeoportal#13843](https://github.com/camptocamp/c2cgeoportal/pull/13843)
+- Update CI dependencies to v1.4.3 (2.7) [c2cgeoportal#13846](https://github.com/camptocamp/c2cgeoportal/pull/13846)
+- Update dependency cryptography to v51 (2.7) [c2cgeoportal#13847](https://github.com/camptocamp/c2cgeoportal/pull/13847)
+- Audit Dpkg 2.7 [c2cgeoportal#13853](https://github.com/camptocamp/c2cgeoportal/pull/13853)
+
 ##### 2.7.1.367
 
 - Audit Dpkg 2.7 [c2cgeoportal#13788](https://github.com/camptocamp/c2cgeoportal/pull/13788)
