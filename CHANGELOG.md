@@ -1,3 +1,10 @@
+##### 2.10.rc.32
+
+- Update the QGIS server landing page documentation [c2cgeoportal#13829](https://github.com/camptocamp/c2cgeoportal/pull/13829)
+- Send a feedback notification email to the configured administrators [c2cgeoportal#13830](https://github.com/camptocamp/c2cgeoportal/pull/13830)
+- Add the tilegeneration grid to grids migration step in the changelog [c2cgeoportal#13831](https://github.com/camptocamp/c2cgeoportal/pull/13831)
+- Upgrade to c2cciutils 1.8.1 [c2cgeoportal#13857](https://github.com/camptocamp/c2cgeoportal/pull/13857)
+
 ##### 2.10.rc.31
 
 - Audit Dpkg 2.10 [c2cgeoportal#13797](https://github.com/camptocamp/c2cgeoportal/pull/13797)
