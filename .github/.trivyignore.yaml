@@ -1,0 +1,48 @@
+# Ignore the pre-existing findings of the Trivy pull request scan
+# (`Audit (Snyk/dpkg/Renovate/Trivy) - trivy-pull-request`) on the stabilization branches.
+misconfigurations:
+  # The migration to a non-root user is done on the development branch only
+  # (GSGMF-2222) and is not backportable.
+  - id: DS-0002
+    statement: Test and documentation generation image, not a published runtime image
+    paths:
+      - Dockerfile
+      - admin/Dockerfile
+      - doc/Dockerfile
+      - docker/qgisserver/Dockerfile
+      - docker/test-db/Dockerfile
+      - docker/test-mapserver/Dockerfile
+
+  # The config container is only used as base image and the following build steps need
+  # to be root
+  - id: DS-0002
+    statement: The container runs as www-data via the Kubernetes security context of the deployment
+    paths:
+      - docker/config/Dockerfile
+
+  # Scaffolds are linted in the generated applications, their Dockerfiles run as root
+  # on the development branch migration, not backported here
+  - id: DS-0002
+    statement: Scaffold template image, transformed and fixed when the application is generated
+    paths:
+      - geoportal/c2cgeoportal_geoportal/scaffolds/**/Dockerfile
+
+  # The deprecated instruction is kept unchanged on the stabilization branches,
+  # it has no security impact
+  - id: DS-0022
+    statement: Deprecated MAINTAINER instruction, no security impact, not changed on stabilization branches
+    paths:
+      - admin/Dockerfile
+
+  - id: DS-0031
+    statement: Default password of a local test database image, not a real secret
+    paths:
+      - docker/test-db/Dockerfile
+
+secrets:
+  # Self-signed certificate for localhost used only by the haproxy_dev local
+  # development configuration, a placeholder and not a real secret
+  - id: private-key
+    statement: Throwaway self-signed localhost development certificate, not a real secret
+    paths:
+      - docker/config/haproxy_dev/localhost.pem
