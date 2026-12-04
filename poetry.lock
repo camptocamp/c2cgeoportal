@@ -60,6 +60,24 @@ files = [
 ]
 
 [[package]]
+name = "applications-download"
+version = "1.7.0"
+description = "Tools used to publish Python packages, Docker images and Helm charts for GitHub tag and branch"
+optional = false
+python-versions = ">=3.10"
+groups = ["dev"]
+files = [
+    {file = "applications_download-1.7.0-py3-none-any.whl", hash = "sha256:abafb58aab402442e0625dfdeae34a8eca228f338293b3dde6db89ce7df547b7"},
+    {file = "applications_download-1.7.0.tar.gz", hash = "sha256:cb3b8dd4efa9b102c8aed0dfee28fc01964803762b600dd6de05e512a8393620"},
+]
+
+[package.dependencies]
+jsonschema-validator-new = ">=0,<1"
+PyYAML = ">=6,<7"
+requests = ">=2,<3"
+"ruamel.yaml" = ">=0,<1"
+
+[[package]]
 name = "arrow"
 version = "1.4.0"
 description = "Better dates & times for Python"
@@ -1801,6 +1819,23 @@ files = [
 
 [package.dependencies]
 referencing = ">=0.31.0"
+
+[[package]]
+name = "jsonschema-validator-new"
+version = "0.3.2"
+description = "Tool to validate files against a JSON Schema"
+optional = false
+python-versions = ">=3.9"
+groups = ["dev"]
+files = [
+    {file = "jsonschema_validator_new-0.3.2-py3-none-any.whl", hash = "sha256:1b18a2b2a6115c00ec879d2dc6f99fc657f1086f62b0abef1484165ff19b1b8d"},
+    {file = "jsonschema_validator_new-0.3.2.tar.gz", hash = "sha256:622a93406d7ebc14ab40f54f83688ccbf0ee37acf81b9543c82914c5077555ba"},
+]
+
+[package.dependencies]
+jsonschema = "*"
+requests = "*"
+"ruamel.yaml" = "*"
 
 [[package]]
 name = "lark"
@@ -5659,4 +5694,4 @@ test = ["packaging", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<4"
-content-hash = "37a0c0a02d321292ee1801db359219772cbc22fbc31f81cab8978134fbfe5895"
+content-hash = "d7d396994bc7ae6e782cf1ab3a472ffebfc3d900b0674bee92b2afa902dc5a03"
