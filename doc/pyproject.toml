@@ -8,7 +8,7 @@ sphinx-jsonschema = "1.20.1"
 sphinx-argparse = "0.6.1"
 Sphinx-Substitution-Extensions = { extras = ["prompt"], version = "2026.10.9" }
 sphinxcontrib-mermaid = "2.1.1"
-myst-parser = "5.1.0"
+myst-parser = "5.2.0"
 c2cwsgiutils = ">=6.0.0.dev148"
 tilecloud-chain = "2.0.3"
 
