@@ -83,6 +83,7 @@ setuptools = "80.10.2"
 pylint = "4.0.9"
 
 [tool.poetry.group.dev.dependencies]
+applications-download = "1.7.0" # Download applications in the tools Docker image
 Babel = "2.18.0" # i18n
 beautifulsoup4 = "4.15.0" # admin tests
 Jinja2 = "3.1.6" # c2c.template
