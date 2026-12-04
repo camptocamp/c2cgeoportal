@@ -106,7 +106,7 @@ waitress = "3.0.2"
 boto3 = "1.43.118"
 # Used on upgrade
 pre-commit = "4.7.0"
-prek = "0.5.7"
+prek = "0.5.12"
 
 [project]
 name = "c2cgeoportal"
