@@ -71,7 +71,7 @@ webob = { version = "1.8.11", optional = true }
 waitress = { version = "3.0.2", optional = true }
 azure-core = "1.38.2"
 lxml = "6.1.0"
-pyjwt = "2.15.0"
+pyjwt = "2.15.1"
 
 [tool.poetry.dev-dependencies]
 Babel = "2.11.0" # i18n
