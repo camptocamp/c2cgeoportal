@@ -24,6 +24,7 @@ function format {
         --volume="$1:/src" "ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}" \
         run "$(id -u)" "$(id -g)" /src bash -c \
         'mv ci/config.yaml ci/config.yaml_ || true;
+        git add --all;
         c2cciutils-checks --fix --check=isort;
         c2cciutils-checks --fix --check=black;
         c2cciutils-checks --fix --check=prettier;
