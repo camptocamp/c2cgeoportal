@@ -1,0 +1,18 @@
+# Ignore the pre-existing findings of the Trivy pull request scan
+# (`Audit (Snyk/dpkg/Renovate/Trivy) - trivy-pull-request`) on the stabilization branch.
+misconfigurations:
+  # The images of this branch run as root by historical design; the migration to a
+  # non-root user is done on the development branch only and is not backportable.
+  - id: DS-0002
+    statement: Running as root is the historical design of the images of this branch
+  # The database password is passed as a build arg on purpose for the local containers.
+  - id: DS-0031
+    paths:
+      - docker/test-db/Dockerfile
+    statement: The build arg is the development database password, passed on purpose
+secrets:
+  # Self-signed certificate for the local HAProxy development testing.
+  - id: private-key
+    paths:
+      - docker/config/haproxy_dev/localhost.pem
+    statement: Development self-signed certificate, not a real credential
