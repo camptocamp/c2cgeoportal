@@ -67,7 +67,7 @@ SQLAlchemy = "2.1.9"
 transaction = "5.1" # commons, geoportal
 translationstring = "1.4" # admin
 "zope.event" = "6.2" # commons, geoportal
-c2cwsgiutils = { version = "6.1.10", extras = ["broadcast", "standard", "oauth2", "debug"] }
+c2cwsgiutils = { version = "6.2.1", extras = ["broadcast", "standard", "oauth2", "debug"] }
 oauthlib = "4.0.1"
 tilecloud = "1.14.0" # geoportal
 azure-storage-blob = "12.31.1"
