@@ -57,6 +57,17 @@ Changes to apply
 1. Update your jasper report project files by following those instructions:
    https://github.com/mapfish/mapfish-print/releases/tag/4.0.0
 
+2. With TileCloud-Chain version 2, the `grid` option of the layers is replaced by a `grids`
+   list in the tilegeneration configuration files. This replacement should be done on each
+   occurrence, in the `defaults` section and for every layer that overrides it, for example:
+   ```yaml
+   # Before
+   grid: swissgrid_05
+   # After
+   grids:
+   - swissgrid_05
+   ```
+
 =============
 Version 2.9.0
 =============
