@@ -70,19 +70,22 @@ def feedback_post(request: pyramid.request.Request) -> dict[str, Any]:
 
     instance = request.params["permalink"].split("?")[0]
     email = request.params.get("email_optional", "")
+    arguments = {
+        "instance": instance,
+        "id_feedback": str(new_feedback.id_feedback),
+        "user_agent": new_feedback.user_agent or "",
+        "application": new_feedback.application or "",
+        "permalink": new_feedback.permalink or "",
+        "user_email": new_feedback.email or "",
+        "text": new_feedback.text or "",
+    }
+    admin_emails = feedback_settings.get("email_to", [])
+    if admin_emails:
+        # Notify the administrators of the new feedback
+        send_email_config(request.registry.settings, "feedback", admin_emails, **arguments)
     if email != "":
-        send_email_config(
-            request.registry.settings,
-            "feedback",
-            email,
-            instance=instance,
-            id_feedback=str(new_feedback.id_feedback),
-            user_agent=new_feedback.user_agent or "",
-            application=new_feedback.application or "",
-            permalink=new_feedback.permalink or "",
-            user_email=new_feedback.email or "",
-            text=new_feedback.text or "",
-        )
+        # Send an acknowledgment to the user who provided an email address
+        send_email_config(request.registry.settings, "feedback", email, **arguments)
 
     set_common_headers(request, "feedback", Cache.PRIVATE_NO)
     return {"success": True}
