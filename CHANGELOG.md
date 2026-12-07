@@ -1,3 +1,7 @@
+##### 2.10.rc.35
+
+- Audit Trivy filesystem check/fix 2.10 [c2cgeoportal#13806](https://github.com/camptocamp/c2cgeoportal/pull/13806)
+
 ##### 2.10.rc.34
 
 - Update all patch/minor versions (2.10) [c2cgeoportal#13813](https://github.com/camptocamp/c2cgeoportal/pull/13813)
