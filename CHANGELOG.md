@@ -1,3 +1,9 @@
+##### 2.10.rc.36
+
+- Lock file maintenance (2.10) [c2cgeoportal#13817](https://github.com/camptocamp/c2cgeoportal/pull/13817)
+- Update dependency i18next to v26 [SECURITY] (2.10) [ngeo#10312](https://github.com/camptocamp/ngeo/pull/10312)
+- Update all patch/minor versions (2.10) [ngeo#10322](https://github.com/camptocamp/ngeo/pull/10322)
+
 ##### 2.10.rc.35
 
 - Audit Trivy filesystem check/fix 2.10 [c2cgeoportal#13806](https://github.com/camptocamp/c2cgeoportal/pull/13806)
