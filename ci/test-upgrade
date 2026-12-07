@@ -32,6 +32,20 @@ function pcreate {
     fi
 }
 
+# $1: project folder
+function format {
+    # Use the tools image of the branch as the upgrade of the old project versions is done with it,
+    # and mount the project at /src as it is the only allowed safe Git directory in this image
+    docker run --rm \
+        --volume="$1:/src" "ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}" \
+        run "$(id -u)" "$(id -g)" /src bash -c \
+        'mv ci/config.yaml ci/config.yaml_ || true;
+        c2cciutils-checks --fix --check=isort;
+        c2cciutils-checks --fix --check=black;
+        c2cciutils-checks --fix --check=prettier;
+        mv ci/config.yaml_ ci/config.yaml || true'
+}
+
 # $1: folder
 # $2: version
 function create {
@@ -135,27 +149,25 @@ function upgrade {
     git clean -Xf
     find -type d -empty -delete
     cd -
-    diff --recursive --exclude=.git --exclude=locale ${WORKSPACE}/ref ${WORKSPACE}/v$1
+    # The upgrade formats the project with the pre-commit hooks pinned in its
+    # configuration, which are not the same tool versions as the tools image,
+    # so format both projects with the same tools before comparing them
+    format "${WORKSPACE}/v$1/testgeomapfish"
+    diff --recursive --exclude=.git --exclude=locale "${WORKSPACE}/ref" "${WORKSPACE}/v$1"
 }
 
 if [ "$1" = "init" ]
 then
     rm --recursive --force ${WORKSPACE}/ref ${WORKSPACE}/v240  ${WORKSPACE}/v25
     rm --recursive --force $(find c2cgeoportal/scaffolds -name __pycache__)
-    create-advance ${WORKSPACE}/ref ${MAJOR_VERSION}
-    create ${WORKSPACE}/v27 ${MAJOR_VERSION}
-    create ${WORKSPACE}/v260 2.6.0.130
-    create ${WORKSPACE}/v240 2.4.2.84
+    create-advance "${WORKSPACE}/ref" "${MAJOR_VERSION}"
+    format "${WORKSPACE}/ref/testgeomapfish"
+
+    create "${WORKSPACE}/v27" "${MAJOR_VERSION}"
+    create "${WORKSPACE}/v260" 2.6.0.130
+    create "${WORKSPACE}/v240" 2.4.2.84
     docker rmi ghcr.io/camptocamp/geomapfish-tools:2.6.0.130
     docker rmi camptocamp/geomapfish-build:2.4.2.84
-
-    cd ${WORKSPACE}/ref/testgeomapfish
-    mv ci/config.yaml{,_}
-    c2cciutils-checks --fix --check=black
-    c2cciutils-checks --fix --check=isort
-    c2cciutils-checks --fix --check=prettier
-    mv ci/config.yaml{_,}
-    cd -
 fi
 
 if [ "$1" = "240" ]
