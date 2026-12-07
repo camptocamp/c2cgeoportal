@@ -1,3 +1,7 @@
+##### 2.7.1.371
+
+- Update dependency camptocamp/tag-publish to v1.4.4 (2.7) [c2cgeoportal#13837](https://github.com/camptocamp/c2cgeoportal/pull/13837)
+
 ##### 2.7.1.370
 
 - Format the test-upgrade projects with the tools image of the branch [c2cgeoportal#13878](https://github.com/camptocamp/c2cgeoportal/pull/13878)
