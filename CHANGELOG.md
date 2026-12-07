@@ -1,3 +1,7 @@
+##### 2.7.1.370
+
+- Format the test-upgrade projects with the tools image of the branch [c2cgeoportal#13878](https://github.com/camptocamp/c2cgeoportal/pull/13878)
+
 ##### 2.7.1.369
 
 - Audit Dpkg 2.7 [c2cgeoportal#13794](https://github.com/camptocamp/c2cgeoportal/pull/13794)
