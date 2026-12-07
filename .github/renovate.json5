@@ -182,6 +182,16 @@
       },
       matchDepNames: ['psycopg2'],
     },
+    /**
+     * Keep tag-publish < 1.3.0 on branch 2.8: scripts/get-version imports tag_publish.configuration
+     * with the runner Python 3.10 of ubuntu-22.04, while tag-publish >= 1.3.0 requires Python >= 3.11
+     * (it uses tomllib).
+     */
+    {
+      matchBaseBranches: ['2.8'],
+      matchDepNames: ['tag-publish'],
+      allowedVersions: '<1.3.0',
+    },
     /** Don't update pyproj on branch 2.9 */
     {
       matchBaseBranches: ['2.9'],
