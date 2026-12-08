@@ -44,13 +44,13 @@ repos:
       - id: poetry2-lock
         exclude: ^geoportal/c2cgeoportal_geoportal/scaffolds/[a-z_]+/{{cookiecutter\.project}}/
         additional_dependencies:
-          - poetry==2.5.1 # pypi
+          - poetry==2.5.2 # pypi
           - poetry-dynamic-versioning[plugin]==1.10.1 # pypi
       - id: npm-lock
       - id: canonicalize
       - id: uv-lock
         additional_dependencies:
-          - uv==0.13.7 # pypi
+          - uv==0.13.10 # pypi
         files: |-
           (?x)^(
             \.github/publish/pyproject\.toml
