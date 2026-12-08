@@ -1,3 +1,7 @@
+##### 2.10.rc.45
+
+- Update dependency terser to v5.51.3 [SECURITY] (2.10) [c2cgeoportal#13835](https://github.com/camptocamp/c2cgeoportal/pull/13835)
+
 ##### 2.10.rc.37
 
 - Update CI dependencies (2.10) [c2cgeoportal#13826](https://github.com/camptocamp/c2cgeoportal/pull/13826)
