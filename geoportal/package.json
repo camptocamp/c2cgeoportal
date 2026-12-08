@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@snyk/protect": "1.1309.0",
-    "ngeo": "2.10.0-version-2.10-latest.20261125T071811Z.8e3081da6.2.10",
+    "ngeo": "2.10.0-version-2.10-latest.20261201T021617Z.e96a5e86c.2.10",
     "ol": "10.11.0",
     "puppeteer": "25.19.0"
   },
