@@ -1,3 +1,7 @@
+##### 2.8.1.426
+
+- Update all patch/minor versions (2.8) [c2cgeoportal#13809](https://github.com/camptocamp/c2cgeoportal/pull/13809)
+
 ##### 2.8.1.425
 
 - Ignore the pre-existing Trivy findings in the pull request scan [c2cgeoportal#13871](https://github.com/camptocamp/c2cgeoportal/pull/13871)
