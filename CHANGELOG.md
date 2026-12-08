@@ -1,3 +1,7 @@
+##### 2.8.1.424
+
+- Update CI dependencies (2.8) [c2cgeoportal#13810](https://github.com/camptocamp/c2cgeoportal/pull/13810)
+
 ##### 2.8.1.423
 
 - Update c2cciutils to 1.5.19 to fix CI after markdown-table removal from PyPI [c2cgeoportal#13805](https://github.com/camptocamp/c2cgeoportal/pull/13805)
