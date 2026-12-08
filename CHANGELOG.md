@@ -1,3 +1,8 @@
+##### 2.8.1.423
+
+- Update c2cciutils to 1.5.19 to fix CI after markdown-table removal from PyPI [c2cgeoportal#13805](https://github.com/camptocamp/c2cgeoportal/pull/13805)
+- Fix the test-upgrade comparison with the untracked generated files [c2cgeoportal#13879](https://github.com/camptocamp/c2cgeoportal/pull/13879)
+
 ##### 2.8.1.422
 
 - Audit Trivy filesystem check/fix 2.8 [c2cgeoportal#13801](https://github.com/camptocamp/c2cgeoportal/pull/13801)
