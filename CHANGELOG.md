@@ -1,3 +1,7 @@
+##### 2.8.1.425
+
+- Ignore the pre-existing Trivy findings in the pull request scan [c2cgeoportal#13871](https://github.com/camptocamp/c2cgeoportal/pull/13871)
+
 ##### 2.8.1.424
 
 - Update CI dependencies (2.8) [c2cgeoportal#13810](https://github.com/camptocamp/c2cgeoportal/pull/13810)
