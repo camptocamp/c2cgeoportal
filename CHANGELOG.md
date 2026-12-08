@@ -1,3 +1,7 @@
+##### 2.10.rc.37
+
+- Update CI dependencies (2.10) [c2cgeoportal#13826](https://github.com/camptocamp/c2cgeoportal/pull/13826)
+
 ##### 2.10.rc.36
 
 - Lock file maintenance (2.10) [c2cgeoportal#13817](https://github.com/camptocamp/c2cgeoportal/pull/13817)
