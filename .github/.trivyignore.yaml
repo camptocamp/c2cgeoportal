@@ -1,0 +1,20 @@
+# Ignore the pre-existing findings of the Trivy pull request scan
+# (`Audit (Snyk/dpkg/Renovate/Trivy) - trivy-pull-request`) on the stabilization branches.
+misconfigurations:
+  - id: DS-0002
+    reason: Running as root is the historical design of the images; the migration to a
+      non-root user is done on the development branch only and is not backportable.
+  - id: DS-0031
+    reason: Only dev/test material is concerned (test database password, dev HAProxy
+      certificate), pre-existing on the stabilization branches.
+  - id: DS-0017
+    reason: Standalone 'RUN apt-get update' is a legacy pattern of the oldest stabilization
+      branches Dockerfiles, fixed on the newer branches.
+  - id: DS-0022
+    reason: The deprecated MAINTAINER instruction remains only on the oldest stabilization
+      branches Dockerfiles, replaced on the newer branches.
+secrets:
+  - id: private-key
+    path: docker/config/haproxy_dev/localhost.pem
+    reason: Self-signed development certificate of the local HAProxy dev configuration,
+      committed on purpose, not a leaked secret.
