@@ -44,7 +44,7 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/gzip: 1.14-1~exp2ubuntu1.1
   ubuntu_26_04/hdf5-helpers: 1.14.6+repack-2
   ubuntu_26_04/hostname: 3.25build1
-  ubuntu_26_04/icu-devtools: 78.2-2ubuntu1
+  ubuntu_26_04/icu-devtools: 78.2-2ubuntu1.1
   ubuntu_26_04/init-system-helpers: '1.69'
   ubuntu_26_04/krb5-multidev: 1.22.1-2ubuntu4.3
   ubuntu_26_04/libabsl20260107: 20260107.0-4
@@ -104,8 +104,8 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libdeflate-dev: 1.23-2ubuntu1
   ubuntu_26_04/libdeflate0: 1.23-2ubuntu1
   ubuntu_26_04/libevent-2.1-7t64: 2.1.12-stable-10ubuntu0.3
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libexprtk-dev: 0.0.3-4
   ubuntu_26_04/libext2fs-dev: 1.47.2-3ubuntu4
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
@@ -166,8 +166,8 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy-dev: 1.3.0-2
   ubuntu_26_04/libhwy1t64: 1.3.0-2
-  ubuntu_26_04/libicu-dev: 78.2-2ubuntu1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu-dev: 78.2-2ubuntu1.1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libidn2-dev: 2.3.8-4build1
   ubuntu_26_04/libitm1: 16-20260322-1ubuntu1
@@ -219,8 +219,8 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libmount1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libmuparser-dev: 2.3.4-2
   ubuntu_26_04/libmuparser2v5: 2.3.4-2
-  ubuntu_26_04/libmysqlclient-dev: 8.4.13-0ubuntu0.26.04.2
-  ubuntu_26_04/libmysqlclient24: 8.4.13-0ubuntu0.26.04.2
+  ubuntu_26_04/libmysqlclient-dev: 8.4.13.1-0ubuntu0.26.04.1
+  ubuntu_26_04/libmysqlclient24: 8.4.13.1-0ubuntu0.26.04.1
   ubuntu_26_04/libncursesw6: 6.6+20251231-1
   ubuntu_26_04/libnetcdf-dev: 1:4.9.3-1build2
   ubuntu_26_04/libnetcdf22: 1:4.9.3-1build2
@@ -235,8 +235,8 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libodbc2: 2.3.14-1
   ubuntu_26_04/libodbccr2: 2.3.14-1
   ubuntu_26_04/libodbcinst2: 2.3.14-1
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
-  ubuntu_26_04/libopenjp2-7-dev: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
+  ubuntu_26_04/libopenjp2-7-dev: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libp11-kit-dev: 0.26.2-2
   ubuntu_26_04/libp11-kit0: 0.26.2-2
   ubuntu_26_04/libpam-modules: 1.7.0-5ubuntu3.2
@@ -248,15 +248,15 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-dev: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-posix3: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpkgconf7: 2.5.1-4
   ubuntu_26_04/libpng-dev: 1.6.57-1ubuntu0.1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
   ubuntu_26_04/libpoppler-dev: 26.01.0-2ubuntu0.3
   ubuntu_26_04/libpoppler-private-dev: 26.01.0-2ubuntu0.3
   ubuntu_26_04/libpoppler156: 26.01.0-2ubuntu0.3
-  ubuntu_26_04/libpq-dev: 18.6-0ubuntu0.26.04.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq-dev: 18.7-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj-dev: 9.7.1-1
   ubuntu_26_04/libproj25: 9.7.1-1
@@ -331,11 +331,11 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
   ubuntu_26_04/libyuv-dev: 0.0.1922.20260106-1
   ubuntu_26_04/libyuv0: 0.0.1922.20260106-1
-  ubuntu_26_04/libzstd-dev: 1.5.7+dfsg-3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd-dev: 1.5.7+dfsg-3ubuntu0.1
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/m4: 1.4.21-1
   ubuntu_26_04/mawk: 1.3.4.20260129-1
@@ -348,10 +348,10 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/nettle-dev: 3.10.2-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/pinentry-curses: 1.3.2-3ubuntu1
   ubuntu_26_04/pkgconf: 2.5.1-4
   ubuntu_26_04/pkgconf-bin: 2.5.1-4
@@ -508,8 +508,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -558,7 +558,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -606,7 +606,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -620,12 +620,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4.1
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.1
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -724,7 +724,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsoxr0: 0.1.3-4.1
   ubuntu_26_04/libspa-0.2-modules: 1.6.2-1ubuntu1.1
@@ -828,13 +828,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -846,10 +846,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -1031,8 +1031,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -1081,7 +1081,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -1129,7 +1129,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -1143,12 +1143,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4.1
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.1
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -1247,7 +1247,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsoxr0: 0.1.3-4.1
   ubuntu_26_04/libspa-0.2-modules: 1.6.2-1ubuntu1.1
@@ -1351,13 +1351,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -1369,10 +1369,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -1554,8 +1554,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -1604,7 +1604,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -1652,7 +1652,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -1666,12 +1666,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4.1
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.2
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -1770,7 +1770,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsoxr0: 0.1.3-4.1
   ubuntu_26_04/libspa-0.2-modules: 1.6.2-1ubuntu1.2
@@ -1874,13 +1874,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -1892,10 +1892,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -2077,8 +2077,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -2127,7 +2127,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -2175,7 +2175,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -2189,12 +2189,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4.1
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.2
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -2293,7 +2293,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsoxr0: 0.1.3-4.1
   ubuntu_26_04/libspa-0.2-modules: 1.6.2-1ubuntu1.2
@@ -2397,13 +2397,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -2415,10 +2415,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -2600,8 +2600,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -2650,7 +2650,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -2698,7 +2698,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -2712,12 +2712,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.1
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -2816,7 +2816,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsoxr0: 0.1.3-4.1
   ubuntu_26_04/libspa-0.2-modules: 1.6.2-1ubuntu1.1
@@ -2920,13 +2920,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -2938,10 +2938,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -3128,8 +3128,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -3178,7 +3178,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -3228,7 +3228,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -3242,12 +3242,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.1
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -3346,7 +3346,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsource-highlight-common: 3.1.9-4.3build2
   ubuntu_26_04/libsource-highlight4t64: 3.1.9-4.3build2
@@ -3454,13 +3454,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -3472,10 +3472,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -3635,7 +3635,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libelf1t64: 0.190-1.1ubuntu0.2
   ubuntu_24_04/libevdev2: 1.13.1+dfsg-1build1
   ubuntu_24_04/libexiv2-27: 0.27.6-1ubuntu0.3
-  ubuntu_24_04/libexpat1: 2.6.1-2ubuntu0.8
+  ubuntu_24_04/libexpat1: 2.6.1-2ubuntu0.9
   ubuntu_24_04/libext2fs2t64: 1.47.0-2.4~exp1ubuntu4.1
   ubuntu_24_04/libfcgi0t64: 2.4.2-2.1ubuntu0.24.04.1
   ubuntu_24_04/libffi8: 3.4.6-1build1
@@ -3671,12 +3671,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libgstreamer-plugins-base1.0-0: 1.24.2-1ubuntu0.7
   ubuntu_24_04/libgstreamer1.0-0: 1.24.2-1ubuntu0.2
   ubuntu_24_04/libgudev-1.0-0: 1:238-5ubuntu1
-  ubuntu_24_04/libharfbuzz0b: 8.3.0-2build2
+  ubuntu_24_04/libharfbuzz0b: 8.3.0-2ubuntu0.1
   ubuntu_24_04/libhogweed6t64: 3.9.1-2.2build1.1
   ubuntu_24_04/libhwasan0: 14.2.0-4ubuntu2~24.04.1
   ubuntu_24_04/libhyphen0: 2.8.8-7build3
   ubuntu_24_04/libice6: 2:1.0.10-1build3
-  ubuntu_24_04/libicu74: 74.2-1ubuntu3.2
+  ubuntu_24_04/libicu74: 74.2-1ubuntu3.3
   ubuntu_24_04/libidn2-0: 2.3.7-2build1.1
   ubuntu_24_04/libinput-bin: 1.25.0-1ubuntu3.7
   ubuntu_24_04/libinput10: 1.25.0-1ubuntu3.7
@@ -3716,7 +3716,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libnghttp2-14: 1.59.0-1ubuntu0.5
   ubuntu_24_04/libnpth0t64: 1.6-3.1build1
   ubuntu_24_04/libogg0: 1.3.5-3build1
-  ubuntu_24_04/libopenjp2-7: 2.5.0-2ubuntu0.5
+  ubuntu_24_04/libopenjp2-7: 2.5.0-2ubuntu0.6
   ubuntu_24_04/libopus0: 1.4-1build1
   ubuntu_24_04/liborc-0.4-0t64: 1:0.4.38-1ubuntu0.1
   ubuntu_24_04/libp11-kit0: 0.25.3-4ubuntu2.2
@@ -3730,7 +3730,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libperl5.38t64: 5.38.2-3.2ubuntu0.7
   ubuntu_24_04/libpixman-1-0: 0.42.2-1build1
   ubuntu_24_04/libpng16-16t64: 1.6.43-5ubuntu0.7
-  ubuntu_24_04/libpq5: 16.15-0ubuntu0.24.04.1
+  ubuntu_24_04/libpq5: 16.16-0ubuntu0.24.04.1
   ubuntu_24_04/libproc2-0: 2:4.0.4-4ubuntu3.2
   ubuntu_24_04/libproj25: 9.4.0-1build2
   ubuntu_24_04/libprotobuf-lite32t64: 3.21.12-8.2ubuntu0.4
@@ -3793,7 +3793,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libsharpyuv0: 1.3.2-0.4build3
   ubuntu_24_04/libsm6: 2:1.2.3-1build3
   ubuntu_24_04/libsmartcols1: 2.39.3-9ubuntu6.7
-  ubuntu_24_04/libsndfile1: 1.2.2-1ubuntu5.24.04.2
+  ubuntu_24_04/libsndfile1: 1.2.2-1ubuntu5.24.04.3
   ubuntu_24_04/libspatialindex6: 1.9.3-3build1
   ubuntu_24_04/libspatialite8t64: 5.1.0-3build1
   ubuntu_24_04/libsqlite3-0: 3.45.1-1ubuntu2.12
@@ -3862,9 +3862,9 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libxxf86vm1: 1:1.1.4-1build4
   ubuntu_24_04/libxxhash0: 0.8.2-2build1
   ubuntu_24_04/libzip4t64: 1.7.3-1.1ubuntu2
-  ubuntu_24_04/libzstd1: 1.5.5+dfsg2-2build1.1
+  ubuntu_24_04/libzstd1: 1.5.5+dfsg2-2ubuntu0.1
   ubuntu_24_04/lighttpd: 1.4.74-1ubuntu3
-  ubuntu_24_04/linux-libc-dev: 6.8.0-151.151
+  ubuntu_24_04/linux-libc-dev: 6.8.0-155.155
   ubuntu_24_04/login: 1:4.13+dfsg1-4ubuntu3.2
   ubuntu_24_04/logsave: 1.47.0-2.4~exp1ubuntu4.1
   ubuntu_24_04/mawk: 1.3.4.20240123-1build1
@@ -4051,8 +4051,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -4101,7 +4101,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
   ubuntu_26_04/libhwy1t64: 1.3.0-2
   ubuntu_26_04/libice6: 2:1.1.1-1build1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libinih1: 61-1ubuntu1
   ubuntu_26_04/libinireader0: 61-1ubuntu1
@@ -4149,7 +4149,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libnuma1: 2.0.19-1build1
   ubuntu_26_04/libogg0: 1.3.6-2
   ubuntu_26_04/libopengl0: 1.7.0-3
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libopenmpt0t64: 0.8.4-1
   ubuntu_26_04/libopus0: 1.6.1-1
   ubuntu_26_04/libp11-kit0: 0.26.2-2
@@ -4163,12 +4163,12 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4
   ubuntu_26_04/libpcre2-16-0: 10.46-1ubuntu0.1
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpgm-5.3-0t64: 5.3.128~dfsg-2.1build2
   ubuntu_26_04/libpipewire-0.3-0t64: 1.6.2-1ubuntu1.1
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libprotobuf-lite32t64: 3.21.12-15ubuntu1.1
@@ -4267,7 +4267,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libsm6: 2:1.2.6-1build1
   ubuntu_26_04/libsmartcols1: 2.41.3-3ubuntu2.4
   ubuntu_26_04/libsnappy1v5: 1.2.2-2
-  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.1
+  ubuntu_26_04/libsndfile1: 1.2.2-4ubuntu0.26.04.2
   ubuntu_26_04/libsodium23: 1.0.18-2
   ubuntu_26_04/libsoxr0: 0.1.3-4.1
   ubuntu_26_04/libspa-0.2-modules: 1.6.2-1ubuntu1.1
@@ -4371,13 +4371,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libz3-4: 4.13.3-1build1
   ubuntu_26_04/libzip5: 1.11.4-2
   ubuntu_26_04/libzmq5: 4.3.5-1build3
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/libzvbi-common: 0.2.44-1ubuntu2
   ubuntu_26_04/libzvbi0t64: 0.2.44-1ubuntu2
   ubuntu_26_04/lighttpd: 1.4.82-2ubuntu2
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -4389,10 +4389,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/ocl-icd-libopencl1: 2.3.4-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
   ubuntu_26_04/python-is-python3: 3.13.3-1+build1
@@ -4571,8 +4571,8 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
   ubuntu_26_04/liberror-perl: 0.17030-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
   ubuntu_26_04/libfontconfig1: 2.17.1-3ubuntu1
@@ -4600,7 +4600,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libharfbuzz0b: 12.3.2-2
   ubuntu_26_04/libhogweed6t64: 3.10.2-1
   ubuntu_26_04/libhwasan0: 16-20260322-1ubuntu1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libisl23: 0.27-1build1
   ubuntu_26_04/libitm1: 16-20260322-1ubuntu1
@@ -4652,7 +4652,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libnpth0t64: 1.8-3build1
   ubuntu_26_04/libnspr4: 2:4.38.2-1ubuntu1
   ubuntu_26_04/libnss3: 2:3.120-1ubuntu2.2
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libp11-kit0: 0.26.2-2
   ubuntu_26_04/libpam-modules: 1.7.0-5ubuntu3.2
   ubuntu_26_04/libpam-modules-bin: 1.7.0-5ubuntu3.2
@@ -4661,11 +4661,11 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libpango-1.0-0: 1.57.0-1
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpkgconf7: 2.5.1-4
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libpsl5t64: 0.21.2-1.1build2
@@ -4752,10 +4752,10 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libxtst6: 2:1.2.5-1ubuntu0.1
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
   ubuntu_26_04/libz3-4: 4.13.3-1build1
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/linux-libc-dev: 7.0.0-44.44
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/make: 4.4.1-3
   ubuntu_26_04/mawk: 1.3.4.20260129-1
@@ -5107,10 +5107,10 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/npm: 9.2.0~ds3-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/pinentry-curses: 1.3.2-3ubuntu1
   ubuntu_26_04/pkg-config: 2.5.1-4
   ubuntu_26_04/pkgconf: 2.5.1-4
@@ -5250,7 +5250,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
   ubuntu_26_04/liberror-perl: 0.17030-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
   ubuntu_26_04/libfontconfig1: 2.17.1-3ubuntu1
@@ -5274,7 +5274,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libgssapi-krb5-2: 1.22.1-2ubuntu4.3
   ubuntu_26_04/libharfbuzz0b: 12.3.2-2
   ubuntu_26_04/libhogweed6t64: 3.10.2-1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libjbig0: 2.1-6.1ubuntu3
   ubuntu_26_04/libjpeg-turbo8: 2.1.5-4ubuntu4
@@ -5312,7 +5312,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libnpth0t64: 1.8-3build1
   ubuntu_26_04/libnspr4: 2:4.38.2-1ubuntu1
   ubuntu_26_04/libnss3: 2:3.120-1ubuntu2.2
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libp11-kit0: 0.26.2-2
   ubuntu_26_04/libpam-modules: 1.7.0-5ubuntu3.2
   ubuntu_26_04/libpam-modules-bin: 1.7.0-5ubuntu3.2
@@ -5321,10 +5321,10 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libpango-1.0-0: 1.57.0-1
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libpsl5t64: 0.21.2-1.1build2
@@ -5397,9 +5397,9 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libxtst6: 2:1.2.5-1ubuntu0.1
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
   ubuntu_26_04/libz3-4: 4.13.3-1build1
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -5749,10 +5749,10 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/npm: 9.2.0~ds3-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/pinentry-curses: 1.3.2-3ubuntu1
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
@@ -5875,7 +5875,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
   ubuntu_26_04/liberror-perl: 0.17030-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.4
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
   ubuntu_26_04/libfontconfig1: 2.17.1-3ubuntu1
@@ -5899,7 +5899,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libgssapi-krb5-2: 1.22.1-2ubuntu4.3
   ubuntu_26_04/libharfbuzz0b: 12.3.2-2
   ubuntu_26_04/libhogweed6t64: 3.10.2-1
-  ubuntu_26_04/libicu78: 78.2-2ubuntu1
+  ubuntu_26_04/libicu78: 78.2-2ubuntu1.1
   ubuntu_26_04/libidn2-0: 2.3.8-4build1
   ubuntu_26_04/libjbig0: 2.1-6.1ubuntu3
   ubuntu_26_04/libjpeg-turbo8: 2.1.5-4ubuntu4
@@ -5937,7 +5937,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libnpth0t64: 1.8-3build1
   ubuntu_26_04/libnspr4: 2:4.38.2-1ubuntu1
   ubuntu_26_04/libnss3: 2:3.120-1ubuntu2.2
-  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.1
+  ubuntu_26_04/libopenjp2-7: 2.5.4-1ubuntu0.2
   ubuntu_26_04/libp11-kit0: 0.26.2-2
   ubuntu_26_04/libpam-modules: 1.7.0-5ubuntu3.2
   ubuntu_26_04/libpam-modules-bin: 1.7.0-5ubuntu3.2
@@ -5946,10 +5946,10 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libpango-1.0-0: 1.57.0-1
   ubuntu_26_04/libpciaccess0: 0.18.1-1ubuntu4
   ubuntu_26_04/libpcre2-8-0: 10.46-1ubuntu0.1
-  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/libperl5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/libpixman-1-0: 0.46.4-1
   ubuntu_26_04/libpng16-16t64: 1.6.57-1ubuntu0.1
-  ubuntu_26_04/libpq5: 18.6-0ubuntu0.26.04.1
+  ubuntu_26_04/libpq5: 18.7-0ubuntu0.26.04.1
   ubuntu_26_04/libproc2-0: 2:4.0.4-9ubuntu1
   ubuntu_26_04/libproj25: 9.7.1-1
   ubuntu_26_04/libpsl5t64: 0.21.2-1.1build2
@@ -6022,9 +6022,9 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libxtst6: 2:1.2.5-1ubuntu0.1
   ubuntu_26_04/libxxhash0: 0.8.3-2build1
   ubuntu_26_04/libz3-4: 4.13.3-1build1
-  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3
+  ubuntu_26_04/libzstd1: 1.5.7+dfsg-3ubuntu0.1
   ubuntu_26_04/login: 1:4.16.0-2+really2.41.3-3ubuntu2.4
-  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3
+  ubuntu_26_04/login.defs: 1:4.17.4-2ubuntu3.1
   ubuntu_26_04/logsave: 1.47.2-3ubuntu4
   ubuntu_26_04/mawk: 1.3.4.20260129-1
   ubuntu_26_04/media-types: 14.0.0build1
@@ -6374,10 +6374,10 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/npm: 9.2.0~ds3-1
   ubuntu_26_04/openssl: 3.5.5-1ubuntu3.8
   ubuntu_26_04/openssl-provider-legacy: 3.5.5-1ubuntu3.8
-  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3
-  ubuntu_26_04/perl: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.4
-  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.4
+  ubuntu_26_04/passwd: 1:4.17.4-2ubuntu3.1
+  ubuntu_26_04/perl: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-base: 5.40.1-7ubuntu0.5
+  ubuntu_26_04/perl-modules-5.40: 5.40.1-7ubuntu0.5
   ubuntu_26_04/pinentry-curses: 1.3.2-3ubuntu1
   ubuntu_26_04/procps: 2:4.0.4-9ubuntu1
   ubuntu_26_04/proj-data: 9.7.1-1
