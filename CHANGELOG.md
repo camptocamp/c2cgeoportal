@@ -1,3 +1,7 @@
+##### 2.8.1.428
+
+- Update dependency pylint to v4 [SECURITY] (2.8) [c2cgeoportal#13861](https://github.com/camptocamp/c2cgeoportal/pull/13861)
+
 ##### 2.8.1.427
 
 - Lock file maintenance (2.8) [c2cgeoportal#13815](https://github.com/camptocamp/c2cgeoportal/pull/13815)
