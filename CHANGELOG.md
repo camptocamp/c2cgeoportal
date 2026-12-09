@@ -1,3 +1,7 @@
+##### 2.8.1.429
+
+- Audit Dpkg 2.8 [c2cgeoportal#13892](https://github.com/camptocamp/c2cgeoportal/pull/13892)
+
 ##### 2.8.1.428
 
 - Update dependency pylint to v4 [SECURITY] (2.8) [c2cgeoportal#13861](https://github.com/camptocamp/c2cgeoportal/pull/13861)
