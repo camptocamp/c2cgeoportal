@@ -1,3 +1,8 @@
+##### 2.10.rc.81
+
+- [Backport 2.10] Update c2cciutils to 1.5.19 to fix CI after markdown-table removal from PyPI [c2cgeoportal#13863](https://github.com/camptocamp/c2cgeoportal/pull/13863)
+- [Backport 2.10] Ignore the pre-existing Trivy findings in the pull request scan [c2cgeoportal#13865](https://github.com/camptocamp/c2cgeoportal/pull/13865)
+
 ##### 2.10.rc.77
 
 - Update dependency cryptography to v51 (2.10) - abandoned [c2cgeoportal#13850](https://github.com/camptocamp/c2cgeoportal/pull/13850)
