@@ -1,3 +1,11 @@
+##### 2.8.1.427
+
+- Lock file maintenance (2.8) [c2cgeoportal#13815](https://github.com/camptocamp/c2cgeoportal/pull/13815)
+- Audit Dpkg 2.8 [c2cgeoportal#13819](https://github.com/camptocamp/c2cgeoportal/pull/13819)
+- Update all patch/minor versions (2.8) [ngeo#10320](https://github.com/camptocamp/ngeo/pull/10320)
+- Update dependency glob to v13 [SECURITY] (2.8) [ngeo#10323](https://github.com/camptocamp/ngeo/pull/10323)
+- Update dependency terser to v5.51.3 [SECURITY] (2.8) [ngeo#10325](https://github.com/camptocamp/ngeo/pull/10325)
+
 ##### 2.8.1.426
 
 - Update all patch/minor versions (2.8) [c2cgeoportal#13809](https://github.com/camptocamp/c2cgeoportal/pull/13809)
