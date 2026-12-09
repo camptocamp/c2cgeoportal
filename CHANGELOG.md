@@ -1,3 +1,9 @@
+##### 2.10.rc.111
+
+- Audit Dpkg 2.10 [c2cgeoportal#13874](https://github.com/camptocamp/c2cgeoportal/pull/13874)
+- Update all patch/minor versions (2.10) [c2cgeoportal#13882](https://github.com/camptocamp/c2cgeoportal/pull/13882)
+- Remove the unused Pebble binary shipped by the Ubuntu 26.04 base image [c2cgeoportal#13889](https://github.com/camptocamp/c2cgeoportal/pull/13889)
+
 ##### 2.10.rc.81
 
 - [Backport 2.10] Update c2cciutils to 1.5.19 to fix CI after markdown-table removal from PyPI [c2cgeoportal#13863](https://github.com/camptocamp/c2cgeoportal/pull/13863)
