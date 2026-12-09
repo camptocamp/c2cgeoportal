@@ -1,3 +1,7 @@
+##### 2.10.rc.77
+
+- Update dependency cryptography to v51 (2.10) - abandoned [c2cgeoportal#13850](https://github.com/camptocamp/c2cgeoportal/pull/13850)
+
 ##### 2.10.rc.45
 
 - Update dependency terser to v5.51.3 [SECURITY] (2.10) [c2cgeoportal#13835](https://github.com/camptocamp/c2cgeoportal/pull/13835)
