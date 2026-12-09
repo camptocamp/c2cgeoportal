@@ -7,7 +7,11 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     apt-get update \
     && apt-get upgrade --assume-yes \
     && apt-get install --assume-yes --no-install-recommends gettext-base python3-pip python3-venv python-is-python3 adduser libgdal-dev build-essential python3-dev \
-    && python3 -m venv --system-site-packages /venv
+    && python3 -m venv --system-site-packages /venv \
+    # The Ubuntu 26.04 image ships Canonical's Pebble as an untracked Go binary (not
+    # patchable by apt, https://bugs.launchpad.net/cloud-images/+bug/2153133), we don't use it
+    && rm -rf /usr/bin/pebble /var/lib/pebble \
+    && test ! -e /usr/bin/pebble
 
 # The Python packages are installed in a dedicated virtual environment to not conflict with the
 # ones provided by the distribution (e.g. python3-packaging cannot be uninstalled by pip because
