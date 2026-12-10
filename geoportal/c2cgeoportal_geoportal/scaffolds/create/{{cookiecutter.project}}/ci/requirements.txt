@@ -1,2 +1,2 @@
-c2cciutils[checks]==1.7.5
+c2cciutils[checks]==1.8.1
 pre-commit==4.7.0

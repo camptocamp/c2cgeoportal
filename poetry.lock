@@ -3147,14 +3147,14 @@ twisted = ["twisted"]
 
 [[package]]
 name = "prospector"
-version = "1.20.1"
+version = "1.21.0"
 description = "Prospector is a tool to analyse Python code by aggregating the result of other tools."
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "prospector-1.20.1-py3-none-any.whl", hash = "sha256:1dc9c8eeab1f70aa4ff4e7747d31376226303495c2cc27727d5cdfb950c0cca9"},
-    {file = "prospector-1.20.1.tar.gz", hash = "sha256:7b6af1e6715962483adc0e4887a0a08ae23dd40727eb0f4fad4214dee804e0ff"},
+    {file = "prospector-1.21.0-py3-none-any.whl", hash = "sha256:364d305d06ca8934c6476d1663c6f0a803328afafe50ba65a4bbd789a885115f"},
+    {file = "prospector-1.21.0.tar.gz", hash = "sha256:86540262b8a20419d94271981157f59d15c25d1cf67dfa95b29c818c87aa204a"},
 ]
 
 [package.dependencies]
@@ -3835,14 +3835,14 @@ python-dateutil = ">=2.8.0"
 
 [[package]]
 name = "pylint"
-version = "4.1.4"
+version = "4.1.5"
 description = "python code static checker"
 optional = false
 python-versions = ">=3.10.0"
 groups = ["main"]
 files = [
-    {file = "pylint-4.1.4-py3-none-any.whl", hash = "sha256:b39fcc762ec4a7fe385d01b8e170fd996847297cdc0e3850bdda1435c74cfd95"},
-    {file = "pylint-4.1.4.tar.gz", hash = "sha256:4c9176dc6c9f1b98b742195f01899b290369d5a27b4b41d1014c17f2f96b26f1"},
+    {file = "pylint-4.1.5-py3-none-any.whl", hash = "sha256:37de19e5e6c853c832ca6e7a619cecf4ba595fd4e27a4bbc576e8f29a09dcd8d"},
+    {file = "pylint-4.1.5.tar.gz", hash = "sha256:e6f1b42eefe7ac926ea0eb50f9528466610e6d77144a3e32357b992aa1adc6d5"},
 ]
 
 [package.dependencies]
@@ -5694,4 +5694,4 @@ test = ["packaging", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<4"
-content-hash = "d7d396994bc7ae6e782cf1ab3a472ffebfc3d900b0674bee92b2afa902dc5a03"
+content-hash = "8f79e9eb39f973c9e9793dcd414389b7c9feba1ae488aa7051bad3984ea7e273"

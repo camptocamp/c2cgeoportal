@@ -74,7 +74,7 @@ azure-storage-blob = "12.31.1"
 simple_openid_connect = '2.5.0' # geoportal
 pkce = '1.0.3' # geoportal
 basicauth = "1.0.0"
-prospector = { version = "1.20.1", extras = ["with_mypy", "with_bandit", "with_pyroma", "with_ruff"] }
+prospector = { version = "1.21.0", extras = ["with_mypy", "with_bandit", "with_pyroma", "with_ruff"] }
 prospector-profile-duplicated = "1.12.0"
 prospector-profile-utils  = "1.27.0"
 ruff = "0.17.6"
@@ -83,7 +83,7 @@ certifi = "2026.11.20"
 cryptography = "51.0.1"
 crypt-r = {version = "3.13.1", python = ">=3.13"}
 setuptools = "80.10.2"
-pylint = "4.1.4"
+pylint = "4.1.5"
 
 [tool.poetry.group.dev.dependencies]
 applications-download = "1.7.0" # Download applications in the tools Docker image
