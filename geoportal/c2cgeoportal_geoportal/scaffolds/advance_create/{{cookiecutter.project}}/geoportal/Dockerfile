@@ -5,8 +5,12 @@ FROM ghcr.io/camptocamp/geomapfish-tools:{{cookiecutter.geomapfish_version_tag_e
 LABEL org.opencontainers.image.authors="Camptocamp <info@camptocamp.com>"
 
 COPY requirements.txt /tmp/requirements.txt
-RUN --mount=type=cache,target=/root/.cache \
-    python3 -m pip install --disable-pip-version-check --requirement=/tmp/requirements.txt
+RUN --mount=type=cache,target=/var/lib/apt/lists \
+    --mount=type=cache,target=/var/cache,sharing=locked \
+    --mount=type=cache,target=/root/.cache \
+    apt-get update \
+    && apt-get install --assume-yes --no-install-recommends gcc g++ python3-dev libpq-dev \
+    && python3 -m pip install --disable-pip-version-check --requirement=/tmp/requirements.txt
 
 WORKDIR /app
 COPY webpack.*.js Makefile CONST_Makefile /app/
@@ -26,8 +30,16 @@ CMD [ "webpack", "serve", "--open", "--mode=development", "--watch", "--no-inlin
 FROM ghcr.io/camptocamp/geomapfish:{{cookiecutter.geomapfish_major_version_tag_env}} AS runner
 
 COPY requirements.txt /tmp/requirements.txt
-RUN --mount=type=cache,target=/root/.cache \
-    python3 -m pip install --disable-pip-version-check --requirement=/tmp/requirements.txt
+# The build dependencies are removed in the same layer to keep the published image free of them
+RUN --mount=type=cache,target=/var/lib/apt/lists \
+    --mount=type=cache,target=/var/cache,sharing=locked \
+    --mount=type=cache,target=/root/.cache \
+    apt-get update \
+    && apt-get install --assume-yes --no-install-recommends gcc g++ python3-dev libpq-dev \
+    && python3 -m pip install --disable-pip-version-check --requirement=/tmp/requirements.txt \
+    && apt-get purge --assume-yes --auto-remove gcc g++ python3-dev libpq-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get clean
 
 WORKDIR /app
 COPY . /app
