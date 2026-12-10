@@ -94,3 +94,5 @@ mappyfile = "0.9.7"
 c2cciutils = { version = "~1.5.19", extras = ["checks"], python = ">=3.10" }
 mapbox-vector-tile = "2.0.1"
 responses = "0.22.0"
+# Used on upgrade, 4.7.0 requires Python >= 3.11, the tools images are built with Python 3.10
+pre-commit = { version = "4.6.2", python = ">=3.10" }
