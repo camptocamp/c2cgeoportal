@@ -203,10 +203,8 @@ RUN ln -s /opt/c2cgeoportal/commons/c2cgeoportal_commons/alembic /opt \
 
 # Remove the build dependencies (that pull libc6-dev and linux-libc-dev) from the published image,
 # they have to be reinstalled in the same RUN layer when some packages need to be compiled
-RUN --mount=type=cache,target=/var/lib/apt/lists \
-    --mount=type=cache,target=/var/cache,sharing=locked \
-    apt-get update \
-    && apt-get purge --assume-yes --auto-remove \
+RUN --mount=type=cache,target=/var/cache,sharing=locked \
+    apt-get purge --assume-yes --auto-remove \
         g++ gcc python3-dev libpython3-dev pkg-config libpq-dev \
         libc6-dev libc-dev-bin linux-libc-dev \
     && apt-get auto-remove --assume-yes \
@@ -230,10 +228,8 @@ RUN rm --recursive --force -- geoportal/c2cgeoportal_geoportal/scaffolds \
 FROM base AS runner
 
 # Remove the build dependencies (that pull libc6-dev and linux-libc-dev) from the published image
-RUN --mount=type=cache,target=/var/lib/apt/lists \
-    --mount=type=cache,target=/var/cache,sharing=locked \
-    apt-get update \
-    && apt-get purge --assume-yes --auto-remove \
+RUN --mount=type=cache,target=/var/cache,sharing=locked \
+    apt-get purge --assume-yes --auto-remove \
         binutils gcc g++ python3-dev libpython3-dev libpq-dev \
         libc6-dev libc-dev-bin linux-libc-dev \
     && apt-get auto-remove --assume-yes \
