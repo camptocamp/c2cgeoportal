@@ -1,3 +1,8 @@
+##### 2.10.rc.128
+
+- Update CI dependencies (2.10) [c2cgeoportal#13888](https://github.com/camptocamp/c2cgeoportal/pull/13888)
+- Audit Dpkg 2.10 [c2cgeoportal#13893](https://github.com/camptocamp/c2cgeoportal/pull/13893)
+
 ##### 2.10.rc.111
 
 - Audit Dpkg 2.10 [c2cgeoportal#13874](https://github.com/camptocamp/c2cgeoportal/pull/13874)
