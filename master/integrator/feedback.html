@@ -50,6 +50,8 @@
 <span class="w">     </span><span class="c1"># Used to send a feedback notification email</span>
 <span class="w">     </span><span class="nt">email_from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">info@camptocamp.com</span>
 <span class="w">     </span><span class="nt">email_subject</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Feedback - Map viewer</span>
+<span class="w">     </span><span class="nt">email_to</span><span class="p">:</span>
+<span class="w">         </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">admin@example.com</span>
 <span class="w">     </span><span class="nt">email_body</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">         </span><span class="no">This is an automated email. A new feedback has been inserted in the database.</span>
 
@@ -74,8 +76,10 @@ and <code class="docutils literal notranslate"><span class="pre">email</span></c
 <p>The service exposes a <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/feedback</span></code> endpoint. The frontend can access it
 through the <code class="docutils literal notranslate"><span class="pre">feedbackUrl</span></code> route entrypoint, configured in
 <code class="docutils literal notranslate"><span class="pre">interfaces_config.default.routes.feedbackUrl</span></code> in the <code class="docutils literal notranslate"><span class="pre">vars.yaml</span></code> file.</p>
-<p>When a user provides an email address in the <code class="docutils literal notranslate"><span class="pre">email_optional</span></code> field, a
-notification email is sent to that address using the configured SMTP server.</p>
+<p>On every new feedback, a notification email is sent to all the addresses
+configured in <code class="docutils literal notranslate"><span class="pre">feedback.email_to</span></code> using the configured SMTP server.
+In addition, when a user provides an email address in the <code class="docutils literal notranslate"><span class="pre">email_optional</span></code>
+field, an acknowledgment email is sent to that address.</p>
 <p>If the SMTP host ends with a colon (<cite>:</cite>) followed by a number, and
 there is no port specified, that suffix will be stripped off and the
 number interpreted as the port number to use.</p>
