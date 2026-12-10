@@ -1,3 +1,8 @@
+##### 2.8.1.430
+
+- Remove linux-libc-dev from the published images [c2cgeoportal#13895](https://github.com/camptocamp/c2cgeoportal/pull/13895)
+- Add pre-commit to the dev dependencies used by the tools image [c2cgeoportal#13896](https://github.com/camptocamp/c2cgeoportal/pull/13896)
+
 ##### 2.8.1.429
 
 - Audit Dpkg 2.8 [c2cgeoportal#13892](https://github.com/camptocamp/c2cgeoportal/pull/13892)
