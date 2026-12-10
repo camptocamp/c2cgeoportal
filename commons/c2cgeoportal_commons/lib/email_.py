@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2025, Camptocamp SA
+# Copyright (c) 2013-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -45,7 +45,9 @@ except ModuleNotFoundError:
 _LOG = logging.getLogger(__name__)
 
 
-def send_email_config(settings: dict[str, Any], email_config_name: str, email: str, **kwargs: Any) -> None:
+def send_email_config(
+    settings: dict[str, Any], email_config_name: str, email: str | list[str], **kwargs: Any
+) -> None:
     """Send an email from the config information."""
     smtp_config = settings["smtp"]
     email_config = cast("dict[str, str]", settings[email_config_name])
@@ -53,7 +55,7 @@ def send_email_config(settings: dict[str, Any], email_config_name: str, email: s
     try:
         send_email(
             email_config["email_from"],
-            [email],
+            [email] if isinstance(email, str) else email,
             email_config["email_body"].format(**kwargs),
             email_config["email_subject"],
             smtp_config,

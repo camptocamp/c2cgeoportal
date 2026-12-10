@@ -634,6 +634,11 @@ mapping:
         required: True
         mapping:
           <<: *send_email
+          # The addresses that are notified of every new feedback
+          email_to:
+            type: seq
+            sequence:
+              - type: str
           altcha:
             type: bool
             default: false

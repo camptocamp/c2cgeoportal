@@ -105,8 +105,11 @@ class TestFeedbackView(TestCase):
                 "feedback": "Great app!",
             }
         )
-        result = feedback_post(request)
-        assert result == {"success": True}
+        with patch("c2cgeoportal_geoportal.views.feedback.send_email_config") as mock_send:
+            result = feedback_post(request)
+            assert result == {"success": True}
+            # Without email_to and without email_optional, no email is sent
+            mock_send.assert_not_called()
 
     def test_success_with_email(self) -> None:
         from c2cgeoportal_geoportal.views.feedback import feedback_post
@@ -125,13 +128,59 @@ class TestFeedbackView(TestCase):
             result = feedback_post(request)
             assert result == {"success": True}
             mock_send.assert_called_once()
-            _, kwargs = mock_send.call_args
+            args, kwargs = mock_send.call_args
+            assert args[2] == "admin@example.com"
             assert kwargs["instance"] == "https://example.com/view"
             assert kwargs["user_agent"] == "Mozilla/5.0"
             assert kwargs["application"] == "viewer"
             assert kwargs["permalink"] == "https://example.com/view?theme=Demo"
             assert kwargs["user_email"] == "user@example.com"
             assert kwargs["text"] == "Great app!"
+
+    def test_email_to_admins(self) -> None:
+        from c2cgeoportal_geoportal.views.feedback import feedback_post
+
+        request = self._create_request(
+            {
+                "permalink": "https://example.com/view?theme=Demo",
+                "user_agent": "Mozilla/5.0",
+                "application": "viewer",
+                "email": "user@example.com",
+                "email_optional": "",
+                "feedback": "Great app!",
+            }
+        )
+        request.registry.settings["feedback"]["email_to"] = ["admin1@example.com", "admin2@example.com"]
+        with patch("c2cgeoportal_geoportal.views.feedback.send_email_config") as mock_send:
+            result = feedback_post(request)
+            assert result == {"success": True}
+            mock_send.assert_called_once()
+            args, kwargs = mock_send.call_args
+            assert args[2] == ["admin1@example.com", "admin2@example.com"]
+            assert kwargs["instance"] == "https://example.com/view"
+            assert kwargs["user_email"] == "user@example.com"
+            assert kwargs["text"] == "Great app!"
+
+    def test_email_to_admins_and_email_optional(self) -> None:
+        from c2cgeoportal_geoportal.views.feedback import feedback_post
+
+        request = self._create_request(
+            {
+                "permalink": "https://example.com/view?theme=Demo",
+                "user_agent": "Mozilla/5.0",
+                "application": "viewer",
+                "email": "user@example.com",
+                "email_optional": "ack@example.com",
+                "feedback": "Great app!",
+            }
+        )
+        request.registry.settings["feedback"]["email_to"] = ["admin@example.com"]
+        with patch("c2cgeoportal_geoportal.views.feedback.send_email_config") as mock_send:
+            result = feedback_post(request)
+            assert result == {"success": True}
+            assert mock_send.call_count == 2
+            assert mock_send.call_args_list[0][0][2] == ["admin@example.com"]
+            assert mock_send.call_args_list[1][0][2] == "ack@example.com"
 
     def test_altcha_missing(self) -> None:
         from pyramid.httpexceptions import HTTPBadRequest
