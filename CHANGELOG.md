@@ -1,3 +1,9 @@
+##### 2.10.rc.129
+
+- Remove the dead entries of the pre-commit store in the upgrade script [c2cgeoportal#13820](https://github.com/camptocamp/c2cgeoportal/pull/13820)
+- Allow OPTIONS and expose the Allow header for the OGC API Features [c2cgeoportal#13838](https://github.com/camptocamp/c2cgeoportal/pull/13838)
+- Be able to disable the edit protocol of an OGC server [c2cgeoportal#13841](https://github.com/camptocamp/c2cgeoportal/pull/13841)
+
 ##### 2.10.rc.128
 
 - Update CI dependencies (2.10) [c2cgeoportal#13888](https://github.com/camptocamp/c2cgeoportal/pull/13888)
