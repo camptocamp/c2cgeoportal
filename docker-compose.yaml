@@ -63,6 +63,7 @@ services:
       - ./admin/tests:/opt/c2cgeoportal/admin/tests
       - ./commons/tests:/opt/c2cgeoportal/commons/tests
       - ./geoportal/tests:/opt/c2cgeoportal/geoportal/tests
+      - ./scripts:/opt/c2cgeoportal/scripts
     environment:
       - PGHOST=db
       - PGPORT=5432

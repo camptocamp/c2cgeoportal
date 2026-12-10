@@ -29,11 +29,58 @@
 
 
 import argparse
+import contextlib
 import os
 import platform
 import re
+import sqlite3
 import subprocess  # nosec
 import sys
+
+
+def _repair_pre_commit_store(pre_commit_home: str) -> None:
+    """
+    Remove the dead entries of the pre-commit store database.
+
+    The pre-commit store database (db.db) records, for each cloned hook repository, its
+    absolute path. Previous versions of this script mounted the cache to another absolute
+    path (/tmp/.cache) inside the upgrade container, so the database contains entries with
+    /tmp paths that are not valid anymore on the host or with the current same-path mount.
+    pre-commit trusts the database and does not re-clone a repository whose path is missing,
+    it fails instead with an InvalidManifestError; removing the dead entries lets it
+    re-clone the corresponding repositories. Valid entries, recorded by a pre-commit running
+    on the host (without PRE_COMMIT_HOME) or in the container (mounted at the same path),
+    point to the same existing directories and are never removed.
+    """
+    db_path = os.path.join(pre_commit_home, "db.db")
+    if not os.path.isfile(db_path):
+        return
+
+    try:
+        with contextlib.closing(sqlite3.connect(db_path)) as db:
+            dead_paths = [
+                path
+                for (path,) in db.execute("SELECT path FROM repos").fetchall()
+                # This is exactly the file whose absence triggers the InvalidManifestError.
+                if not os.path.isfile(os.path.join(path, ".pre-commit-hooks.yaml"))
+            ]
+            for path in dead_paths:
+                db.execute("DELETE FROM repos WHERE path = ?", (path,))
+            db.commit()
+    except sqlite3.Error as exception:
+        # The cache is optional, we don't want to block the upgrade if we can't repair it.
+        print(
+            f"Warning: unable to repair the pre-commit cache '{db_path}': {exception}",
+            file=sys.stderr,
+        )
+        return
+
+    if dead_paths:
+        print(
+            f"Removed {len(dead_paths)} dead entries from the pre-commit cache '{db_path}', "
+            "they will be cloned again by pre-commit.",
+            file=sys.stderr,
+        )
 
 
 def _main() -> None:
@@ -138,6 +185,7 @@ def _main() -> None:
                     file=sys.stderr,
                 )
             if os.access(cache_dir, os.W_OK):
+                _repair_pre_commit_store(os.path.join(cache_dir, "pre-commit"))
                 # Mount the cache at the same absolute path inside the container: pre-commit
                 # records absolute paths in its store (db.db) and they must stay valid outside
                 # of the container (host pre-commit runs, GitHub Actions cache, ...).

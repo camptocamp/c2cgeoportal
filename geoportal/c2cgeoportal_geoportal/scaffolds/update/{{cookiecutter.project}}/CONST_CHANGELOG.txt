@@ -49,6 +49,14 @@ Information
 5. The feedback service now sends a notification email to the administrators on every new feedback,
    configure the recipient addresses with `feedback.email_to` in your `vars.yaml` file.
 
+6. The pre-commit cache of the upgrade container is now mounted at the same absolute path
+   inside and outside of the container (https://github.com/camptocamp/c2cgeoportal/pull/13776).
+   The caches polluted by the previous versions, that contain entries recorded with `/tmp/...`
+   paths, can make pre-commit fail with an `InvalidManifestError`
+   (`=====> /tmp/.cache/pre-commit/repoXXXX/.pre-commit-hooks.yaml is not a file`), the upgrade
+   script removes these dead entries automatically, for the other pre-commit runs you can clean
+   the cache with: `pre-commit clean`.
+
 Changes to apply
 ================
 
