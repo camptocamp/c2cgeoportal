@@ -106,6 +106,12 @@ commits:
         sha: bfdd30a5ea6253236aa10edbbefe75da199d7858
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/bfdd30a5ea6253236aa10edbbefe75da199d7858
       sha: 12940df1ed5b77923c1220d7a8ca00e8064a0033
+    145d33fe1b604f864e152d15a665457912940ecc:
+      parents:
+      - html_url: https://github.com/camptocamp/c2cgeoportal/commit/0a639254ebc855648265467a7473b276bba51b9f
+        sha: 0a639254ebc855648265467a7473b276bba51b9f
+        url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/0a639254ebc855648265467a7473b276bba51b9f
+      sha: 145d33fe1b604f864e152d15a665457912940ecc
     14edeb25aa4f4948a03668d8154552e90275ca55:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/1669b30d4d407427be737b94320eaaf71ac3b9e6
@@ -1611,13 +1617,20 @@ commits:
         sha: f487863623829d63d4bd1d481c640a3d3bbdef0f
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/f487863623829d63d4bd1d481c640a3d3bbdef0f
       sha: e524fe71b629d05c800f8b58c27f1d833e57f1f8
-    e67bd68cf: &id040
+    e59da9160: &id040
+      parents:
+      - html_url: https://github.com/camptocamp/c2cgeoportal/commit/145d33fe1b604f864e152d15a665457912940ecc
+        sha: 145d33fe1b604f864e152d15a665457912940ecc
+        url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/145d33fe1b604f864e152d15a665457912940ecc
+      sha: e59da91604aa58efbe601265ac6c52a40242e9de
+    e59da91604aa58efbe601265ac6c52a40242e9de: *id040
+    e67bd68cf: &id041
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/2ee0b606d0fa617ff6712db21ea1c9b8d3cbee00
         sha: 2ee0b606d0fa617ff6712db21ea1c9b8d3cbee00
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/2ee0b606d0fa617ff6712db21ea1c9b8d3cbee00
       sha: e67bd68cf494cfc6e4998e19433d2b525a72ef95
-    e67bd68cf494cfc6e4998e19433d2b525a72ef95: *id040
+    e67bd68cf494cfc6e4998e19433d2b525a72ef95: *id041
     e83660b20852001e249dadbb2d7fd81b9bdac28c:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/d26c73cf1eb2e465d4e73688d3b9e992cf79b803
@@ -1678,20 +1691,20 @@ commits:
         sha: ce3c8543d99c8b694d647fd6e03a1166b9e2640f
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/ce3c8543d99c8b694d647fd6e03a1166b9e2640f
       sha: ee9e8c53a593263f0d7421d914d863259e2136a4
-    eec0efde5: &id041
+    eec0efde5: &id042
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/8fb426349aca36687e0cf6543f58bfaee613cb69
         sha: 8fb426349aca36687e0cf6543f58bfaee613cb69
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/8fb426349aca36687e0cf6543f58bfaee613cb69
       sha: eec0efde5d9817831e247af42a498150f2c1f818
-    eec0efde5d9817831e247af42a498150f2c1f818: *id041
-    ef22bacc2: &id042
+    eec0efde5d9817831e247af42a498150f2c1f818: *id042
+    ef22bacc2: &id043
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/6757adb972904a322650f753495c3c5cb56fc81c
         sha: 6757adb972904a322650f753495c3c5cb56fc81c
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/6757adb972904a322650f753495c3c5cb56fc81c
       sha: ef22bacc2eee928ad57af0eabb01865468812e62
-    ef22bacc2eee928ad57af0eabb01865468812e62: *id042
+    ef22bacc2eee928ad57af0eabb01865468812e62: *id043
     ef4c6e4415d5e766f857fa2830918b1b3bc70b28:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/89898d7ac83f95a0e126dafff8435f7335b200e2
@@ -1707,7 +1720,7 @@ commits:
         sha: e67bd68cf494cfc6e4998e19433d2b525a72ef95
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/e67bd68cf494cfc6e4998e19433d2b525a72ef95
       sha: efc981e22f5df6b0b81dfd33a2968be900a1bae5
-    f064f5bd4: &id043
+    f064f5bd4: &id044
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/464e6b664f39e6713413e6920d93de5dd4378b96
         sha: 464e6b664f39e6713413e6920d93de5dd4378b96
@@ -1716,7 +1729,7 @@ commits:
         sha: 5410dd5c4a87392d486aa950118f79c663eb5227
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/5410dd5c4a87392d486aa950118f79c663eb5227
       sha: f064f5bd433f0e266b349825cbf814bea0f5bc1d
-    f064f5bd433f0e266b349825cbf814bea0f5bc1d: *id043
+    f064f5bd433f0e266b349825cbf814bea0f5bc1d: *id044
     f10eaedde26b37e10e20823735581755ec4b70ba:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/3c89e6b350fce2db61f747bf743e733441deb615
@@ -1741,7 +1754,7 @@ commits:
         sha: 1ea575a4237a353fb235f42212adb4695524b4d1
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/1ea575a4237a353fb235f42212adb4695524b4d1
       sha: f37cf52d338e0556cec77244171e6a7143a33ddc
-    f4801a98d: &id044
+    f4801a98d: &id045
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/f2b6f11e3cfe8b07900bb9b24f6278b2001adb8b
         sha: f2b6f11e3cfe8b07900bb9b24f6278b2001adb8b
@@ -1750,7 +1763,7 @@ commits:
         sha: 3a7262bf003b03c58c34f9415d89c502471e2599
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/3a7262bf003b03c58c34f9415d89c502471e2599
       sha: f4801a98ddb6209b1eef9302f8f6a338a6c0ae71
-    f4801a98ddb6209b1eef9302f8f6a338a6c0ae71: *id044
+    f4801a98ddb6209b1eef9302f8f6a338a6c0ae71: *id045
     f487863623829d63d4bd1d481c640a3d3bbdef0f:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/154e2f74d90f02a140d345e214642822bff00f36
@@ -1787,7 +1800,7 @@ commits:
         sha: edc010dfd45691ecb3f3aa729c3396005c95d245
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/edc010dfd45691ecb3f3aa729c3396005c95d245
       sha: f7f56047d03fa5fefea664a6bcc2bd4eda15644a
-    f835c3b0a: &id045
+    f835c3b0a: &id046
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/647a68d5a4f713e21ef0b3317f4b085d6c39f9b2
         sha: 647a68d5a4f713e21ef0b3317f4b085d6c39f9b2
@@ -1796,7 +1809,7 @@ commits:
         sha: 93f9d133ee0a4069d2b57f84a27516a645aad465
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/93f9d133ee0a4069d2b57f84a27516a645aad465
       sha: f835c3b0afe2791f140a99e9a11097f66c49cc0b
-    f835c3b0afe2791f140a99e9a11097f66c49cc0b: *id045
+    f835c3b0afe2791f140a99e9a11097f66c49cc0b: *id046
     f8c840c838e7d74a30980fb4027f207645db8595:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/bea3f85dedfd11c7bbcad8b55f1860a8ee141ceb
@@ -1827,7 +1840,7 @@ commits:
         sha: 6ae9dcbb223080ce6c3057432a517b0039f0bf42
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/6ae9dcbb223080ce6c3057432a517b0039f0bf42
       sha: fb16ba2ed5618966519d75cbd73391710f88f57c
-    fc3b02d11: &id046
+    fc3b02d11: &id047
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/c3f0681047acd2ca16160285b210f45a6ac6b857
         sha: c3f0681047acd2ca16160285b210f45a6ac6b857
@@ -1836,7 +1849,7 @@ commits:
         sha: f28bdd0ab5fc229e66fd246e6f0499d7de87de23
         url: https://api.github.com/repos/camptocamp/c2cgeoportal/commits/f28bdd0ab5fc229e66fd246e6f0499d7de87de23
       sha: fc3b02d11fe419f3dbf224e94992f3c6348aaa3a
-    fc3b02d11fe419f3dbf224e94992f3c6348aaa3a: *id046
+    fc3b02d11fe419f3dbf224e94992f3c6348aaa3a: *id047
     ff85b5712b1dce41625bddd47a2749863a40bc46:
       parents:
       - html_url: https://github.com/camptocamp/c2cgeoportal/commit/d9e053760ba1415481b0a56bc4172d46e54201b3
@@ -1868,20 +1881,20 @@ commits:
         sha: 9ef8352ff030e0af0cdf4dbefd74d81562afc1af
         url: https://api.github.com/repos/camptocamp/ngeo/commits/9ef8352ff030e0af0cdf4dbefd74d81562afc1af
       sha: 26a6f544d5be27af952a0056863182d33fd7634f
-    28a4abdca: &id047
+    28a4abdca: &id048
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/5da681f9393e51d00c6972b59505432f00ca4f99
         sha: 5da681f9393e51d00c6972b59505432f00ca4f99
         url: https://api.github.com/repos/camptocamp/ngeo/commits/5da681f9393e51d00c6972b59505432f00ca4f99
       sha: 28a4abdca17b39b3a1b524649c257f47056a01e1
-    28a4abdca17b39b3a1b524649c257f47056a01e1: *id047
+    28a4abdca17b39b3a1b524649c257f47056a01e1: *id048
     40779047faa10d3101c57d4c721f1d2561607988:
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/a88a50736cdb294fc5ab14bbf3f4f04fc2e7be4c
         sha: a88a50736cdb294fc5ab14bbf3f4f04fc2e7be4c
         url: https://api.github.com/repos/camptocamp/ngeo/commits/a88a50736cdb294fc5ab14bbf3f4f04fc2e7be4c
       sha: 40779047faa10d3101c57d4c721f1d2561607988
-    43e7778b6: &id048
+    43e7778b6: &id049
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/72318fcad642859a615d5908cfce0334552852e2
         sha: 72318fcad642859a615d5908cfce0334552852e2
@@ -1890,7 +1903,7 @@ commits:
         sha: cab8f666aa434eb22234f3a76a07b99177c88129
         url: https://api.github.com/repos/camptocamp/ngeo/commits/cab8f666aa434eb22234f3a76a07b99177c88129
       sha: 43e7778b6574920b07bf9d279983b82f026647ad
-    43e7778b6574920b07bf9d279983b82f026647ad: *id048
+    43e7778b6574920b07bf9d279983b82f026647ad: *id049
     49f9b5f8d6f5a036577218b026406a09f6793581:
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/26a6f544d5be27af952a0056863182d33fd7634f
@@ -1942,7 +1955,7 @@ commits:
         sha: 037f128cc3747fd4c5f816dfc241d5303b9d01c8
         url: https://api.github.com/repos/camptocamp/ngeo/commits/037f128cc3747fd4c5f816dfc241d5303b9d01c8
       sha: 72318fcad642859a615d5908cfce0334552852e2
-    83422af4e: &id049
+    83422af4e: &id050
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/846f2ac65be48e3809f7708031049cb87804daec
         sha: 846f2ac65be48e3809f7708031049cb87804daec
@@ -1951,8 +1964,8 @@ commits:
         sha: 5b7d371a62e305dc7870677c80e6e57acc2cc489
         url: https://api.github.com/repos/camptocamp/ngeo/commits/5b7d371a62e305dc7870677c80e6e57acc2cc489
       sha: 83422af4ee24d4f5c621da21255ff8c2119c62f4
-    83422af4ee24d4f5c621da21255ff8c2119c62f4: *id049
-    846f2ac65: &id050
+    83422af4ee24d4f5c621da21255ff8c2119c62f4: *id050
+    846f2ac65: &id051
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/d7d68f3f9d6f8d8acf6236ab4ebd6c11aab43a50
         sha: d7d68f3f9d6f8d8acf6236ab4ebd6c11aab43a50
@@ -1961,7 +1974,7 @@ commits:
         sha: 7b8e1384add15c650ce2ca04fb47dc54b6978b15
         url: https://api.github.com/repos/camptocamp/ngeo/commits/7b8e1384add15c650ce2ca04fb47dc54b6978b15
       sha: 846f2ac65be48e3809f7708031049cb87804daec
-    846f2ac65be48e3809f7708031049cb87804daec: *id050
+    846f2ac65be48e3809f7708031049cb87804daec: *id051
     8e3081da6e05210e332ddc67001c567c9b366096:
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/83422af4ee24d4f5c621da21255ff8c2119c62f4
@@ -1971,7 +1984,7 @@ commits:
         sha: 95192b2bc96efcc5c0cd8c1009bbf02baf44ed4d
         url: https://api.github.com/repos/camptocamp/ngeo/commits/95192b2bc96efcc5c0cd8c1009bbf02baf44ed4d
       sha: 8e3081da6e05210e332ddc67001c567c9b366096
-    a86990c64: &id051
+    a86990c64: &id052
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/171f56137511bafe0bb893f68a5b2e40f4b4f72b
         sha: 171f56137511bafe0bb893f68a5b2e40f4b4f72b
@@ -1980,7 +1993,7 @@ commits:
         sha: 0447e7fa612042b0708dd6075cda76193f7a1313
         url: https://api.github.com/repos/camptocamp/ngeo/commits/0447e7fa612042b0708dd6075cda76193f7a1313
       sha: a86990c644b418f8a0374424d98c909a31a729e0
-    a86990c644b418f8a0374424d98c909a31a729e0: *id051
+    a86990c644b418f8a0374424d98c909a31a729e0: *id052
     a88a50736cdb294fc5ab14bbf3f4f04fc2e7be4c:
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/cac4cbe9798a4ff9168c0889cf7c10a3e5708f46
@@ -2011,7 +2024,7 @@ commits:
         sha: 6c4c43a1195e8fee1f50c7d52f5bc30aee2793de
         url: https://api.github.com/repos/camptocamp/ngeo/commits/6c4c43a1195e8fee1f50c7d52f5bc30aee2793de
       sha: d1026c44979a389f6672667fee19874c357c0689
-    d7d68f3f9: &id052
+    d7d68f3f9: &id053
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/43e7778b6574920b07bf9d279983b82f026647ad
         sha: 43e7778b6574920b07bf9d279983b82f026647ad
@@ -2020,7 +2033,7 @@ commits:
         sha: 42718e5bb85401c08dc9cdca4179c2d96e60911a
         url: https://api.github.com/repos/camptocamp/ngeo/commits/42718e5bb85401c08dc9cdca4179c2d96e60911a
       sha: d7d68f3f9d6f8d8acf6236ab4ebd6c11aab43a50
-    d7d68f3f9d6f8d8acf6236ab4ebd6c11aab43a50: *id052
+    d7d68f3f9d6f8d8acf6236ab4ebd6c11aab43a50: *id053
     da2fe00e2:
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/0b710ac8174e1905a4d53689e1c049ef3f1bb307
@@ -2039,13 +2052,13 @@ commits:
         sha: 0e0fa2f6afc1cacd28c6b437671e10e8a197b8b4
         url: https://api.github.com/repos/camptocamp/ngeo/commits/0e0fa2f6afc1cacd28c6b437671e10e8a197b8b4
       sha: da2fe00e216e49abf0eabd5d416d599d676afbe4
-    e96a5e86c: &id053
+    e96a5e86c: &id054
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/8e3081da6e05210e332ddc67001c567c9b366096
         sha: 8e3081da6e05210e332ddc67001c567c9b366096
         url: https://api.github.com/repos/camptocamp/ngeo/commits/8e3081da6e05210e332ddc67001c567c9b366096
       sha: e96a5e86c9d3cc59be2b7db1823c88d2826327eb
-    e96a5e86c9d3cc59be2b7db1823c88d2826327eb: *id053
+    e96a5e86c9d3cc59be2b7db1823c88d2826327eb: *id054
     ebbcf353b1e337f031c42874cb3c5683977a640b:
       parents:
       - html_url: https://github.com/camptocamp/ngeo/commit/d1026c44979a389f6672667fee19874c357c0689
@@ -2135,6 +2148,7 @@ pulls:
       title: Audit Dpkg 2.10
       updated_at: '2026-10-14T18:35:44Z'
     12940df1ed5b77923c1220d7a8ca00e8064a0033: []
+    145d33fe1b604f864e152d15a665457912940ecc: []
     14edeb25aa4f4948a03668d8154552e90275ca55: []
     154e2f74d90f02a140d345e214642822bff00f36: []
     1669b30d4d407427be737b94320eaaf71ac3b9e6: []
@@ -3049,6 +3063,7 @@ pulls:
     e315ce62c2c92365915fb786be032d905ec1b14f: []
     e4dc581f8: []
     e524fe71b629d05c800f8b58c27f1d833e57f1f8: []
+    e59da9160: []
     e67bd68cf:
     - base_ref: '2.10'
       closed_at: '2026-11-14T06:16:56Z'
@@ -3551,4 +3566,7 @@ releases:
   ngeo: e96a5e86c
 - c2cgeoportal: 0a639254e
   name: 2.10.rc.129
+  ngeo: e96a5e86c
+- c2cgeoportal: e59da9160
+  name: 2.10.rc.130
   ngeo: e96a5e86c
