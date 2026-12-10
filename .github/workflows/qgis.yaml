@@ -111,6 +111,10 @@ jobs:
           "! ( docker run --rm camptocamp/geomapfish-qgisserver ldd /usr/local/bin/qgis_mapserv.fcgi | grep 'not
           found' )"
 
+        # Build dependencies (libc6-dev and its linux-libc-dev dependency) must not be published
+      - name: Check that the image does not include linux-libc-dev
+        run: '! docker run --rm --entrypoint=dpkg-query camptocamp/geomapfish-qgisserver --show linux-libc-dev'
+
       - name: Acceptance tests
         run: |
           cd docker/qgisserver
