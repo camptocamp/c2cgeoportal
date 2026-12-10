@@ -73,6 +73,8 @@ def themes_setup(dbsession, transact, default_ogcserver):
     ogc_server_external.query_auth = OGCSERVER_AUTH_NOAUTH
     ogc_server_external.edit_url = "https://wms.geo.admin.ch/edit"
     ogc_server_external.edit_auth = OGCSERVER_AUTH_NOAUTH
+    # The edit protocol is disabled, the `uses.edit` should not be published.
+    ogc_server_external.edit_protocol = None
 
     # An OGC server with "No auth" defined with the internal `config://` schema, the internal
     # schema should be interpreted and never exposed to the client.
@@ -405,10 +407,6 @@ def test_ogc_server(dbsession, transact, themes_setup) -> None:
             "url": "https://wms.geo.admin.ch/",
             "urlWfs": "https://wms.geo.admin.ch/",
             "uses": {
-                "edit": {
-                    "protocol": "OGC API - Features",
-                    "url": "https://wms.geo.admin.ch/edit",
-                },
                 "map": {
                     "protocol": "WMS",
                     "url": "https://wms.geo.admin.ch/",
