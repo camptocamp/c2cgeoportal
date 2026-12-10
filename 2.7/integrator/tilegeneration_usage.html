@@ -405,7 +405,8 @@ meta tiles) is run by the consumers at most once per minute by default, the inte
 be changed with <code class="docutils literal notranslate"><span class="pre">TILECLOUD_CHAIN__POSTGRESQL__MAINTENANCE_INTERVAL</span></code>.</p>
 <p>See the [configuration reference](<a class="reference external" href="https://github.com/camptocamp/tilecloud-chain/blob/master/tilecloud_chain/CONFIG.md#definitions/postgresql">https://github.com/camptocamp/tilecloud-chain/blob/master/tilecloud_chain/CONFIG.md#definitions/postgresql</a>) for the other configuration possibilities.</p>
 <p>With that the admin page is enhance with a job concept with enhanced status and they can be
-canceled, and restarted.</p>
+canceled, and restarted. For a finished job (<code class="docutils literal notranslate"><span class="pre">done</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code> or <code class="docutils literal notranslate"><span class="pre">cancelled</span></code>) the admin page
+displays its total duration, from the job creation to its end.</p>
 <p>When retrying a job in error from the admin page, only the meta tiles currently in error are
 requeued. Successfully generated meta tiles are kept as-is and are not regenerated.</p>
 <p>Note that you should have an external process to clean the old jobs in the database.</p>
@@ -587,7 +588,8 @@ while keeping geometry filtering in the generation pipeline.</p>
 <p>Display queue status:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">generate-controller<span class="w"> </span>--status</span>
 </pre></div></div><p>With Redis/SQS this prints queue counters. With PostgreSQL this prints the job list with
-per-job counters (to generate, pending, in error) and ETA when available.</p>
+per-job counters (to generate, pending, in error), the ETA when the job is running and the
+total duration when the job is finished.</p>
 </section>
 </section>
 <section id="explain-cost">
