@@ -46,9 +46,12 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     --mount=type=bind,from=poetry,source=/tmp,target=/poetry \
     apt-get update \
     && apt-get upgrade --assume-yes \
-    && apt-get install --assume-yes --no-install-recommends libcrypt-dev python3-dev libpq-dev gcc \
+    && apt-get install --assume-yes --no-install-recommends libpq5 libcrypt-dev python3-dev libpq-dev gcc \
     && pip install --disable-pip-version-check --no-deps --requirement=/poetry/requirements.txt \
-    && apt-get remove --assume-yes libcrypt-dev python3-dev libpq-dev gcc
+    && apt-get purge --assume-yes --auto-remove \
+        libcrypt-dev python3-dev libpq-dev gcc libc6-dev libc-dev-bin linux-libc-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get clean
 
 #############################################################################################################
 

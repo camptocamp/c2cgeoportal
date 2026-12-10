@@ -43,6 +43,18 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     && pip freeze > /requirements.txt \
     && adduser www-data root
 
+# Remove the build dependencies (that pull libc6-dev and linux-libc-dev) from the published image,
+# libgdal38 is the runtime library required by the compiled Fiona bindings
+RUN --mount=type=cache,target=/var/lib/apt/lists \
+    --mount=type=cache,target=/var/cache,sharing=locked \
+    apt-get update \
+    && apt-get purge --assume-yes --auto-remove \
+        build-essential libgdal-dev python3-dev libpython3-dev \
+        libc6-dev libc-dev-bin linux-libc-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get install --assume-yes --no-install-recommends libgdal38 \
+    && apt-get clean
+
 ARG VERSION
 ENV VERSION=$VERSION
 
