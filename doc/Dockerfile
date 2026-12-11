@@ -26,12 +26,21 @@ SHELL ["/bin/bash", "-o", "pipefail", "-cux"]
 RUN --mount=type=cache,target=/var/lib/apt/lists \
     --mount=type=cache,target=/var/cache,sharing=locked \
     apt-get update \
-    && apt-get install --assume-yes --no-install-recommends nodejs libpq-dev
+    && apt-get install --assume-yes --no-install-recommends nodejs
 
-RUN --mount=type=cache,target=/var/cache,sharing=locked \
+# The build dependencies (that pull libc6-dev and its linux-libc-dev dependency) are installed and
+# removed in the same layer to compile psycopg2 and keep the published image free of them
+RUN --mount=type=cache,target=/var/lib/apt/lists \
+    --mount=type=cache,target=/var/cache,sharing=locked \
     --mount=type=cache,target=/root/.cache \
     --mount=type=bind,from=poetry,source=/tmp,target=/poetry \
-    python3 -m pip install --disable-pip-version-check --no-deps --requirement=/poetry/requirements.txt
+    apt-get update \
+    && apt-get install --assume-yes --no-install-recommends gcc libpq-dev python3-dev \
+    && python3 -m pip install --disable-pip-version-check --no-deps --requirement=/poetry/requirements.txt \
+    && apt-get purge --assume-yes --auto-remove \
+        gcc libpq-dev python3-dev libpython3-dev libc6-dev libc-dev-bin linux-libc-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get clean
 
 COPY package.json package-lock.json /doc/
 RUN --mount=type=cache,target=/var/cache,sharing=locked \
