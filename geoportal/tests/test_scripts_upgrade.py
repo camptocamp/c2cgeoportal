@@ -27,11 +27,16 @@
 
 """Tests for the pre-commit store repair of the upgrade script."""
 
+from __future__ import annotations
+
 import importlib.util
 import sqlite3
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
-from types import ModuleType
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from types import ModuleType
 
 MANIFEST = ".pre-commit-hooks.yaml"
 
@@ -48,7 +53,7 @@ def _load_upgrade_script() -> ModuleType:
     return module
 
 
-def _create_store(store_dir: Path, entries: list[tuple[str, str]]) -> None:
+def _create_store(store_dir: Path, entries: list[tuple[str, str, str]]) -> None:
     store_dir.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(store_dir / "db.db") as db:
         db.executescript(

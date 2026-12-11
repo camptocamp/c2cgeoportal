@@ -27,13 +27,18 @@
 
 """Tests for the style fixes of the upgrade script."""
 
-from pathlib import Path
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
 
 import pytest
 
 from c2cgeoportal_geoportal.scripts.c2cupgrade import (
     _use_create_template_prettierignore,  # pylint: disable=protected-access
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_no_create_template(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
