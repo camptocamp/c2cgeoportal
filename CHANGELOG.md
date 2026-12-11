@@ -1,3 +1,8 @@
+##### 2.10.rc.172
+
+- Rename the OGC API headers service to mapserver_ogcapi [c2cgeoportal#13840](https://github.com/camptocamp/c2cgeoportal/pull/13840)
+- Test the locally built images in the changelog version check [c2cgeoportal#13915](https://github.com/camptocamp/c2cgeoportal/pull/13915)
+
 ##### 2.10.rc.129
 
 - Remove the dead entries of the pre-commit store in the upgrade script [c2cgeoportal#13820](https://github.com/camptocamp/c2cgeoportal/pull/13820)
