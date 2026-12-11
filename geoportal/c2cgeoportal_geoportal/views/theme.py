@@ -1328,23 +1328,28 @@ class Theme:
                             if name in attributes:
                                 del attributes[name]
 
+                uses: dict[str, dict[str, str | None]] = {
+                    "map": {
+                        "url": map_url,
+                        "protocol": ogc_server.map_protocol,
+                    },
+                    "query": {
+                        "url": query_url,
+                        "protocol": ogc_server.query_protocol,
+                    },
+                }
+                # Not published if the edit protocol is disabled, to not have the clients
+                # trying to get the editable layers on a server that doesn't support it.
+                if ogc_server.edit_protocol is not None:
+                    uses["edit"] = {
+                        "url": edit_url,
+                        "protocol": ogc_server.edit_protocol,
+                    }
+
                 ogc_servers[ogc_server.name] = {
                     "url": url.url() if url else None,
                     "urlWfs": url_wfs.url() if url_wfs else None,
-                    "uses": {
-                        "map": {
-                            "url": map_url,
-                            "protocol": ogc_server.map_protocol,
-                        },
-                        "query": {
-                            "url": query_url,
-                            "protocol": ogc_server.query_protocol,
-                        },
-                        "edit": {
-                            "url": edit_url,
-                            "protocol": ogc_server.edit_protocol,
-                        },
-                    },
+                    "uses": uses,
                     "type": ogc_server.type,
                     "credential": ogc_server.auth != main.OGCSERVER_AUTH_NOAUTH,
                     "imageType": ogc_server.image_type,
