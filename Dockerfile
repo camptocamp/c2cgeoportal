@@ -205,6 +205,14 @@ ENV MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION \
 RUN ln -s /opt/c2cgeoportal/commons/c2cgeoportal_commons/alembic /opt \
     && pip freeze > /requirements.txt
 
+# Remove the build dependencies (that pull libc6-dev and linux-libc-dev) from the published image,
+# they have to be reinstalled in the same RUN layer when some packages need to be compiled
+RUN --mount=type=cache,target=/var/cache,sharing=locked \
+    apt-get purge --assume-yes --auto-remove \
+        g++ gcc python3-dev libpython3-dev pkg-config \
+        libc6-dev libc-dev-bin linux-libc-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get clean
 
 #############################################################################################################
 # Cleaned image used to copy files to the runner
@@ -223,7 +231,7 @@ RUN rm --recursive --force -- geoportal/c2cgeoportal_geoportal/scaffolds \
 
 FROM base AS runner
 
-RUN apt-get remove --yes --auto-remove gcc
+# The build dependencies (that pull libc6-dev and linux-libc-dev) are already removed in the base stage
 
 ARG MAJOR_VERSION
 ENV MAJOR_VERSION=$MAJOR_VERSION
