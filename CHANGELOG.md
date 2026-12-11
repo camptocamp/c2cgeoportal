@@ -1,3 +1,8 @@
+##### 2.8.1.432
+
+- Update dependency cryptography to v51 (2.8) [c2cgeoportal#13848](https://github.com/camptocamp/c2cgeoportal/pull/13848)
+- Keep pkg-config in the geomapfish-tools image [c2cgeoportal#13919](https://github.com/camptocamp/c2cgeoportal/pull/13919)
+
 ##### 2.8.1.431
 
 - Test the locally built images in the changelog version check [c2cgeoportal#13914](https://github.com/camptocamp/c2cgeoportal/pull/13914)
