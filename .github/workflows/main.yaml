@@ -155,6 +155,10 @@ jobs:
         if: always()
       - run: docker compose down
 
+        # Test the locally built images instead of the published ones
+      - run: docker tag camptocamp/geomapfish-tools:latest ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}
+      - run: docker tag camptocamp/geomapfish:latest ghcr.io/camptocamp/geomapfish:${MAJOR_VERSION}
+
       - name: Test version generation for the changelog
         run: scripts/updated_version "$(scripts/get-version --major)" "$(scripts/get-version --major)"
 
