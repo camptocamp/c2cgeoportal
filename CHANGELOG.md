@@ -1,3 +1,7 @@
+##### 2.8.1.431
+
+- Test the locally built images in the changelog version check [c2cgeoportal#13914](https://github.com/camptocamp/c2cgeoportal/pull/13914)
+
 ##### 2.8.1.430
 
 - Remove linux-libc-dev from the published images [c2cgeoportal#13895](https://github.com/camptocamp/c2cgeoportal/pull/13895)
