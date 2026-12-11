@@ -147,6 +147,39 @@
       enabled: false,
       matchDepNames: ['gitpython'],
     },
+    /**
+     * Update the Pipfile files on branch 2.7 without regenerating their lock files.
+     * Renovate can no longer install the detected pipenv 2022.4.30 on the runner
+     * (`Command failed: install-tool pipenv 2022.4.30` in the renovate/artifacts check,
+     * see pull requests #13881 and #13908), and doc/Pipfile.lock is anyway unresolvable:
+     * the doc is built with Python 3.8 while the security floors set in #13643 require a
+     * newer Python (urllib3 2.7.0, requests 2.33.0 and Pillow 12.3.0 require >= 3.10).
+     * The lock files stay frozen (the images install the versions from them) and the
+     * related CVEs are handled by the Snyk audit policy.
+     * The `groupName` null is required to ungroup these dependencies from the
+     * "security packages" group: Renovate only skips the artifact updating when every
+     * upgrade of a grouped branch skips it, and the certifi update of docker/config
+     * (Poetry, with a working lock file update) is grouped by the same name.
+     */
+    {
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['Pipfile', 'doc/Pipfile'],
+      groupName: null,
+      skipArtifactsUpdate: true,
+    },
+    /** Don't propose Pipfile updates that require a newer Python than branch 2.7 uses */
+    {
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['Pipfile'],
+      constraints: {python: '3.10'},
+      constraintsFiltering: 'strict',
+    },
+    {
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['doc/Pipfile'],
+      constraints: {python: '3.8'},
+      constraintsFiltering: 'strict',
+    },
     /** Don't update types-pyyaml on branch 2.8 */
     {
       matchBaseBranches: ['2.8'],
