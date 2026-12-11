@@ -147,6 +147,7 @@ class MapservProxy(OGCProxy):
 
         response = self._proxy_callback(
             cache_control,
+            "mapserver",
             url=_url,
             params=self.params,
             cache=use_cache,
@@ -230,6 +231,7 @@ class MapservProxy(OGCProxy):
 
         return self._proxy_callback(
             cache_control,
+            "mapserver_ogcapi",
             url=_url,
             params=self.params,
             cache=use_cache,
@@ -243,6 +245,7 @@ class MapservProxy(OGCProxy):
     def _proxy_callback(
         self,
         cache_control: Cache,
+        service_name: str,
         url: Url,
         params: dict[str, str],
         **kwargs: Any,
@@ -267,4 +270,10 @@ class MapservProxy(OGCProxy):
 
         content_type = response.headers["Content-Type"]
 
-        return self._build_response(response, content, cache_control, "mapserver", content_type=content_type)
+        return self._build_response(
+            response,
+            content,
+            cache_control,
+            service_name,
+            content_type=content_type,
+        )

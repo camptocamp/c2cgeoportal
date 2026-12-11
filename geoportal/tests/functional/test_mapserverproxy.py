@@ -292,6 +292,31 @@ class TestMapserverproxyView(TestCase):
         # The original Host header is forwarded to build correct links in the OGC API responses
         assert mock_request.call_args.kwargs["headers"]["Host"] == "example.com"
 
+    def test_ogcapi_headers_service(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        request.headers["Host"] = "example.com"
+        request.matchdict = {"ogcserver": "__test_ogc_server"}
+        # The OGC API responses use the `mapserver_ogcapi` headers configuration, not `mapserver`
+        request.registry.settings["headers"] = {
+            "mapserver": {"headers": {"X-Test-Mapserver": "mapserver"}},
+            "mapserver_ogcapi": {"headers": {"X-Test-Ogcapi": "ogcapi"}},
+        }
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response):
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        assert response.headers["X-Test-Ogcapi"] == "ogcapi"
+        assert "X-Test-Mapserver" not in response.headers
+
     def test_ogcapi_forward_path(self) -> None:
         from unittest.mock import MagicMock, patch
 
