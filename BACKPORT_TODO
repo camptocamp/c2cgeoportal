@@ -1,0 +1,20 @@
+Backport of #13919 to 2.10
+
+Error on cherry-picking: 77d28c826e33aac297474dd8d5a41e475e172977
+
+To continue do:
+```bash
+git fetch && \
+  git checkout ghci/backport/13919-to-2.10 && \
+  git reset --hard HEAD^ && \
+  git cherry-pick 77d28c826e33aac297474dd8d5a41e475e172977
+```
+Resolve the conflict, then:
+```bash
+git add <file> && \
+  git cherry-pick --continue
+```
+When all the conflicts are resolved, push the branch:
+```bash
+git push origin HEAD:refs/heads/ghci/backport/13919-to-2.10 --force-with-lease
+```
