@@ -44,6 +44,44 @@ def output(cmd: List[str]) -> bytes:
         return error.output
 
 
+def _get_proj_version(version: str) -> str:
+    try:
+        return (
+            subprocess.check_output(
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "--entrypoint=",
+                    f"ghcr.io/camptocamp/geomapfish:{version}",
+                    "python3",
+                    "-c",
+                    "import pyproj; print(getattr(pyproj, 'proj_version_str', pyproj.__proj_version__))",
+                ]
+            )
+            .decode()
+            .strip()
+        )
+    except subprocess.CalledProcessError:
+        # pkg-config is removed from the recent tools images, kept as fallback for the old ones
+        return (
+            subprocess.check_output(
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "--entrypoint=",
+                    f"ghcr.io/camptocamp/geomapfish-tools:{version}",
+                    "pkg-config",
+                    "--modversion",
+                    "proj",
+                ]
+            )
+            .decode()
+            .strip()
+        )
+
+
 def get_versions(
     version: str, old_version: float
 ) -> Tuple[List[Tuple[str, str]], Dict[str, str], Dict[str, str]]:
@@ -159,20 +197,7 @@ def get_versions(
             ),
             (
                 "Proj",
-                subprocess.check_output(
-                    [
-                        "docker",
-                        "run",
-                        "--rm",
-                        "--entrypoint=",
-                        f"ghcr.io/camptocamp/geomapfish-tools:{version}",
-                        "pkg-config",
-                        "--modversion",
-                        "proj",
-                    ]
-                )
-                .decode()
-                .strip(),
+                _get_proj_version(version),
             ),
         )
     return (
