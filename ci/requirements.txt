@@ -2,5 +2,5 @@ c2cciutils==1.8.1
 pre-commit==4.7.0
 poetry==2.5.2
 poetry-dynamic-versioning[plugin]==1.10.1
-tag-publish[docker]==1.4.4
+tag-publish[docker]==1.5.1
 applications-download==1.8.0
