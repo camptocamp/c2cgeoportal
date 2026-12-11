@@ -1,3 +1,7 @@
+##### 2.8.1.434
+
+- Audit Dpkg 2.8 [c2cgeoportal#13924](https://github.com/camptocamp/c2cgeoportal/pull/13924)
+
 ##### 2.8.1.433
 
 - Update dependency camptocamp/tag-publish to v1.5.1 (2.8) [c2cgeoportal#13910](https://github.com/camptocamp/c2cgeoportal/pull/13910)
