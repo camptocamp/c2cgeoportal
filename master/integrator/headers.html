@@ -104,6 +104,13 @@ in the vars file:</p>
 </pre></div>
 </div>
 </section>
+<section id="options-requests">
+<h2>OPTIONS requests<a class="headerlink" href="#options-requests" title="Link to this heading">¶</a></h2>
+<p>On the routes configured for CORS, the <code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code> method is allowed (preflight and real requests) and the
+<code class="docutils literal notranslate"><span class="pre">Allow</span></code> header listing the supported methods is exposed through <code class="docutils literal notranslate"><span class="pre">Access-Control-Expose-Headers</span></code>, to let
+the OGC API Features clients discover with an <code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code> request the CRUD operations supported by a
+collection.</p>
+</section>
 <section id="global-headers">
 <h2>Global headers<a class="headerlink" href="#global-headers" title="Link to this heading">¶</a></h2>
 <p>For path the not manage with the <code class="docutils literal notranslate"><span class="pre">headers</span></code> section we can use the <code class="docutils literal notranslate"><span class="pre">global_headers</span></code> section
