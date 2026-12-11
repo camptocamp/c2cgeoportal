@@ -12,7 +12,11 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     apt-get update \
     && apt-get upgrade --assume-yes \
     && DEBIAN_FRONTEND=noninteractive apt-get install --assume-yes --no-install-recommends adduser git python3-pip python3-venv \
-    && python3 -m venv /venv
+    && python3 -m venv /venv \
+    # The Ubuntu 26.04 image ships Canonical's Pebble as an untracked Go binary (not
+    # patchable by apt, https://bugs.launchpad.net/cloud-images/+bug/2153133), we don't use it
+    && rm -rf /usr/bin/pebble /var/lib/pebble \
+    && test ! -e /usr/bin/pebble
 
 ENV PATH=/venv/bin:$PATH
 
