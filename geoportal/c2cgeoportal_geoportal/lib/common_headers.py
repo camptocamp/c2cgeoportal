@@ -54,7 +54,7 @@ class Cache(Enum):
     PRIVATE_NO = 3
 
 
-CORS_METHODS = "HEAD, GET, POST, PUT, DELETE"
+CORS_METHODS = "HEAD, GET, POST, PUT, DELETE, PATCH, OPTIONS"
 
 
 def _set_cors_headers(
@@ -76,9 +76,9 @@ def _set_cors_headers(
         return  # Not a CORS request if this header is missing
     origin = request.headers["Origin"]
 
-    if request.method == "OPTIONS" and "Access-Control-Request-Method" not in request.headers:
-        _LOG.warning("CORS preflight query missing the Access-Control-Request-Method header")
-        return
+    # An OPTIONS request without the Access-Control-Request-Method header is not a preflight but a
+    # real CORS request (e.g. the OGC API Features discovery with a request on the OPTIONS method),
+    # it then needs the same CORS response headers as any other cross-origin request.
 
     allowed_origins = cast("list[str]", service_headers_settings.get("access_control_allow_origin", []))
     if origin not in allowed_origins:
@@ -90,7 +90,12 @@ def _set_cors_headers(
             return
 
     response.headers.update(
-        {"Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": CORS_METHODS},
+        {
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Methods": CORS_METHODS,
+            # To let the client read the Allow header of the responses to OPTIONS requests
+            "Access-Control-Expose-Headers": "Allow",
+        },
     )
 
     max_age = service_headers_settings.get("access_control_max_age", 3600)
@@ -112,9 +117,6 @@ def _set_cors_headers(
     if requested_headers:
         # For the moment, we allow all requested headers
         response.headers["Access-Control-Allow-Headers"] = requested_headers
-
-    # If we start using headers in responses, we'll have to add
-    # Access-Control-Expose-Headers
 
 
 def _set_common_headers(
@@ -161,6 +163,7 @@ def set_common_headers(
     response: pyramid.response.Response = None,
     credentials: bool = True,
     content_type: str | None = None,
+    allowed_methods: str | None = None,
 ) -> pyramid.response.Response:
     """Set the common headers."""
     if response is None:
@@ -171,5 +174,8 @@ def set_common_headers(
 
     _set_cors_headers(request, response, service_name, service_headers_settings, credentials)
     if request.method == "OPTIONS":
+        if allowed_methods is not None:
+            # The OGC API Features discovery, the client gets the supported operations from this header
+            response.headers["Allow"] = allowed_methods
         return response
     return _set_common_headers(request, response, service_headers_settings, cache, content_type)
