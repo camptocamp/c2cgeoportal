@@ -183,6 +183,24 @@
       matchDepNames: ['psycopg2'],
     },
     /**
+     * Don't update requests on branch 2.8, the CVE-2026-25645 remediation (requests >= 2.33.0)
+     * requires Python >= 3.10 while the branch supports Python >= 3.9.2, < 3.11, so the security
+     * update cannot be resolved there and the poetry lock file artifact update of the Renovate
+     * pull requests always fails (closed pull requests #13279, #13297, #13432, #13634 and #13923).
+     * The vulnerability is a predictable temp file reuse in `requests.utils.extract_zipped_paths()`,
+     * a utility function not used by c2cgeoportal, and the requirements.txt floors keep the version
+     * updatable to >= 2.33.0 on the Python 3.10 images.
+     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
+     * and would otherwise override a plain `enabled: false`.
+     */
+    {
+      matchDepNames: ['requests'],
+      matchBaseBranches: ['2.8'],
+      force: {
+        enabled: false,
+      },
+    },
+    /**
      * Keep tag-publish < 1.3.0 on branch 2.8: scripts/get-version imports tag_publish.configuration
      * with the runner Python 3.10 of ubuntu-22.04, while tag-publish >= 1.3.0 requires Python >= 3.11
      * (it uses tomllib).
