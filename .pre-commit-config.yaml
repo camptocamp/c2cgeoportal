@@ -46,7 +46,7 @@ repos:
             |\.github/publish/.*
           )$
         additional_dependencies:
-          - poetry==1.8.5 # pypi
+          - poetry==2.3.4 # pypi
       - id: npm-lock
       - id: uv-lock
         additional_dependencies:
