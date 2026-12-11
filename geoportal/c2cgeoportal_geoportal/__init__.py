@@ -764,13 +764,13 @@ def includeme(config: pyramid.config.Configurator) -> None:
     add_cors_route(
         config,
         "/mapserv_proxy/{ogcserver}/ogcapi",
-        "mapserver_ogcapi_mapserver",
+        "mapserver_ogcapi",
         CORS_METHODS,
     )
     add_cors_route(
         config,
         "/mapserv_proxy/{ogcserver}/ogcapi/*path",
-        "mapserver_ogcapi_mapserver",
+        "mapserver_ogcapi",
         CORS_METHODS,
     )
 
