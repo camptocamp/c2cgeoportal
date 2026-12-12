@@ -1,3 +1,7 @@
+##### 2.7.1.383
+
+- Audit Dpkg 2.7 [c2cgeoportal#13930](https://github.com/camptocamp/c2cgeoportal/pull/13930)
+
 ##### 2.7.1.382
 
 - Update dependency cryptography to v51.0.1 (2.7) [c2cgeoportal#13928](https://github.com/camptocamp/c2cgeoportal/pull/13928)
