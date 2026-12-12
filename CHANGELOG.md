@@ -1,3 +1,8 @@
+##### 2.7.1.379
+
+- Update CI dependencies (2.7) [c2cgeoportal#13906](https://github.com/camptocamp/c2cgeoportal/pull/13906)
+- Update dependency camptocamp/tag-publish to v1.5.1 (2.7) [c2cgeoportal#13907](https://github.com/camptocamp/c2cgeoportal/pull/13907)
+
 ##### 2.7.1.378
 
 - Update dependency certifi to v2026.11.20 (2.7) [c2cgeoportal#13908](https://github.com/camptocamp/c2cgeoportal/pull/13908)
