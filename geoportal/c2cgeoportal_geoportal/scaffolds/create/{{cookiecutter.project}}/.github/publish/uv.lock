@@ -443,7 +443,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "tag-publish", extras = ["docker"], specifier = "==1.4.4" }]
+requires-dist = [{ name = "tag-publish", extras = ["docker"], specifier = "==1.5.1" }]
 
 [[package]]
 name = "pydantic"
@@ -676,7 +676,7 @@ wheels = [
 
 [[package]]
 name = "tag-publish"
-version = "1.4.4"
+version = "1.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "githubkit" },
@@ -684,9 +684,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "security-md" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/df/51/dd529b2f1ab5ebcd0acfb52301dc879185bb8c4ce636208ac76f580755e2/tag_publish-1.4.4.tar.gz", hash = "sha256:bf7bbc646c1dc32948950e3f2da924cce81f00d2a28f0e40eea10a0cbd613618", size = 34669, upload-time = "2026-12-01T09:05:00.477Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bd/ff/b61aa87e44ad126b140854b49fbbb3805511b35a28c2fbf6404f089af3a2/tag_publish-1.5.1.tar.gz", hash = "sha256:52b955ac95939740009e4991e0a41daadfb7385f63cb3d036c123cf5555f3bf1", size = 36994, upload-time = "2026-12-06T18:30:16.708Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/97/88/eacd33f058e1118d1ab65cb20fd1967d2bbde904b0a22ec9d06e1458c2db/tag_publish-1.4.4-py3-none-any.whl", hash = "sha256:b16f7c493b4010787c7331181843f531c1f7189a3db1be2336d5fad3e4d4da22", size = 34084, upload-time = "2026-12-01T09:04:59.562Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/b0/1aacbc05817e2e1e65c0b5d304786142034968f9efa4ac7042138c2facad/tag_publish-1.5.1-py3-none-any.whl", hash = "sha256:1d3dfe406ac51b56c20153f9576dffc3772cbd05be7b9aefdf51602c30e1da73", size = 36232, upload-time = "2026-12-06T18:30:15.551Z" },
 ]
 
 [package.optional-dependencies]
