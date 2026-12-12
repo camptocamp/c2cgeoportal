@@ -1,3 +1,7 @@
+##### 2.7.1.378
+
+- Update dependency certifi to v2026.11.20 (2.7) [c2cgeoportal#13908](https://github.com/camptocamp/c2cgeoportal/pull/13908)
+
 ##### 2.7.1.377
 
 - Audit Dpkg 2.7 [c2cgeoportal#13925](https://github.com/camptocamp/c2cgeoportal/pull/13925)
