@@ -1807,18 +1807,21 @@
 <tr class="row-odd"><td><p>type</p></td>
 <td><p><em>integer</em></p></td>
 </tr>
-<tr class="row-even"><td rowspan="3"><ul class="simple">
+<tr class="row-even"><td rowspan="4"><ul class="simple">
 <li><p><strong>hash</strong></p></li>
 </ul>
 </td>
 <td colspan="2"><p><em>Hash</em></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p>The tile hash</p></td>
+<tr class="row-odd"><td colspan="2"><p>The tile hash, a hexadecimal SHA-256 (64 characters) or SHA-1 (40 characters, deprecated) digest</p></td>
 </tr>
 <tr class="row-even"><td><p>type</p></td>
 <td><p><em>string</em></p></td>
 </tr>
-<tr class="row-odd"><td><p>additionalProperties</p></td>
+<tr class="row-odd"><td><p>pattern</p></td>
+<td><p>^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$</p></td>
+</tr>
+<tr class="row-even"><td><p>additionalProperties</p></td>
 <td colspan="2"><p>False</p></td>
 </tr>
 </tbody>
@@ -1850,18 +1853,21 @@
 <tr class="row-odd"><td><p>type</p></td>
 <td><p><em>integer</em></p></td>
 </tr>
-<tr class="row-even"><td rowspan="3"><ul class="simple">
+<tr class="row-even"><td rowspan="4"><ul class="simple">
 <li><p><strong>hash</strong></p></li>
 </ul>
 </td>
 <td colspan="2"><p><em>Hash</em></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p>The meta-tile hash</p></td>
+<tr class="row-odd"><td colspan="2"><p>The meta-tile hash, a hexadecimal SHA-256 (64 characters) or SHA-1 (40 characters, deprecated) digest</p></td>
 </tr>
 <tr class="row-even"><td><p>type</p></td>
 <td><p><em>string</em></p></td>
 </tr>
-<tr class="row-odd"><td><p>additionalProperties</p></td>
+<tr class="row-odd"><td><p>pattern</p></td>
+<td><p>^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$</p></td>
+</tr>
+<tr class="row-even"><td><p>additionalProperties</p></td>
 <td colspan="2"><p>False</p></td>
 </tr>
 </tbody>
