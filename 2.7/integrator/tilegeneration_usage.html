@@ -409,6 +409,28 @@ canceled, and restarted. For a finished job (<code class="docutils literal notra
 displays its total duration, from the job creation to its end.</p>
 <p>When retrying a job in error from the admin page, only the meta tiles currently in error are
 requeued. Successfully generated meta tiles are kept as-is and are not regenerated.</p>
+<p>Meta tiles that failed with a transient error (a timeout, a connection error or a HTTP status
+429 or 5xx, which generally happen on the heavy tiles) can be queued again automatically, slower
+than the initial generation: they are processed only when there is no more meta tile to generate,
+and with a lower concurrency on their host. It is configured in the <code class="docutils literal notranslate"><span class="pre">retry</span></code> section of the
+<code class="docutils literal notranslate"><span class="pre">generation</span></code> section of the main configuration file, with the number of <code class="docutils literal notranslate"><span class="pre">attempts</span></code> and the
+<code class="docutils literal notranslate"><span class="pre">concurrent</span></code> limit of the retry lane, which can be overridden per host name:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">generation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">retry</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">attempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">    </span><span class="nt">concurrent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">    </span><span class="nt">hosts</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">mapserv.internal</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">attempts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">        </span><span class="nt">concurrent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+</pre></div>
+</div>
+<p>Without a <code class="docutils literal notranslate"><span class="pre">retry.attempts</span></code> configuration there is no automatic retry, and a meta tile that
+exhausted its attempts ends in error, as before. The <code class="docutils literal notranslate"><span class="pre">concurrent</span></code> limit of the retry lane
+(default: <code class="docutils literal notranslate"><span class="pre">1</span></code>) can never exceed the <code class="docutils literal notranslate"><span class="pre">concurrent</span></code> limit of the host from the
+[host limit file](<a class="reference external" href="https://github.com/camptocamp/tilecloud-chain/blob/master/tilecloud_chain/HOST_LIMIT.md">https://github.com/camptocamp/tilecloud-chain/blob/master/tilecloud_chain/HOST_LIMIT.md</a>),
+it is capped to it with a warning in the logs when configured higher. This feature is only
+implemented for the PostgreSQL queue.</p>
 <p>Note that you should have an external process to clean the old jobs in the database.</p>
 </section>
 <section id="amazon-services">
@@ -797,6 +819,19 @@ and displays the response in a “Feature info” panel.</p>
 If the page must load images from external servers (for example images referenced by GetFeatureInfo HTML
 responses), add their URLs, comma separated, to the <code class="docutils literal notranslate"><span class="pre">TILECLOUD_CHAIN__SECURITY__ADMIN_TEST_IMG_SRC</span></code>
 environment variable; they are added to the <code class="docutils literal notranslate"><span class="pre">img-src</span></code> directive of the test page CSP.</p>
+</section>
+<section id="docker-image">
+<h2>Docker image<a class="headerlink" href="#docker-image" title="Permalink to this headline">¶</a></h2>
+<p>The Docker image runs as <code class="docutils literal notranslate"><span class="pre">www-data</span></code> (uid/gid <code class="docutils literal notranslate"><span class="pre">33</span></code>), not as <code class="docutils literal notranslate"><span class="pre">root</span></code>:</p>
+<ul class="simple">
+<li><p>The mounted volumes and the filesystem cache folders must be writable by uid <code class="docutils literal notranslate"><span class="pre">33</span></code>, e.g. with
+<code class="docutils literal notranslate"><span class="pre">fsGroup:</span> <span class="pre">33</span></code> in the Kubernetes pod security context, or by setting the ownership of the host
+folder before mounting it.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">/var/sig/tiles</span></code> folder used by the example configurations is created in the image with the
+correct ownership.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">run</span></code> helper (<code class="docutils literal notranslate"><span class="pre">/usr/bin/run</span></code>, used to run a command with a specific user and umask) still
+requires root, run it with <code class="docutils literal notranslate"><span class="pre">--user=root</span></code>.</p></li>
+</ul>
 </section>
 </section>
 

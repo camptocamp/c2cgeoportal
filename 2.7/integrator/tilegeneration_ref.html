@@ -2772,8 +2772,109 @@
 <tr class="row-even"><td><p>default</p></td>
 <td colspan="2"><p>1</p></td>
 </tr>
+<tr class="row-odd"><td rowspan="17"><ul class="simple">
+<li><p>retry</p></li>
+</ul>
+</td>
+<td colspan="3"><p><em>Retry</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>Configuration of the automatic retry, on the PostgreSQL queue, of the meta tiles that failed with a transient error (timeout, connection error or transient HTTP status, 429 or server error), they are queued again and processed only when there is no more meta tile to generate, with a lower concurrency on their host (main configuration)</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"><ul class="simple">
+<li><p>attempts</p></li>
+</ul>
+</td>
+<td colspan="2"><p><em>Retry attempts</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Number of times a meta tile that failed with a transient error is queued again before being reported in error (default: no automatic retry)</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>integer</em></p></td>
+</tr>
+<tr class="row-even"><td><p>default</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"><ul class="simple">
+<li><p>concurrent</p></li>
+</ul>
+</td>
+<td colspan="2"><p><em>Retry concurrent limit</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Limit of concurrent request, on the same host, for the automatically retried meta tiles, never more than the concurrent limit of the host limit configuration (default: 1)</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>integer</em></p></td>
+</tr>
+<tr class="row-even"><td><p>default</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="4"><ul class="simple">
+<li><p>hosts</p></li>
+</ul>
+</td>
+<td colspan="2"><p><em>Retry hosts</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>The automatic retry configuration by host name, the keys are the host names of the URLs of the layers</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td><p>additionalProperties</p></td>
+<td><p><a class="reference internal" href="#retry-host">Retry host</a></p></td>
+</tr>
 <tr class="row-odd"><td><p>additionalProperties</p></td>
+<td colspan="2"><p>False</p></td>
+</tr>
+<tr class="row-even"><td><p>additionalProperties</p></td>
 <td colspan="3"><p>False</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="retry-host">
+<span id="retry-host"></span><h3>Retry host<a class="headerlink" href="#retry-host" title="Permalink to this headline">¶</a></h3>
+<p>Automatic retry configuration of a host</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p>type</p></td>
+<td colspan="2"><p><em>object</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="3"><p>properties</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="3"><ul class="simple">
+<li><p>attempts</p></li>
+</ul>
+</td>
+<td colspan="2"><p><em>Retry attempts</em></p></td>
+</tr>
+<tr class="row-even"><td colspan="2"><p>Number of times a meta tile that failed with a transient error is queued again before being reported in error (default: the top level retry attempts)</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p><em>integer</em></p></td>
+</tr>
+<tr class="row-even"><td rowspan="3"><ul class="simple">
+<li><p>concurrent</p></li>
+</ul>
+</td>
+<td colspan="2"><p><em>Retry concurrent limit</em></p></td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p>Limit of concurrent request, on the host, for the automatically retried meta tiles, never more than the concurrent limit of the host limit configuration (default: 1)</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p><em>integer</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>additionalProperties</p></td>
+<td colspan="2"><p>False</p></td>
 </tr>
 </tbody>
 </table>
