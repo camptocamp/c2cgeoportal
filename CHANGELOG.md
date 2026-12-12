@@ -1,3 +1,7 @@
+##### 2.7.1.382
+
+- Update dependency cryptography to v51.0.1 (2.7) [c2cgeoportal#13928](https://github.com/camptocamp/c2cgeoportal/pull/13928)
+
 ##### 2.7.1.381
 
 - Update dependency certifi to v2026.11.20 (2.7) [c2cgeoportal#13929](https://github.com/camptocamp/c2cgeoportal/pull/13929)
