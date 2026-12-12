@@ -1,3 +1,7 @@
+##### 2.7.1.381
+
+- Update dependency certifi to v2026.11.20 (2.7) [c2cgeoportal#13929](https://github.com/camptocamp/c2cgeoportal/pull/13929)
+
 ##### 2.7.1.379
 
 - Update CI dependencies (2.7) [c2cgeoportal#13906](https://github.com/camptocamp/c2cgeoportal/pull/13906)
