@@ -1,3 +1,7 @@
+##### 2.10.rc.180
+
+- Publish the OGC API root path in the URLs of the themes [c2cgeoportal#13732](https://github.com/camptocamp/c2cgeoportal/pull/13732)
+
 ##### 2.10.rc.172
 
 - Rename the OGC API headers service to mapserver_ogcapi [c2cgeoportal#13840](https://github.com/camptocamp/c2cgeoportal/pull/13840)
