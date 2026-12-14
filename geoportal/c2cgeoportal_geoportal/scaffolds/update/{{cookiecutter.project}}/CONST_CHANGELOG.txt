@@ -53,9 +53,14 @@ Information
    inside and outside of the container (https://github.com/camptocamp/c2cgeoportal/pull/13776).
    The caches polluted by the previous versions, that contain entries recorded with `/tmp/...`
    paths, can make pre-commit fail with an `InvalidManifestError`
-   (`=====> /tmp/.cache/pre-commit/repoXXXX/.pre-commit-hooks.yaml is not a file`), the upgrade
-   script removes these dead entries automatically, for the other pre-commit runs you can clean
-   the cache with: `pre-commit clean`.
+    (`=====> /tmp/.cache/pre-commit/repoXXXX/.pre-commit-hooks.yaml is not a file`), the upgrade
+    script removes these dead entries automatically, for the other pre-commit runs you can clean
+    the cache with: `pre-commit clean`.
+
+7. The URL of a use published by the themes webservice (`uses.<use>.url`) is now the root path of the
+   OGC API, `/mapserv_proxy/<ogc-server>/ogcapi`, when the protocol of the use is an OGC API protocol,
+   and no more the `mapserv_proxy` URL with parameters. The proxied OGC API requests are served by the
+   `Base URL` of the OGC server, the `WFS URL` isn't used for the OGC API.
 
 Changes to apply
 ================

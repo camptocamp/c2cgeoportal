@@ -1033,6 +1033,7 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
                     _(
                         "The WFS server URL. If empty, the <code>Base URL</code> is used. Not used by GeoGirafe.",
                     ),
+                    _("The OGC API requests are served by the <code>Base URL</code>, not by this URL."),
                     _OGCSERVER_URL_SCHEMAS_HELP,
                 ),
                 "column": 2,
@@ -1078,10 +1079,16 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("OGC API path forwarding"),
-                "description": _(
-                    "Forward the full path visible by the client (including the entry point) to the "
-                    "backend for the OGC API requests. Required for backends that build the OGC API "
-                    "links from the request URL like QGIS Server.",
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _(
+                        "Forward the full path visible by the client (including the entry point) to the "
+                        "backend for the OGC API requests. Required for backends that build the OGC API "
+                        "links from the request URL like QGIS Server.",
+                    ),
+                    _(
+                        "<p>The paths of the <code>Query URL</code> and <code>Edit URL</code> are then not "
+                        "used, only their parameters are sent to the backend.</p>"
+                    ),
                 ),
                 "column": 2,
             },
