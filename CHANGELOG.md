@@ -1,3 +1,7 @@
+##### 2.10.rc.205
+
+- Audit Dpkg 2.10 [c2cgeoportal#13904](https://github.com/camptocamp/c2cgeoportal/pull/13904)
+
 ##### 2.10.rc.180
 
 - Publish the OGC API root path in the URLs of the themes [c2cgeoportal#13732](https://github.com/camptocamp/c2cgeoportal/pull/13732)
