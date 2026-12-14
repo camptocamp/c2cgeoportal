@@ -431,10 +431,6 @@ def test_ogc_server(dbsession, transact, themes_setup) -> None:
             "url": "https://wms.geo.admin.ch/",
             "urlWfs": "https://wms.geo.admin.ch/",
             "uses": {
-                "edit": {
-                    "protocol": "OGC API - Features",
-                    "url": "https://wms.geo.admin.ch/edit",
-                },
                 "map": {
                     "protocol": "WMS",
                     "url": "https://wms.geo.admin.ch/",
