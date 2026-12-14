@@ -1,3 +1,7 @@
+##### 2.8.1.437
+
+- Audit Dpkg 2.8 [c2cgeoportal#13935](https://github.com/camptocamp/c2cgeoportal/pull/13935)
+
 ##### 2.8.1.436
 
 - Audit Dpkg 2.8 [c2cgeoportal#13931](https://github.com/camptocamp/c2cgeoportal/pull/13931)
