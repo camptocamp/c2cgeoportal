@@ -107,6 +107,16 @@ jobs:
         if: always()
       - run: make build-config
 
+        # Build dependencies (libc6-dev and its linux-libc-dev dependency) must not be published
+      - name: Check that the images do not include linux-libc-dev
+        run: |-
+          for image in camptocamp/geomapfish:latest camptocamp/geomapfish-tools:latest camptocamp/geomapfish-config:latest; do
+            if docker run --rm --entrypoint=dpkg-query "${image}" --show linux-libc-dev; then
+              echo "${image} contains linux-libc-dev"
+              exit 1
+            fi
+          done
+
       # Build and lint QGIS images
       - run: QGIS_VERSION=3.34-gdal3.8 make build-qgisserver
       - run: QGIS_VERSION=3.34-gdal3.8 make prospector-qgisserver
@@ -249,6 +259,10 @@ jobs:
 
       - run: ci/create-new-project ${HOME}/workspace geomapfishapp
       - run: (cd ${HOME}/workspace/geomapfishapp/; ./build)
+
+        # Build dependencies (libc6-dev and its linux-libc-dev dependency) must not be published
+      - name: Check that the application image does not include linux-libc-dev
+        run: '! docker run --rm --entrypoint=dpkg-query camptocamp/geomapfishapp-geoportal:latest --show linux-libc-dev'
 
       - name: Update the changelog
         run: ci/changelog ${{ steps.version.outputs.full }}
