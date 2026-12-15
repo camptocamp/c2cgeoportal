@@ -44,15 +44,20 @@ def feedback_post(request: pyramid.request.Request) -> dict[str, Any]:
     feedback_settings = request.registry.settings.get("feedback", {})
     if feedback_settings.get("altcha", False):
         verify_altcha_payload(request)
-    if (
-        "permalink" not in request.params
-        or "user_agent" not in request.params
-        or "application" not in request.params
-        or "email" not in request.params
-        or "email_optional" not in request.params
-        or "feedback" not in request.params
-    ):
-        raise HTTPBadRequest(detail="parameter missing")
+    missing = [
+        parameter
+        for parameter in (
+            "permalink",
+            "user_agent",
+            "application",
+            "email",
+            "email_optional",
+            "feedback",
+        )
+        if parameter not in request.params
+    ]
+    if missing:
+        raise HTTPBadRequest(detail=f"parameter missing: {', '.join(missing)}")
 
     new_feedback = Feedback()
     new_feedback.user_agent = request.params["user_agent"]
