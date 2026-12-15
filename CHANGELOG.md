@@ -1,3 +1,12 @@
+##### 2.9.0.664
+
+- Lock file maintenance (2.9) [c2cgeoportal#13816](https://github.com/camptocamp/c2cgeoportal/pull/13816)
+- Update dependency i18next to v26 [SECURITY] (2.9) [ngeo#10311](https://github.com/camptocamp/ngeo/pull/10311)
+- [Backport 2.9] Add an AGENTS.md describing the gh-pages documentation site [ngeo#10316](https://github.com/camptocamp/ngeo/pull/10316)
+- Update all patch/minor versions (2.9) [ngeo#10321](https://github.com/camptocamp/ngeo/pull/10321)
+- Update dependency terser to v5.51.3 [SECURITY] (2.9) [ngeo#10326](https://github.com/camptocamp/ngeo/pull/10326)
+- Update dependency terser to v5.51.4 (2.9) [ngeo#10327](https://github.com/camptocamp/ngeo/pull/10327)
+
 ##### 2.9.0.661
 
 - Update all patch/minor versions (2.9) [c2cgeoportal#13811](https://github.com/camptocamp/c2cgeoportal/pull/13811)
