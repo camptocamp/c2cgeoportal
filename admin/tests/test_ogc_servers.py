@@ -113,6 +113,28 @@ class TestOGCServer(AbstractViewsTests):
         assert log.element_name == ogc_server.name
         assert log.username == "test_user"
 
+    def test_edit_protocol_disabled_shown(self, test_app, ogc_server_test_data) -> None:
+        ogc_server = ogc_server_test_data["ogc_servers"][0]
+        ogc_server.edit_protocol = None
+
+        resp = test_app.get(f"/admin/ogc_servers/{ogc_server.id}", status=200)
+        assert resp.form["edit_protocol"].value == ""
+
+        other_server = ogc_server_test_data["ogc_servers"][1]
+        resp = test_app.get(f"/admin/ogc_servers/{other_server.id}", status=200)
+        assert resp.form["edit_protocol"].value == "OGC API - Features"
+
+    def test_new_shows_edit_protocol_default(self, test_app) -> None:
+        resp = test_app.get("/admin/ogc_servers/new", status=200)
+        assert resp.form["edit_protocol"].value == "OGC API - Features"
+
+    def test_duplicate_keeps_edit_protocol_disabled(self, test_app, ogc_server_test_data) -> None:
+        ogc_server = ogc_server_test_data["ogc_servers"][3]
+        ogc_server.edit_protocol = None
+
+        resp = test_app.get(f"/admin/ogc_servers/{ogc_server.id}/duplicate", status=200)
+        assert resp.form["edit_protocol"].value == ""
+
     def test_edit(self, test_app, ogc_server_test_data, dbsession) -> None:
         from c2cgeoportal_commons.models.main import Log, LogAction
 
