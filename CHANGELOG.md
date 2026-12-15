@@ -1,3 +1,7 @@
+##### 2.9.0.661
+
+- Update all patch/minor versions (2.9) [c2cgeoportal#13811](https://github.com/camptocamp/c2cgeoportal/pull/13811)
+
 ##### 2.9.0.656
 
 - Update CI dependencies (2.9) [c2cgeoportal#13812](https://github.com/camptocamp/c2cgeoportal/pull/13812)
