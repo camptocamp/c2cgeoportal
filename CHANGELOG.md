@@ -1,3 +1,7 @@
+##### 2.10.rc.221
+
+- Update CI dependencies (2.10) [c2cgeoportal#13911](https://github.com/camptocamp/c2cgeoportal/pull/13911)
+
 ##### 2.10.rc.220
 
 - Update all patch/minor versions (2.10) [c2cgeoportal#13912](https://github.com/camptocamp/c2cgeoportal/pull/13912)
