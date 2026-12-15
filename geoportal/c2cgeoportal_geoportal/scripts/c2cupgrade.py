@@ -64,7 +64,9 @@ def fix_style() -> None:
     if os.path.exists(".pre-commit-config.yaml"):
         print("Run pre-commit to fix the style.")
         sys.stdout.flush()
-        subprocess.run(["pre-commit", "run", "--all-files"], check=False)  # pylint: disable=subprocess-run-check
+        subprocess.run(
+            ["pre-commit", "run", "--all-files"], check=False
+        )  # pylint: disable=subprocess-run-check
 
 
 def main() -> None:
