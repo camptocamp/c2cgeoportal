@@ -73,8 +73,11 @@ class TestFeedbackView(TestCase):
         from c2cgeoportal_geoportal.views.feedback import feedback_post
 
         request = self._create_request({})
-        with self.assertRaises(HTTPBadRequest):
+        with self.assertRaises(HTTPBadRequest) as raised:
             feedback_post(request)
+        assert raised.exception.detail == (
+            "parameter missing: permalink, user_agent, application, email, email_optional, feedback"
+        )
 
     def test_missing_user_agent(self) -> None:
         from pyramid.httpexceptions import HTTPBadRequest
@@ -89,8 +92,27 @@ class TestFeedbackView(TestCase):
                 "feedback": "Great app!",
             }
         )
-        with self.assertRaises(HTTPBadRequest):
+        with self.assertRaises(HTTPBadRequest) as raised:
             feedback_post(request)
+        assert raised.exception.detail == "parameter missing: user_agent, application"
+
+    def test_missing_single_parameter(self) -> None:
+        from pyramid.httpexceptions import HTTPBadRequest
+
+        from c2cgeoportal_geoportal.views.feedback import feedback_post
+
+        request = self._create_request(
+            {
+                "permalink": "https://example.com/view?theme=Demo",
+                "user_agent": "Mozilla/5.0",
+                "application": "viewer",
+                "email": "user@example.com",
+                "email_optional": "",
+            }
+        )
+        with self.assertRaises(HTTPBadRequest) as raised:
+            feedback_post(request)
+        assert raised.exception.detail == "parameter missing: feedback"
 
     def test_success(self) -> None:
         from c2cgeoportal_geoportal.views.feedback import feedback_post
