@@ -1,3 +1,11 @@
+##### 2.9.0.670
+
+- Update dependency terser to v5.51.3 [SECURITY] (2.9) [c2cgeoportal#13834](https://github.com/camptocamp/c2cgeoportal/pull/13834)
+- Update dependency cryptography to v51 (2.9) [c2cgeoportal#13849](https://github.com/camptocamp/c2cgeoportal/pull/13849)
+- [Backport 2.9] Remove linux-libc-dev from the published images [c2cgeoportal#13898](https://github.com/camptocamp/c2cgeoportal/pull/13898)
+- [Backport 2.9] Test the locally built images in the changelog version check [c2cgeoportal#13917](https://github.com/camptocamp/c2cgeoportal/pull/13917)
+- Update dependency poetry to v2.3.4 [SECURITY] (2.9) [c2cgeoportal#13918](https://github.com/camptocamp/c2cgeoportal/pull/13918)
+
 ##### 2.9.0.664
 
 - Lock file maintenance (2.9) [c2cgeoportal#13816](https://github.com/camptocamp/c2cgeoportal/pull/13816)
