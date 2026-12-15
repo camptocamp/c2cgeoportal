@@ -47,7 +47,7 @@
     "simple-html-tokenizer": "0.5.11",
     "svgo": "3.3.5",
     "svgo-loader": "4.0.0",
-    "terser": "5.36.0",
+    "terser": "5.51.3",
     "terser-webpack-plugin": "5.3.16",
     "url-parse": "1.5.10",
     "webpack": "5.104.1",
