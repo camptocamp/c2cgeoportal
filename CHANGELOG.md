@@ -1,3 +1,7 @@
+##### 2.9.0.656
+
+- Update CI dependencies (2.9) [c2cgeoportal#13812](https://github.com/camptocamp/c2cgeoportal/pull/13812)
+
 ##### 2.9.0.643
 
 - Audit Trivy filesystem check/fix 2.9 [c2cgeoportal#13885](https://github.com/camptocamp/c2cgeoportal/pull/13885)
