@@ -3,5 +3,5 @@ pre-commit==4.7.0
 poetry==2.5.2
 poetry-dynamic-versioning[plugin]==1.10.1
 tag-publish[docker]==1.5.1
-applications-download==1.7.0
+applications-download==1.8.0
 virtualenv>=21.14.13 # not directly required, pinned by Snyk to avoid a vulnerability

@@ -92,7 +92,8 @@ jobs:
             pre-commit-${{ env.MAIN_BRANCH }}-${{ hashFiles('.pre-commit-config.yaml') }}
             pre-commit-${{ env.MAIN_BRANCH }}-
       - run: pre-commit run --all-files --color=always
-      - run: git diff --exit-code --patch > /tmp/pre-commit.patch; git diff --color; git reset --hard || true
+      - run: >
+          git diff --exit-code --patch -- . ':(exclude)ci/ci.yaml' > /tmp/pre-commit.patch; git diff --color; git reset --hard || true
         if: failure()
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -235,7 +236,17 @@ jobs:
         if: >
           github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
           && env.HAS_SECRETS == 'HAS_SECRETS'
-      - run: git stash pop || true
+      # A concurrent run may have bumped the same version counter, keep the greatest value
+      # instead of leaving conflict markers in ci/ci.yaml
+      - name: Restore the stashed changes
+        run: |
+          set -euo pipefail
+          git stash pop || true
+          if grep -q '^<<<<<<<' ci/ci.yaml; then
+            minor=$(grep -oE 'minor: [0-9]+' ci/ci.yaml | cut -d' ' -f2 | sort -n | tail -n 1)
+            printf -- '---\nminor: %s\n' "${minor}" > ci/ci.yaml
+            git add ci/ci.yaml
+          fi
 
         # Test Upgrade
       - run: DOCKER_TAG=${{ steps.version.outputs.full }} make build-tools
@@ -277,10 +288,30 @@ jobs:
         run: |
           set -eux
           git add ci/ci.yaml ci/changelog.yaml CHANGELOG.md
-          git diff --staged --quiet || (\
-            git commit -m "[skip ci] Update the minor version"; \
-            git push origin HEAD:${{ env.MAIN_BRANCH }} \
-          )
+          if git diff --staged --quiet; then
+            exit 0
+          fi
+          git commit -m "[skip ci] Update the minor version"
+          # Retry when a concurrent run pushed in the meantime, resolving a conflict on the
+          # version counter by keeping the greatest value
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:${{ env.MAIN_BRANCH }}; then
+              exit 0
+            fi
+            git fetch origin ${{ env.MAIN_BRANCH }}
+            if ! git rebase origin/${{ env.MAIN_BRANCH }}; then
+              conflicts=$(git diff --name-only --diff-filter=U)
+              if [ "${conflicts}" != "ci/ci.yaml" ]; then
+                git rebase --abort
+                exit 1
+              fi
+              minor=$(grep -oE 'minor: [0-9]+' ci/ci.yaml | cut -d' ' -f2 | sort -n | tail -n 1)
+              printf -- '---\nminor: %s\n' "${minor}" > ci/ci.yaml
+              git add ci/ci.yaml
+              GIT_EDITOR=true git rebase --continue
+            fi
+          done
+          exit 1
         if: >
           github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
           && env.HAS_SECRETS == 'HAS_SECRETS'
