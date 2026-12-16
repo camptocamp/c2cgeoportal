@@ -393,6 +393,44 @@ class TestFulltextsearchView(TestCase):
         self.assertTrue(isinstance(response, FeatureCollection))
         self.assertEqual({feature.properties["label"] for feature in response.features}, {"label5", "label6"})
 
+    def test_interfaces_with_same_name(self) -> None:
+        import transaction
+        from geojson.feature import FeatureCollection
+        from sqlalchemy import func
+
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.main import FullTextSearch, Interface
+        from c2cgeoportal_geoportal.views.fulltextsearch import FullTextSearchView
+
+        assert len(DBSession.query(Interface).filter_by(name="main").all()) == 1
+
+        # The interface name is not unique, add a second interface with the same name
+        entry_iface2 = FullTextSearch()
+        entry_iface2.label = "label_iface2"
+        entry_iface2.layer_name = "layer_iface2"
+        entry_iface2.ts = func.to_tsvector("french", "lausanne")
+        entry_iface2.interface = Interface("main")
+        entry_iface2.public = True
+
+        DBSession.add(entry_iface2)
+        transaction.commit()
+
+        # The entries of all the interfaces with the requested name are returned
+        request = self._create_dummy_request(params=dict(query="lausanne", limit=10, interface="main"))
+        fts = FullTextSearchView(request)
+        response = fts.fulltextsearch()
+        assert isinstance(response, FeatureCollection)
+        assert {feature.properties["label"] for feature in response.features} == {
+            "label5",
+            "label6",
+            "label_iface2",
+        }
+
+        request = self._create_dummy_request(params={"interface": "main"})
+        fts = FullTextSearchView(request)
+        response = fts.capabilities()
+        assert "layer_iface2" in response["categories"]
+
     def test_badrequest_unknown_interface(self) -> None:
         import pytest
         from pyramid.httpexceptions import HTTPBadRequest
