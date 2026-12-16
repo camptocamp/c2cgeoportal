@@ -970,15 +970,12 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         },
     )
     edit_protocol: Mapped[OGCServerEditProtocol | None] = mapped_column(
-        # `evaluates_none()` is required to be able to save a NULL value on insert,
-        # otherwise the default value is used.
-        Enum(*get_args(OGCServerEditProtocol), native_enum=False).evaluates_none(),
-        default=OGCSERVER_EDIT_PROTOCOL_OGCAPI,
+        Enum(*get_args(OGCServerEditProtocol), native_enum=False),
         nullable=True,
         info={
             "colanderalchemy": {
                 "title": _("Edit protocol"),
-                # Required to be able to save a NULL value, otherwise the default value is used.
+                # Required to be able to save a NULL value, otherwise the value is required.
                 "missing": None,
                 "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
                     _("The protocol to use for the feature editing requests. Not used by ngeo."),
@@ -1107,6 +1104,7 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         wfs_support: bool = True,
         is_single_tile: bool = False,
         ogc_api_forward_path: bool = False,
+        edit_protocol: OGCServerEditProtocol | None = OGCSERVER_EDIT_PROTOCOL_OGCAPI,
     ) -> None:
         self.name = name
         self.description = description
@@ -1118,6 +1116,7 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         self.wfs_support = wfs_support
         self.is_single_tile = is_single_tile
         self.ogc_api_forward_path = ogc_api_forward_path
+        self.edit_protocol = edit_protocol
 
     def __str__(self) -> str:
         return self.name or ""
