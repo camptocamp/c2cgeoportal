@@ -11,16 +11,17 @@ on:
 
 env:
   HAS_SECRETS: ${{ secrets.HAS_SECRETS }}
+  MAIN_BRANCH: master
+  MAJOR_VERSION: '2.11'
 
+# The `packages` and `id-token` write permissions are only used by the `publish` job.
 permissions:
-  contents: write
-  packages: write
-  id-token: write
+  contents: read
 
 jobs:
   not-failed-backport:
     name: Test that's not a failed backport
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     steps:
@@ -29,19 +30,33 @@ jobs:
 
   main:
     name: Continuous integration
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 135
     if: "!startsWith(github.event.head_commit.message, '[skip ci] ')"
 
+    # The version and changelog push and the documentation publication need write access.
+    permissions:
+      contents: write
+
+    outputs:
+      success: ${{ steps.success.outputs.success }}
+      versions: ${{ steps.version.outputs.versions }}
+      version_full: ${{ steps.version.outputs.full }}
+      upgrade_version: ${{ steps.version.outputs.upgrade_version }}
+
     env:
-      MAIN_BRANCH: master
-      MAJOR_VERSION: '2.10'
       # When we upgrade this we should also upgrade the requirements
       # in the documentation: doc/integrator/requirements.rst
-      # and the first pyupgrade pre-commit hook in .pre-commit-config.yaml
-      MIN_PYTHON_VERSION: '3.10'
+      MIN_PYTHON_VERSION: '3.11'
+      PRE_COMMIT_HOME: /home/runner/.cache/pre-commit
 
     steps:
+      # Previously configured by the removed gopass action, still required by the steps that
+      # commit: the version and changelog push, and the documentation publication.
+      - name: Configure Git
+        run: |
+          git config --global user.email "geospatial-bot@camptocamp.com"
+          git config --global user.name "CI"
       - run: '! ls BACKPORT_TODO'
       - run: df -h
       - name: Clean all docker images
@@ -50,46 +65,35 @@ jobs:
       - run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet "$AGENT_TOOLSDIRECTORY"
       - run: df -h
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-          token: ${{ secrets.GOPASS_CI_GITHUB_TOKEN }}
-        if: env.HAS_SECRETS == 'HAS_SECRETS'
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-        if: env.HAS_SECRETS != 'HAS_SECRETS'
 
-      - uses: camptocamp/initialise-gopass-summon-action@v2
-        with:
-          ci-gpg-private-key: ${{secrets.CI_GPG_PRIVATE_KEY}}
-          github-gopass-ci-token: ${{secrets.GOPASS_CI_GITHUB_TOKEN}}
-          patterns: pypi docker transifex
-        if: env.HAS_SECRETS == 'HAS_SECRETS'
-
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - run: python3 -m pip install --requirement=ci/requirements.txt
+      - run: python3 -m pip install '--only-binary=:all:' --requirement=ci/requirements.txt
       - name: Environment information
         run: c2cciutils-env
         env:
           # To display the content of the github object
           GITHUB_EVENT: ${{ toJson(github) }}
 
-      - run: c2cciutils-download-applications --applications-file=ci/applications.yaml --versions-file=ci/applications-versions.yaml
+      - run: applications-download --applications=ci/applications.yaml --versions=ci/applications-versions.yaml install --all
       - id: version
         run: scripts/get-version --auto-increment --github
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pre-commit
-          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
-          restore-keys: "pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}\npre-commit-"
+          key: pre-commit-${{ env.MAIN_BRANCH }}-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: |
+            pre-commit-${{ env.MAIN_BRANCH }}-${{ hashFiles('.pre-commit-config.yaml') }}
+            pre-commit-${{ env.MAIN_BRANCH }}-
       - run: pre-commit run --all-files --color=always
       - run: git diff --exit-code --patch > /tmp/pre-commit.patch; git diff --color; git reset --hard || true
         if: failure()
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Apply pre-commit fix.patch
           path: /tmp/pre-commit.patch
@@ -98,7 +102,7 @@ jobs:
       - run: git reset --hard
         if: failure()
 
-      - run: python3 -m pip install --requirement=requirements.txt
+      - run: python3 -m pip install '--only-binary=:all:' --requirement=requirements.txt
 
         # Build images
       - run: make build-runner
@@ -107,7 +111,7 @@ jobs:
       - run: make checks
       - run: git diff --exit-code --patch > /tmp/checks.patch; git diff --color; git reset --hard || true
         if: failure()
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Update checks.patch
           path: /tmp/checks.patch
@@ -118,9 +122,19 @@ jobs:
 
       - run: make build-config
 
+        # Build dependencies (libc6-dev and its linux-libc-dev dependency) must not be published
+      - name: Check that the images do not include linux-libc-dev
+        run: |-
+          for image in camptocamp/geomapfish:latest camptocamp/geomapfish-tools:latest camptocamp/geomapfish-config:latest; do
+            if docker run --rm --entrypoint=dpkg-query "${image}" --show linux-libc-dev; then
+              echo "${image} contains linux-libc-dev"
+              exit 1
+            fi
+          done
+
       # Build and lint QGIS images
-      - run: QGIS_VERSION=4.0-gdal3.13 make build-qgisserver
-      - run: QGIS_VERSION=4.0-gdal3.13 make prospector-qgisserver
+      - run: QGIS_VERSION=4.4-gdal3.13 make build-qgisserver
+      - run: QGIS_VERSION=4.4-gdal3.13 make prospector-qgisserver
 
       - run: make preparetest
 
@@ -128,10 +142,10 @@ jobs:
       - run: |
           docker compose exec tests alembic --config=/opt/c2cgeoportal/commons/alembic.ini --name=main check \
             || docker compose exec tests alembic --config=/opt/c2cgeoportal/commons/alembic.ini --name=main \
-            revision --autogenerate --message='${{ github.event.pull_request.title }}'
+            revision --autogenerate --message="${PR_TITLE}"
           docker compose exec tests alembic --config=/opt/c2cgeoportal/commons/alembic.ini --name=static check \
             || docker compose exec tests alembic --config=/opt/c2cgeoportal/commons/alembic.ini --name=static \
-            revision --autogenerate --message='${{ github.event.pull_request.title }}'
+            revision --autogenerate --message="${PR_TITLE}"
           sudo chmod go+rw -R commons/c2cgeoportal_commons/alembic/
           # Replace 'main' by schema and 'main. by f'{schema}.
           sed -i "s/'main'/schema/g" commons/c2cgeoportal_commons/alembic/*/*.py
@@ -146,8 +160,9 @@ jobs:
           git add commons/c2cgeoportal_commons/alembic/main/*.py commons/c2cgeoportal_commons/alembic/static/*.py
           git diff --staged --patch > /tmp/alembic.patch
           git diff --staged --exit-code
-          git reset --hard
-      - uses: actions/upload-artifact@v7
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Add Alembic upgrade script.patch
           path: /tmp/alembic.patch
@@ -169,8 +184,12 @@ jobs:
         if: always()
       - run: docker compose down
 
+        # Test the locally built images instead of the published ones
+      - run: docker tag camptocamp/geomapfish-tools:latest ghcr.io/camptocamp/geomapfish-tools:${MAJOR_VERSION}
+      - run: docker tag camptocamp/geomapfish:latest ghcr.io/camptocamp/geomapfish:${MAJOR_VERSION}
+
       - name: Test version generation for the changelog
-        run: scripts/updated_version latest latest
+        run: scripts/updated_version "$(scripts/get-version --major)" "$(scripts/get-version --major)"
 
       - run: sudo git clean -fdx
 
@@ -187,7 +206,7 @@ jobs:
         run: ci/extract-documentation artifacts/documentations/ || true
         if: always()
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Documentation
           path: artifacts/documentations/
@@ -206,10 +225,10 @@ jobs:
         if: failure()
 
       # Use minimal version from the documentation
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '${{ env.MIN_PYTHON_VERSION }}'
-      - run: pip install --requirement=ci/requirements-project.txt
+      - run: pip install '--only-binary=:all:' --requirement=ci/requirements-project.txt
       - run: docker compose version
 
       # Test App
@@ -231,32 +250,38 @@ jobs:
 
         # Test Upgrade
       - run: DOCKER_TAG=${{ steps.version.outputs.full }} make build-tools
+      - run: docker tag ghcr.io/camptocamp/geomapfish-tools:${{ steps.version.outputs.full }} ghcr.io/camptocamp/geomapfish-tools:${{ env.MAJOR_VERSION }}
       - run: DOCKER_TAG=${{ steps.version.outputs.full }} make build-runner
       - run: DOCKER_TAG=${{ steps.version.outputs.full }} make build-config
       - run: docker images | grep "<none>" | awk '{print $3}' | xargs --no-run-if-empty docker rmi || true
       - run: ci/test-upgrade init ${HOME}/workspace
+      - run: ci/test-upgrade 211 ${HOME}/workspace
       - run: ci/test-upgrade 210 ${HOME}/workspace
       - run: ci/test-upgrade 290 ${HOME}/workspace
       - run: ci/test-upgrade 280 ${HOME}/workspace
       - run: ci/test-upgrade 270 ${HOME}/workspace
       - run: ci/test-upgrade cleanup ${HOME}/workspace
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - run: pip install --requirement=ci/requirements-back.txt
+      - run: pip install '--only-binary=:all:' --requirement=ci/requirements-back.txt
       - run: docker compose version
 
       - name: Init Git
-        run:
-          git remote set-url origin https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository
-          }}
+        run: git remote set-url origin "https://${GITHUB_ACTOR}:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: make build-tools
       - run: make build-runner
       - run: make build-config
 
       - run: ci/create-new-project ${HOME}/workspace geomapfishapp
       - run: (cd ${HOME}/workspace/geomapfishapp/; ./build)
+
+        # Build dependencies (libc6-dev and its linux-libc-dev dependency) must not be published
+      - name: Check that the application image does not include linux-libc-dev
+        run: '! docker run --rm --entrypoint=dpkg-query camptocamp/geomapfishapp-geoportal:latest --show linux-libc-dev'
 
       - name: Update the changelog
         run: ci/changelog ${{ steps.version.outputs.full }}
@@ -283,44 +308,62 @@ jobs:
           sudo apt-get install --yes gettext
           make --makefile=dependencies.mk dependencies
           make --makefile=build.mk build-translations
-      - name: Publish
-        run: tag-publish --docker-versions=${{ steps.version.outputs.versions }},${{ env.MAIN_BRANCH }}
-        if: >
-          env.HAS_SECRETS == 'HAS_SECRETS'
-          && steps.version.outputs.versions != ''
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish version branch to pypi
+      # The Python packages and the images are given to the `publish` job, which is the only one
+      # with the write permissions.
+      - name: Build the Python packages
         run: |
-          tag-publish --group=pypi --type=version_tag --version=${{ steps.version.outputs.full }}
+          set -eux
+          for folder in commons geoportal admin; do
+            rm -rf "${folder}/dist"
+            (cd "${folder}"; poetry build)
+            if ls "${folder}"/dist/*.whl | grep -q -- "-0.0.0-"; then
+              echo "::error::The wheel of ${folder} is versioned 0.0.0"
+              exit 1
+            fi
+          done
+        env:
+          VERSION: ${{ steps.version.outputs.full }}
+          VERSION_TYPE: version_tag
+          POETRY_DYNAMIC_VERSIONING_BYPASS: ${{ steps.version.outputs.full }}
         if: >
           github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
           && env.HAS_SECRETS == 'HAS_SECRETS'
           && env.MAIN_BRANCH != 'master'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: git diff --exit-code --patch > /tmp/dpkg-versions.patch; git diff --color; git reset --hard || true
-        if: failure()
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Update dpkg versions list.patch
-          path: /tmp/dpkg-versions.patch
+          name: python-packages
+          path: |-
+            commons/dist
+            geoportal/dist
+            admin/dist
           retention-days: 1
-        if: failure()
-      - run: git reset --hard
-        if: failure()
-
-      - name: Notify demo
-        run: >
-          curl --request POST --header "Content-Type: application/json"
-          --header 'Accept: application/vnd.github.v3+json'
-          --header "Authorization: token ${{ secrets.GOPASS_CI_GITHUB_TOKEN }}"
-          https://api.github.com/repos/camptocamp/demo_geomapfish/dispatches
-          --data '{"event_type": "geomapfish_${{ env.MAJOR_VERSION }}_updated",
-            "client_payload": {"version": "'"${{ steps.version.outputs.upgrade_version }}"'"}}'
         if: >
           github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
           && env.HAS_SECRETS == 'HAS_SECRETS'
+          && env.MAIN_BRANCH != 'master'
+
+      - name: Save the images
+        run: >
+          docker save camptocamp/geomapfish:latest camptocamp/geomapfish-config:latest
+          camptocamp/geomapfish-tools:latest camptocamp/geomapfishapp-geoportal:latest
+          | gzip --fast > /tmp/images.docker.gz
+        if: >
+          env.HAS_SECRETS == 'HAS_SECRETS'
+          && steps.version.outputs.versions != ''
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: images.docker.gz
+          path: /tmp/images.docker.gz
+          retention-days: 1
+        if: >
+          env.HAS_SECRETS == 'HAS_SECRETS'
+          && steps.version.outputs.versions != ''
+
+      # Mark as success
+      - id: success
+        run: echo "success=true" >> $GITHUB_OUTPUT
+      - run: git reset --hard
+        if: failure()
 
       - name: Publish to Transifex
         run: |
@@ -329,13 +372,14 @@ jobs:
           git status --ignored || true
           make build-tools
           docker run --name=transifex -ti --rm --detach --volume=${HOME}:/root camptocamp/geomapfish-tools tail -f /dev/null
-          docker exec --env=TRANSIFEX_TOKEN=$(gopass show gs/ci/transifex/rw/token) transifex bash -c \
+          docker exec --env=TRANSIFEX_TOKEN="${TRANSIFEX_TOKEN}" transifex bash -c \
               '(cd /opt/c2cgeoportal; make --makefile=dependencies.mk transifex-private-credentials)'
           docker exec transifex bash -c \
               '(cd /opt/c2cgeoportal; make --makefile=dependencies.mk transifex-send)'
           docker stop transifex
         env:
           DOCKER_BUILDKIT: '1'
+          TRANSIFEX_TOKEN: ${{ secrets.TRANSIFEX_TOKEN }}
         if: >
           github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
           && env.HAS_SECRETS == 'HAS_SECRETS'
@@ -352,3 +396,101 @@ jobs:
         if: always()
       - run: df -h
         if: always()
+
+  publish:
+    name: Publish
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    needs: main
+    if: always()
+
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - run: '[[ "${{ needs.main.outputs.success }}" == "true" ]]'
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+          cache-python: true
+          python-version: '3.14'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: images.docker.gz
+          path: /tmp/
+        if: >
+          env.HAS_SECRETS == 'HAS_SECRETS'
+          && needs.main.outputs.versions != ''
+      - run: docker load --input=/tmp/images.docker.gz
+        if: >
+          env.HAS_SECRETS == 'HAS_SECRETS'
+          && needs.main.outputs.versions != ''
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: python-packages
+          path: ./
+        if: >
+          github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
+          && env.HAS_SECRETS == 'HAS_SECRETS'
+          && env.MAIN_BRANCH != 'master'
+
+      # tag-publish logs in to ghcr.io by itself with the GITHUB_TOKEN.
+      - name: Publish
+        run: >
+          uv run --locked --isolated --no-build --project=.github/publish
+          tag-publish --docker-versions=${{ needs.main.outputs.versions }},${{ env.MAIN_BRANCH }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: >
+          env.HAS_SECRETS == 'HAS_SECRETS'
+          && needs.main.outputs.versions != ''
+
+      # After the Docker images publication, otherwise the demo upgrades would pull
+      # images that are not published yet.
+      # Needs Contents: write on the target repository, which GITHUB_TOKEN cannot provide.
+      - name: Notify demo
+        run: >
+          curl --request POST --header "Content-Type: application/json"
+          --header 'Accept: application/vnd.github.v3+json'
+          --header "Authorization: token ${GS_GMF_DISPATCH_TOKEN}"
+          https://api.github.com/repos/camptocamp/demo_geomapfish/dispatches
+          --data '{"event_type": "geomapfish_${{ env.MAJOR_VERSION }}_updated",
+            "client_payload": {"version": "'"${{ needs.main.outputs.upgrade_version }}"'"}}'
+        env:
+          GS_GMF_DISPATCH_TOKEN: ${{ secrets.GS_GMF_DISPATCH_TOKEN }}
+        if: >
+          github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
+          && env.HAS_SECRETS == 'HAS_SECRETS'
+          && needs.main.outputs.versions != ''
+
+      # The wheels are built by the main job, tag-publish only uploads what is in the dist folders.
+      - name: Publish version branch to pypi
+        run: |
+          set -eux
+          for folder in commons geoportal admin; do
+            ls "${folder}"/dist/*.whl > /dev/null
+          done
+          uv run --locked --isolated --no-build --project=.github/publish \
+            tag-publish --group=pypi --type=version_tag --version=${{ needs.main.outputs.version_full }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: >
+          github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
+          && env.HAS_SECRETS == 'HAS_SECRETS'
+          && env.MAIN_BRANCH != 'master'
+
+      - run: git diff --exit-code --patch > /tmp/dpkg-versions.patch; git diff --color; git reset --hard || true
+        if: failure()
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Update dpkg versions list.patch
+          path: /tmp/dpkg-versions.patch
+          retention-days: 1
+        if: failure()

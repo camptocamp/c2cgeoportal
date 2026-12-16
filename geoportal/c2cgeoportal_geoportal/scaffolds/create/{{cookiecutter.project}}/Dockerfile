@@ -5,14 +5,14 @@ FROM ghcr.io/camptocamp/geomapfish-tools:{{cookiecutter.geomapfish_version_tag_e
 
 ENV VARS_FILE=vars.yaml
 ENV CONFIG_VARS sqlalchemy.url sqlalchemy.pool_recycle sqlalchemy.pool_size sqlalchemy.max_overflow \
-    sqlalchemy.executemany_mode sqlalchemy_slave.url sqlalchemy_slave.pool_recycle sqlalchemy_slave.pool_size \
-    sqlalchemy_slave.max_overflow sqlalchemy_slave.executemany_mode schema schema_static enable_admin_interface \
+    sqlalchemy_slave.url sqlalchemy_slave.pool_recycle sqlalchemy_slave.pool_size \
+    sqlalchemy_slave.max_overflow schema schema_static enable_admin_interface \
     default_locale_name servers layers cache admin_interface getitfixed functionalities \
     raster shortener hide_capabilities tinyowsproxy resourceproxy print_url print_get_redirect \
     checker check_collector default_max_age package srid \
     reset_password fulltextsearch global_headers headers authorized_referers hooks stats db_chooser \
     dbsessions urllogin host_forward_host headers_whitelist headers_blacklist \
-    smtp c2c.base_path welcome_email \
+    smtp c2c.base_path welcome_email feedback altcha \
     lingva_extractor interfaces_config interfaces devserver_url api authentication intranet metrics pdfreport \
     vector_tiles i18next main_ogc_server static_files http_options
 
@@ -74,3 +74,8 @@ VOLUME /etc/geomapfish \
     /usr/local/tomcat/webapps/ROOT/print-apps \
     /etc/haproxy_dev \
     /etc/haproxy
+
+# Run as the www-data user instead of root (Trivy DS-0002), the config image
+# adds www-data to the root group and the configuration directories are
+# group-writable
+USER www-data

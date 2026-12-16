@@ -1,20 +1,20 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   'extends': [
-    'github>camptocamp/gs-renovate-config-preset:base.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:group.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:ci.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:preset.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:pre-commit.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:docker.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:json-schema.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:shellcheck.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:python.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:stabilization-branches.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:own.json5#1.9.4',
-    'github>camptocamp/gs-renovate-config-preset:security.json5#1.9.4',
+    'github>camptocamp/gs-renovate-config-preset:base.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:group.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:ci.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:preset.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:pre-commit.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:docker.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:json-schema.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:shellcheck.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:python.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:stabilization-branches.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:own.json5#1.15.0',
+    'github>camptocamp/gs-renovate-config-preset:security.json5#1.15.0',
   ],
-  baseBranchPatterns: ['master', '2.7', '2.8', '2.9'],
+  baseBranchPatterns: ['master', '2.7', '2.8', '2.9', '2.10'],
   customManagers: [
     {
       matchStrings: ['(?<depName>[^\\s]+): (?<currentValue>[^\\s]+) # (?<datasource>[^\\s]+)'],
@@ -44,6 +44,14 @@
     },
   ],
   packageRules: [
+    /** Lock file on all branches */
+    {
+      matchUpdateTypes: ['lockFileMaintenance'],
+      matchFileNames: ['geoportal/package-lock.json'],
+      enabled: true,
+      schedule: 'before 5am on monday',
+      minimumReleaseAge: '1 day',
+    },
     /** Docker images versioning */
     {
       matchDatasources: ['docker'],
@@ -52,14 +60,16 @@
         'ghcr.io/camptocamp/mapfish_print',
         'camptocamp/mapfish_print',
         'ghcr.io/camptocamp/tilecloud-chain',
-        'camptocamp/tilecloud-chain',
-        'ghcr.io/camptocamp/mapserver',
-        'camptocamp/mapserver',
         'redis',
         'bitnami/redis',
         'bitnami/redis-sentinel',
         'haproxy',
       ],
+    },
+    {
+      matchDatasources: ['docker'],
+      matchDepNames: ['ghcr.io/camptocamp/mapserver', 'camptocamp/mapserver'],
+      versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)-gdal(?<gdalMajor>\\d+)\\.(?<gdalMinor>\\d+)$',
     },
     {
       matchDatasources: ['docker'],
@@ -78,11 +88,6 @@
     {
       enabled: false,
       matchFileNames: ['geoportal/requirements.txt'],
-    },
-    /** Ignore .github/workflows/rebuild-*.yaml */
-    {
-      matchFileNames: ['.github/workflows/rebuild-*.yaml'],
-      enabled: false,
     },
     /** Ignore .github/workflows/ngeo-*.yaml */
     {
@@ -142,17 +147,131 @@
       enabled: false,
       matchDepNames: ['gitpython'],
     },
+    /**
+     * Update the Pipfile files on branch 2.7 without regenerating their lock files.
+     * Renovate can no longer install the detected pipenv 2022.4.30 on the runner
+     * (`Command failed: install-tool pipenv 2022.4.30` in the renovate/artifacts check,
+     * see pull requests #13881 and #13908), and doc/Pipfile.lock is anyway unresolvable:
+     * the doc is built with Python 3.8 while the security floors set in #13643 require a
+     * newer Python (urllib3 2.7.0, requests 2.33.0 and Pillow 12.3.0 require >= 3.10).
+     * The lock files stay frozen (the images install the versions from them) and the
+     * related CVEs are handled by the Snyk audit policy.
+     * The `groupName` null is required to ungroup these dependencies from the
+     * "security packages" group: Renovate only skips the artifact updating when every
+     * upgrade of a grouped branch skips it, and the certifi update of docker/config
+     * (Poetry, with a working lock file update) is grouped by the same name.
+     */
+    {
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['Pipfile', 'doc/Pipfile'],
+      groupName: null,
+      skipArtifactsUpdate: true,
+    },
+    /** Don't propose Pipfile updates that require a newer Python than branch 2.7 uses */
+    {
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['Pipfile'],
+      constraints: {python: '3.10'},
+      constraintsFiltering: 'strict',
+    },
+    {
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['doc/Pipfile'],
+      constraints: {python: '3.8'},
+      constraintsFiltering: 'strict',
+    },
+    /**
+     * Don't update pyyaml in the qgisserver Python 3.10 environment of branch 2.7: the remediation
+     * of CVE-2020-14343 is PyYAML >= 5.4, but 5.4/5.4.1 have no wheel for Python 3.10 and their
+     * source build fails with `AttributeError: cython_sources` with Cython >= 3, so the pipenv
+     * lock update can never succeed (see pull request #13756). PyYAML 6 is not an option either
+     * because pyyaml-include 1.2.post2 requires PyYAML < 6.0 and the same bump was already
+     * reverted on 2.7 (b1f7b6512). The CVE is ignored in docker/qgisserver/python/3.10/.snyk.
+     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
+     * and would otherwise override a plain `enabled: false`.
+     */
+    {
+      matchDepNames: ['pyyaml'],
+      matchBaseBranches: ['2.7'],
+      matchFileNames: ['docker/qgisserver/python/3.10/Pipfile'],
+      force: {
+        enabled: false,
+      },
+    },
     /** Don't update types-pyyaml on branch 2.8 */
     {
       matchBaseBranches: ['2.8'],
       enabled: false,
       matchDepNames: ['types-pyyaml'],
     },
+    /**
+     * Don't update Mako on branch 2.8, the CVE-2026-102991 remediation (Mako 1.4.2) requires
+     * Python >= 3.10 while the branch supports Python >= 3.9.2, < 3.11, and the CVE is ignored
+     * in the .snyk policy (path traversal via a drive-letter URI, Windows only).
+     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
+     * and would otherwise override a plain `enabled: false`, which is why the plain rule added
+     * in #13607 did not stop the pull request #13640 from being re-created and re-updated.
+     */
+    {
+      matchDepNames: ['Mako'],
+      matchBaseBranches: ['2.8'],
+      force: {
+        enabled: false,
+      },
+    },
+    /**
+     * Ignore all psycopg2 updates on branch 2.8, psycopg2 >= 2.9.13 requires Python >= 3.10 while
+     * the root project supports Python >= 3.9.2, < 3.11, and the security floor 2.9.12 is pinned
+     * in the root pyproject.toml.
+     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
+     * and would otherwise override a plain `enabled: false`.
+     */
+    {
+      matchBaseBranches: ['2.8'],
+      force: {
+        enabled: false,
+      },
+      matchDepNames: ['psycopg2'],
+    },
+    /**
+     * Don't update requests on branch 2.8, the CVE-2026-25645 remediation (requests >= 2.33.0)
+     * requires Python >= 3.10 while the branch supports Python >= 3.9.2, < 3.11, so the security
+     * update cannot be resolved there and the poetry lock file artifact update of the Renovate
+     * pull requests always fails (closed pull requests #13279, #13297, #13432, #13634 and #13923).
+     * The vulnerability is a predictable temp file reuse in `requests.utils.extract_zipped_paths()`,
+     * a utility function not used by c2cgeoportal, and the requirements.txt floors keep the version
+     * updatable to >= 2.33.0 on the Python 3.10 images.
+     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
+     * and would otherwise override a plain `enabled: false`.
+     */
+    {
+      matchDepNames: ['requests'],
+      matchBaseBranches: ['2.8'],
+      force: {
+        enabled: false,
+      },
+    },
+    /**
+     * Keep tag-publish < 1.3.0 on branch 2.8: scripts/get-version imports tag_publish.configuration
+     * with the runner Python 3.10 of ubuntu-22.04, while tag-publish >= 1.3.0 requires Python >= 3.11
+     * (it uses tomllib).
+     */
+    {
+      matchBaseBranches: ['2.8'],
+      matchDepNames: ['tag-publish'],
+      allowedVersions: '<1.3.0',
+    },
     /** Don't update pyproj on branch 2.9 */
     {
       matchBaseBranches: ['2.9'],
       enabled: false,
       matchDepNames: ['pyproj'],
+    },
+    /** Don't update pre-commit on the branches that still support Python < 3.11 (4.7.0 requires >= 3.11) */
+    {
+      matchBaseBranches: ['2.7', '2.8', '2.9'],
+      enabled: false,
+      matchDepNames: ['pre-commit'],
     },
     /** Don't update the old workflow files */
     {
@@ -194,11 +313,38 @@
       matchDepNames: ['setuptools'],
       allowedVersions: '<81.0.0',
     },
+    /**
+     * Stop all setuptools updates, security remediations included, on the branches up to 2.10:
+     * setuptools >= 81 dropped pkg_resources which is still required by the pinned Pyramid and
+     * c2cgeoform, and setuptools >= 83 requires Python >= 3.10 while 2.7 and 2.8 support Python 3.9.
+     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
+     * and would otherwise override a plain `enabled: false`.
+     */
+    {
+      matchDepNames: ['setuptools'],
+      matchBaseBranches: ['2.7', '2.8', '2.9', '2.10'],
+      force: {
+        enabled: false,
+      },
+    },
     /** Requires dashboard approval for major updates */
     {
       matchUpdateTypes: ['major'],
       dependencyDashboardApproval: true,
       matchFileNames: ['geoportal/package.json'],
+    },
+    /**
+     * Disable auto-merge on the stabilization branches: updates must be reviewed
+     * and merged manually there.
+     * The `force` is needed because the `lockFileMaintenance` and
+     * `vulnerabilityAlerts` configurations are merged with a higher priority
+     * and would otherwise override a plain `automerge: false`.
+     */
+    {
+      matchBaseBranches: ['!master'],
+      force: {
+        automerge: false,
+      },
     },
   ],
 }

@@ -1,6 +1,11 @@
 ARG VERSION
 
 FROM ghcr.io/camptocamp/qgis-server:${VERSION} AS base-all
+
+# The camptocamp/qgis-server image runs as www-data, the build needs root again
+# hadolint ignore=DL3002
+USER root
+
 LABEL org.opencontainers.image.authors="Camptocamp <info@camptocamp.com>"
 
 # Fail on error on pipe, see: https://github.com/hadolint/hadolint/wiki/DL4006.
@@ -41,9 +46,12 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     --mount=type=bind,from=poetry,source=/tmp,target=/poetry \
     apt-get update \
     && apt-get upgrade --assume-yes \
-    && apt-get install --assume-yes --no-install-recommends libcrypt-dev python3-dev libpq-dev gcc \
+    && apt-get install --assume-yes --no-install-recommends libpq5 libcrypt-dev python3-dev libpq-dev gcc \
     && pip install --disable-pip-version-check --no-deps --requirement=/poetry/requirements.txt \
-    && apt-get remove --assume-yes libcrypt-dev python3-dev libpq-dev gcc
+    && apt-get purge --assume-yes --auto-remove \
+        libcrypt-dev python3-dev libpq-dev gcc libc6-dev libc-dev-bin linux-libc-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get clean
 
 #############################################################################################################
 
@@ -56,7 +64,7 @@ COPY --from=camptocamp/geomapfish /opt/c2cgeoportal/commons /opt/c2cgeoportal/co
 
 ARG GEOMAPFISH_VERSION
 
-RUN VERSION=$GEOMAPFISH_VERSION python3 -m pip install --disable-pip-version-check --no-deps \
+RUN VERSION=$GEOMAPFISH_VERSION POETRY_DYNAMIC_VERSIONING_BYPASS=$GEOMAPFISH_VERSION python3 -m pip install --disable-pip-version-check --no-deps \
     --editable=/opt/c2cgeoportal/commons \
     && pip freeze > /requirements.txt
 
@@ -95,3 +103,6 @@ RUN mv tests/geomapfish.yaml /etc/qgisserver/geomapfish.yaml \
 #############################################################################################################
 
 FROM runner AS final
+
+# Run as the www-data user instead of root (Trivy DS-0002)
+USER www-data

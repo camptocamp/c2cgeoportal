@@ -1,4 +1,4 @@
-# Copyright (c) 2021-2025, Camptocamp SA
+# Copyright (c) 2021-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -177,12 +177,14 @@ class PCreateCommand:
             "project": project_name,
             "package": pkg_name,
             "authtkt_secret": gen_secret(),
-            "tilecloud_chain_session_secret": "secret" if os.environ.get("CI") == "true" else gen_secret(),
-            "tilecloud_chain_session_salt": "secret" if os.environ.get("CI") == "true" else gen_secret(16),
+            "tilecloudchain_jwt_secret": gen_secret(),
         }
         context.update(self.read_project_file())
         if os.environ.get("CI") == "true":
             context["authtkt_secret"] = "io7heoDui8xaikie1rushaeGeiph8Bequei6ohchaequob6viejei0xooWeuvohf"  # noqa: S105 # nosec
+            context["tilecloudchain_jwt_secret"] = (  # nosec
+                "Thae9xei2ooPhae5chei7Wee3ahngie4Xoh6aej5uYoh9aepheev3Quai7xooWae"  # noqa: S105
+            )
 
         self.get_var(context, "srid", "Spatial Reference System Identifier (e.g. 2056): ", int)
         srid = cast("int", context["srid"])
@@ -192,7 +194,7 @@ class PCreateCommand:
             "extent",
             (
                 f"Extent (minx miny maxx maxy): in EPSG: {srid} projection, default is "
-                f"[{extent[0]} {extent[1]} {extent[2]} {extent[3]}]: "
+                f"{extent[0]} {extent[1]} {extent[2]} {extent[3]}: "
                 if extent
                 else f"Extent (minx miny maxx maxy): in EPSG: {srid} projection: "
             ),

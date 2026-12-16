@@ -5,6 +5,7 @@
 # GNU General Public License as published by the Free Software Foundation; either version 2 of
 # the License, or (at your option) any later version.
 
+
 import logging
 import os
 import random
@@ -12,11 +13,10 @@ import re
 from enum import Enum
 from pathlib import Path
 from threading import Lock
-from typing import TYPE_CHECKING, Any, ClassVar, Optional, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 import c2cwsgiutils.broadcast
 import geoalchemy2
-import qgis.server
 import sqlalchemy
 import sqlalchemy.orm.session
 import yaml
@@ -34,14 +34,15 @@ from qgis.core import (
 )
 from qgis.server import QgsAccessControlFilter, QgsConfigCache
 from shapely import ops, wkb
-from shapely.geometry.base import BaseGeometry
 from sqlalchemy.orm import configure_mappers, joinedload, sessionmaker, subqueryload
-from sqlalchemy.orm.session import Session
 
 if TYPE_CHECKING:
-    from c2cgeoportal_commons.models import (
+    import qgis.server
+    from c2cgeoportal_commons.models import (  # noqa: PLC0415, RUF100
         main,  # pylint: disable=ungrouped-imports,useless-suppression
     )
+    from shapely.geometry.base import BaseGeometry
+    from sqlalchemy.orm.session import Session
 
 _LOG = logging.getLogger(__name__)
 
@@ -105,7 +106,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             configuration = config.get_config()
             assert configuration is not None
 
-            DBSession = create_session_factory(  # noqa: N806 # pylint: disable=invalid-name
+            DBSession = create_session_factory(  # noqa: N806, RUF100
                 config.get("sqlalchemy_slave.url"),
                 configuration.get("sqlalchemy", {}),
             )
@@ -147,7 +148,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
                 base_url = Url(os.environ["GEOMAPFISH_ACCESSCONTROL_BASE_URL"])
                 session = DBSession()
                 try:
-                    from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+                    from c2cgeoportal_commons.models.main import (  # noqa: PLC0415, RUF100
                         OGCServer,
                     )
 
@@ -261,7 +262,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             message = "The method 'get_ogcserver_accesscontrol_config' can't be called on 'single' server"
             raise GMFError(message)
 
-    def get_ogcserver_accesscontrol(self) -> "OGCServerAccessControl":
+    def get_ogcserver_accesscontrol(self) -> OGCServerAccessControl:
         """Get the OGCServerAccessControl instance."""
         parameters = self.serverInterface().requestHandler().parameterMap()
 
@@ -281,7 +282,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             raise GMFError(message)
         return cast("OGCServerAccessControl", self.ogcserver_accesscontrols[config_file]["access_control"])
 
-    def layerFilterSubsetString(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802 # pylint: disable=invalid-name
+    def layerFilterSubsetString(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802, RUF100
         """Return an additional subset string (typically SQL) filter."""
         try:
             if not self.initialized:
@@ -292,7 +293,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             _LOG.exception("Unhandled error")
             raise
 
-    def layerFilterExpression(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802 # pylint: disable=invalid-name
+    def layerFilterExpression(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802, RUF100
         """Return an additional expression filter."""
         try:
             if not self.initialized:
@@ -303,7 +304,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             _LOG.exception("Unhandled error")
             raise
 
-    def layerPermissions(  # noqa: N802 # pylint: disable=invalid-name
+    def layerPermissions(  # noqa: N802, RUF100
         self,
         layer: QgsVectorLayer,
     ) -> qgis.server.QgsAccessControlFilter.LayerPermissions:
@@ -319,7 +320,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             _LOG.exception("Unhandled error")
             raise
 
-    def authorizedLayerAttributes(  # noqa: N802 # pylint: disable=invalid-name
+    def authorizedLayerAttributes(  # noqa: N802, RUF100
         self,
         layer: QgsVectorLayer,
         attributes: list[str],
@@ -334,7 +335,7 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             _LOG.exception("Unhandled error")
             raise
 
-    def allowToEdit(self, layer: QgsVectorLayer, feature: QgsFeature) -> bool:  # noqa: N802 # pylint: disable=invalid-name
+    def allowToEdit(self, layer: QgsVectorLayer, feature: QgsFeature) -> bool:  # noqa: N802, RUF100
         """Are we authorize to modify the following geometry."""
         try:
             if not self.initialized:
@@ -345,12 +346,12 @@ class GeoMapFishAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             _LOG.exception("Unhandled error")
             raise
 
-    def cacheKey(self) -> str:  # noqa: N802 # pylint: disable=invalid-name
+    def cacheKey(self) -> str:  # noqa: N802, RUF100
         """Get the cache key."""
         try:
             if not self.initialized:
                 _LOG.error("Call on uninitialized plugin")
-                return str(random.randrange(1000000))  # noqa: S311 # nosec
+                return str(random.randrange(1000000))  # noqa: S311, RUF100  # nosec B311
             return self.get_ogcserver_accesscontrol().cacheKey()
         except Exception:
             _LOG.exception("Unhandled error")
@@ -368,8 +369,8 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         ogcserver_name: str,
         map_file: str,
         srid: int,
-        DBSession: sessionmaker[sqlalchemy.orm.session.Session],  # noqa: N803 # pylint: disable=invalid-name,unsubscriptable-object
-        ogcserver: Optional["main.OGCServer"] = None,
+        DBSession: sessionmaker[sqlalchemy.orm.session.Session],  # noqa: N803, RUF100
+        ogcserver: main.OGCServer | None = None,
     ) -> None:
         """Initialize the plugin."""
         super().__init__(server_iface)
@@ -377,7 +378,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         self.server_iface = server_iface
         self.map_file = map_file
         self.srid = srid
-        self.DBSession = DBSession  # pylint: disable=invalid-name
+        self.DBSession = DBSession
 
         self.area_cache: dict[Any, tuple[Access, BaseGeometry]] = {}
         self.layers: dict[str, list[main.LayerWMS]] | None = None
@@ -385,7 +386,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         self.srid = srid
         self.ogcserver = ogcserver
 
-        from c2cgeoportal_commons.models import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+        from c2cgeoportal_commons.models import (  # noqa: PLC0415, RUF100
             InvalidateCacheEvent,
         )
 
@@ -405,7 +406,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             try:
                 self.layers = None
 
-                from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+                from c2cgeoportal_commons.models.main import (  # noqa: PLC0415, RUF100
                     OGCServer,
                 )
 
@@ -428,12 +429,12 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
 
     def ogc_layer_name(self, layer: QgsVectorLayer) -> str:
         """Get the OGC layer name."""
-        use_layer_id, _ = self.project().readBoolEntry("WMSUseLayerIDs", "/", False)  # noqa: FBT003
+        use_layer_id, _ = self.project().readBoolEntry("WMSUseLayerIDs", "/", False)  # noqa: FBT003, RUF100
         if use_layer_id:
             return layer.id()  # type: ignore[no-any-return]
         return layer.shortName() or layer.name()  # type: ignore[no-any-return]
 
-    def get_layers(self, session: Session) -> dict[str, list["main.Layer"]]:
+    def get_layers(self, session: Session) -> dict[str, list[main.Layer]]:
         """
         Get the list of GMF WMS layers that can give access to each QGIS layer or group.
 
@@ -451,7 +452,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             return self.layers
 
         with self.lock:
-            from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+            from c2cgeoportal_commons.models.main import (  # noqa: PLC0415, RUF100
                 LayerWMS,
                 RestrictionArea,
             )
@@ -511,7 +512,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             self.layers = layers
             return layers
 
-    def get_roles(self, session: Session) -> str | list["main.Role"]:
+    def get_roles(self, session: Session) -> str | list[main.Role]:
         """
         Get the current user's available roles based on request parameter USER_ID.
 
@@ -519,7 +520,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         - List of c2cgeoportal_commons.models.main.Role instances.
 
         """
-        from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+        from c2cgeoportal_commons.models.main import (  # noqa: PLC0415, RUF100
             Role,
         )
 
@@ -536,7 +537,11 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             .options(
                 joinedload(Role.functionalities),
             )
-            .filter(Role.id.in_(parameters.get("ROLE_IDS").split(",")))
+            .filter(
+                Role.id.in_(
+                    [int(role_id) for role_id in parameters.get("ROLE_IDS").split(",") if role_id.strip()],
+                ),
+            )
             .all()
         )
 
@@ -545,9 +550,9 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
 
     @staticmethod
     def get_restriction_areas(
-        gmf_layers: list["main.Layer"],
+        gmf_layers: list[main.Layer],
         read_write: bool = False,
-        roles: str | list["main.Role"] | None = None,
+        roles: str | list[main.Role] | None = None,
     ) -> tuple[Access, BaseGeometry]:
         """
         Get access areas given by GMF layers and user roles for an access mode.
@@ -573,7 +578,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         if not roles:
             return Access.NO, None
 
-        from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+        from c2cgeoportal_commons.models.main import (  # noqa: PLC0415, RUF100
             Role,
         )
 
@@ -638,7 +643,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         self.area_cache[key] = (Access.AREA, area)
         return (Access.AREA, area)
 
-    def layerFilterSubsetString(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802 # pylint: disable=invalid-name
+    def layerFilterSubsetString(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802, RUF100
         """Get an additional subset string (typically SQL) filter."""
         _LOG.debug("layerFilterSubsetString %s %s", layer.name(), layer.dataProvider().storageType())
 
@@ -690,7 +695,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         else:
             return result
 
-    def layerFilterExpression(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802 # pylint: disable=invalid-name
+    def layerFilterExpression(self, layer: QgsVectorLayer) -> str | None:  # noqa: N802, RUF100
         """Get an additional expression filter."""
         _LOG.debug("layerFilterExpression %s %s", layer.name(), layer.dataProvider().storageType())
 
@@ -731,7 +736,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         else:
             return result
 
-    def layerPermissions(  # noqa: N802 # pylint: disable=invalid-name
+    def layerPermissions(  # noqa: N802, RUF100
         self,
         layer: QgsVectorLayer,
     ) -> qgis.server.QgsAccessControlFilter.LayerPermissions:
@@ -776,28 +781,28 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         else:
             return rights
 
-    def authorizedLayerAttributes(  # noqa: N802 # pylint: disable=invalid-name
+    def authorizedLayerAttributes(  # noqa: N802, RUF100
         self,
         layer: QgsVectorLayer,
         attributes: list[str],
     ) -> list[str]:
         """Get the authorized layer attributes."""
-        roles = self.get_roles(self.DBSession())
-        if roles == "ROOT":
-            return attributes
-
-        assert not isinstance(roles, str)  # nosec
-
-        if self.ogcserver is None:
-            parameters = self.serverInterface().requestHandler().parameterMap()
-            _LOG.warning(
-                "Call on uninitialized plugin, map: %s",
-                os.environ.get("QGIS_PROJECT_FILE", parameters.get("MAP")),
-            )
-            return []
-
         session = self.DBSession()
         try:
+            roles = self.get_roles(session)
+            if roles == "ROOT":
+                return attributes
+
+            assert not isinstance(roles, str)  # nosec
+
+            if self.ogcserver is None:
+                parameters = self.serverInterface().requestHandler().parameterMap()
+                _LOG.warning(
+                    "Call on uninitialized plugin, map: %s",
+                    os.environ.get("QGIS_PROJECT_FILE", parameters.get("MAP")),
+                )
+                return []
+
             layers = self.get_layers(session)
             ogc_layer_name = self.ogc_layer_name(layer)
             if ogc_layer_name not in layers:
@@ -827,7 +832,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
         finally:
             session.close()
 
-    def allowToEdit(self, layer: QgsVectorLayer, feature: QgsFeature) -> bool:  # noqa: N802 # pylint: disable=invalid-name
+    def allowToEdit(self, layer: QgsVectorLayer, feature: QgsFeature) -> bool:  # noqa: N802, RUF100
         """Are we authorize to modify the following geometry."""
         _LOG.debug("allowToEdit")
 
@@ -857,7 +862,7 @@ class OGCServerAccessControl(QgsAccessControlFilter):  # type: ignore[misc]
             _LOG.exception("Cannot run allowToEdit")
             raise
 
-    def cacheKey(self) -> str:  # noqa: N802 # pylint: disable=invalid-name
+    def cacheKey(self) -> str:  # noqa: N802, RUF100
         """Get the cache key."""
         # Root...
         session = self.DBSession()

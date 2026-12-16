@@ -1,5 +1,5 @@
 # Base of all section, install the apt packages
-FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.0 AS base-all
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3 AS base-all
 LABEL org.opencontainers.image.authors="Camptocamp <info@camptocamp.com>"
 
 # Fail on error on pipe, see: https://github.com/hadolint/hadolint/wiki/DL4006.
@@ -12,7 +12,11 @@ RUN --mount=type=cache,target=/var/lib/apt/lists \
     apt-get update \
     && apt-get upgrade --assume-yes \
     && DEBIAN_FRONTEND=noninteractive apt-get install --assume-yes --no-install-recommends adduser git python3-pip python3-venv \
-    && python3 -m venv /venv
+    && python3 -m venv /venv \
+    # The Ubuntu 26.04 image ships Canonical's Pebble as an untracked Go binary (not
+    # patchable by apt, https://bugs.launchpad.net/cloud-images/+bug/2153133), we don't use it
+    && rm -rf /usr/bin/pebble /var/lib/pebble \
+    && test ! -e /usr/bin/pebble
 
 ENV PATH=/venv/bin:$PATH
 
@@ -126,7 +130,7 @@ WORKDIR /opt/c2cgeoportal
 
 COPY ci/applications*.yaml .
 ENV PATH=/root/.local/bin/:${PATH}
-RUN c2cciutils-download-applications --applications-file=applications.yaml --versions-file=applications-versions.yaml
+RUN applications-download --applications=applications.yaml --versions=applications-versions.yaml install --all
 
 WORKDIR /opt/c2cgeoportal/geoportal
 COPY geoportal/package.json geoportal/package-lock.json geoportal/.snyk ./
@@ -201,6 +205,16 @@ ENV MAJOR_MINOR_VERSION=$MAJOR_MINOR_VERSION \
 RUN ln -s /opt/c2cgeoportal/commons/c2cgeoportal_commons/alembic /opt \
     && pip freeze > /requirements.txt
 
+# Remove the build dependencies (that pull libc6-dev and linux-libc-dev) from the published image,
+# they have to be reinstalled in the same RUN layer when some packages need to be compiled.
+# pkg-config is kept: it is an explicit tool of the tools image, used to compile dependencies and
+# to query the PROJ version by scripts/updated_version, and it does not pull libc6-dev.
+RUN --mount=type=cache,target=/var/cache,sharing=locked \
+    apt-get purge --assume-yes --auto-remove \
+        g++ gcc python3-dev libpython3-dev \
+        libc6-dev libc-dev-bin linux-libc-dev \
+    && apt-get auto-remove --assume-yes \
+    && apt-get clean
 
 #############################################################################################################
 # Cleaned image used to copy files to the runner
@@ -219,7 +233,7 @@ RUN rm --recursive --force -- geoportal/c2cgeoportal_geoportal/scaffolds \
 
 FROM base AS runner
 
-RUN apt-get remove --yes --auto-remove gcc
+# The build dependencies (that pull libc6-dev and linux-libc-dev) are already removed in the base stage
 
 ARG MAJOR_VERSION
 ENV MAJOR_VERSION=$MAJOR_VERSION
@@ -251,7 +265,7 @@ WORKDIR /opt/c2cgeoportal
 RUN --mount=type=cache,target=/var/cache,sharing=locked \
     --mount=type=cache,target=/root/.cache \
     ln -s /opt/c2cgeoportal/commons/c2cgeoportal_commons/alembic /opt \
-    && python3 -m pip install --disable-pip-version-check --no-deps \
+    && POETRY_DYNAMIC_VERSIONING_BYPASS=${VERSION} python3 -m pip install --disable-pip-version-check --no-deps \
         --editable=commons \
         --editable=geoportal \
         --editable=admin \
@@ -290,3 +304,6 @@ WORKDIR /opt/c2cgeoportal
 # For mypy
 RUN touch "$(echo /venv/lib/python3.*/site-packages/)/zope/__init__.py" \
     && touch "$(echo /venv/lib/python3.*/site-packages/)/c2c/__init__.py"
+
+# Run as the www-data user instead of root (Trivy DS-0002)
+USER www-data

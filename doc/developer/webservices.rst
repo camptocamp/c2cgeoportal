@@ -90,7 +90,17 @@ OGC Server
 The ``protocol`` can be ``WMS``, ``WMS/GetFeatureInfo``, ``WFS/GetFeature``,
 ``OGC API - Maps``, ``OGC API - Features``.
 
+For the WMS/WFS protocols, the ``url`` is the URL of the OWS service, the client adds the request
+parameters to it. For the OGC API protocols, the ``url`` is the root path of the API (the
+``/mapserv_proxy/<ogc-server>/ogcapi`` path of the proxy when the OGC server is proxied, the base URL
+of the server plus the OGC API root path otherwise), the client builds the requests from it, for
+example ``<url>/collections/<collection>/items``.
+
 The ``uses`` is used by ``GeoGirafe``, not by ``ngeo``.
+
+The ``edit`` entry is present only if the ``Edit protocol`` of the OGC server is
+enabled in the administration. When it is set to ``Disable (Not editable)``, the
+``uses.edit`` is not published and the features of that OGC server are not editable.
 
 The ``urlWfs`` and ``wfsSupport`` are used by ``ngeo``, not by ``GeoGirafe`` (=> deprecated, will be removed in future version).
 
@@ -269,10 +279,15 @@ URL: ``.../logout``
 
 Method: ``GET``
 
+Parameters (query):
+
+* ``came_from`` optional, the URL to which we will redirect after the logout.
+
 Result HTTP code:
 
 * 200 Success: Success.
-* 400 Bad request: When something is wrong.
+* 302 Found: Success -> redirect to ``came_from``, or to the OpenID Connect ``logout_url`` if configured.
+* 400 Bad request: When something is wrong (e.g. the ``came_from`` hostname is not allowed).
 
 User information
 ----------------
@@ -428,6 +443,47 @@ Success JSON result
        "success": true
    }
 
+User settings
+=============
+
+Used to store and retrieve the settings of the logged user, as a free-form JSON object, they
+are persisted in the database and can then be synchronized between all the devices of the user.
+
+Get
+---
+
+URL: ``.../user/settings``
+
+Method: ``GET``
+
+The result is the settings of the logged user as a JSON object, an empty object if the user has
+no settings yet.
+
+Result HTTP code:
+
+* 200 Success: Success.
+* 401 Unauthorized: When the user is not authenticated.
+
+Update
+------
+
+URL: ``.../user/settings``
+
+Method: ``POST``
+
+The body must be a JSON object with the content type ``application/json``, it replaces all the
+settings of the logged user and the updated settings are returned in the response.
+
+The size of the payload is limited by the ``user_settings.max_payload_size`` configuration
+(``65536`` by default).
+
+Result HTTP code:
+
+* 200 Success: Success.
+* 400 Bad request: When the body is not a valid JSON object.
+* 401 Unauthorized: When the user is not authenticated.
+* 413 Request entity too large: When the payload is larger than the configured maximum size.
+
 .. _developer_webservices_fts:
 
 Full-text search
@@ -488,7 +544,8 @@ URL: ``.../search/capabilities``
 Parameters
 ----------
 
-None.
+* ``lang``: Language used to filter the categories (optional). If not provided, the locale negotiated from the request is used.
+* ``interface``: Filter categories to a specific interface (optional). If not provided, only entries without interface are considered.
 
 Result
 ------
@@ -503,6 +560,10 @@ Result
     }
 
 The list contains all distinct non-null ``category`` values (``layer_name`` in the table) sorted alphabetically.
+
+Like for the search endpoint, the categories are filtered to what the current user can see
+(public entries, entries without role for registered users, and entries of the user roles)
+and to the used language (entries without language are always kept).
 
 
 Layers
@@ -765,6 +826,70 @@ Result
 
     {
         "long_url": <the original URL>
+    }
+
+
+Feedback
+========
+
+Create
+------
+
+URL: ``.../feedback``
+
+Method ``POST``
+
+Parameters
+~~~~~~~~~~
+
+* ``user_agent``: User agent string.
+* ``application``: Application identifier.
+* ``permalink``: The current map permalink URL.
+* ``email``: User email address.
+* ``email_optional``: Email address to send an acknowledgment to (optional),
+  the administrators listed in the ``feedback.email_to`` configuration are
+  always notified of the new feedback.
+* ``feedback``: The feedback text.
+
+Result
+~~~~~~
+
+.. code::
+
+    {
+        "success": true
+    }
+
+
+ALTCHA
+======
+
+The ALTCHA service provides proof-of-work challenges used to protect forms
+against spam.
+
+Challenge
+---------
+
+URL: ``.../altcha/challenge``
+
+Method ``GET``
+
+Result
+~~~~~~
+
+.. code::
+
+    {
+        "parameters": {
+            "algorithm": "PBKDF2/SHA-256",
+            "cost": 5000,
+            "keyLength": 32,
+            "keyPrefix": "00",
+            "nonce": "...",
+            "salt": "...",
+            "expiresAt": 1786625958
+        },
+        "signature": "..."
     }
 
 

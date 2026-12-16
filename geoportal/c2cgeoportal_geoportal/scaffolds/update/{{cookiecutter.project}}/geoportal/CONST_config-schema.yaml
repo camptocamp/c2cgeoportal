@@ -61,8 +61,6 @@ mapping:
         type: scalar
       sqlalchemy.pool_overflow:
         type: scalar
-      sqlalchemy.executemany_mode:
-        type: str
       sqlalchemy.pool_pre_ping:
         type: scalar
       sqlalchemy_slave.url:
@@ -74,8 +72,6 @@ mapping:
         type: scalar
       sqlalchemy_slave.pool_overflow:
         type: scalar
-      sqlalchemy_slave.executemany_mode:
-        type: str
       sqlalchemy_slave.pool_pre_ping:
         type: scalar
       default_max_age:
@@ -87,6 +83,11 @@ mapping:
       schema:
         type: str
         required: True
+      user_settings:
+        type: map
+        mapping:
+          max_payload_size:
+            type: int
 
       dbsessions:
         type: map
@@ -250,6 +251,12 @@ mapping:
               create_user:
                 type: bool
                 default: false
+              refresh_max_age:
+                type: int
+                required: false
+              logout_url:
+                type: str
+                required: false
               login_extra_params:
                 type: map
                 mapping:
@@ -351,8 +358,7 @@ mapping:
           themes: *header
           fulltextsearch: *header
           mapserver: *header
-          mapserver_ogcapi_mapserver: *header
-          mapserver_ogcapi_qgisserver: *header
+          mapserver_ogcapi: *header
           tinyows: *header
           layers: *header
           print: *header
@@ -360,7 +366,10 @@ mapping:
           raster: *header
           vector_tiles: *header
           shortener: *header
+          user_settings: *header
           error: *header
+          feedback: *header
+          altcha: *header
 
       urllogin:
         type: map
@@ -619,6 +628,31 @@ mapping:
         type: map
         required: True
         mapping: *send_email
+      feedback:
+        type: map
+        required: True
+        mapping:
+          <<: *send_email
+          # The addresses that are notified of every new feedback
+          email_to:
+            type: seq
+            sequence:
+              - type: str
+          altcha:
+            type: bool
+            default: false
+      altcha:
+        type: map
+        required: True
+        mapping:
+          algorithm:
+            type: str
+          cost:
+            type: int
+          expires_in:
+            type: int
+          hmac_secret:
+            type: str
       smtp:
         type: map
         mapping:

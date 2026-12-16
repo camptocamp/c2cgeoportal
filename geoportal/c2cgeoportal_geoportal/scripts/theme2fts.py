@@ -26,18 +26,17 @@
 # either expressed or implied, of the FreeBSD Project.
 
 
+from __future__ import annotations
+
 import gettext
 import os
 import sys
 import time
 from argparse import ArgumentParser, Namespace
-from collections.abc import Iterator
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
-import pyramid.config
 import sqlalchemy.orm
 import transaction
-from sqlalchemy.orm.session import Session
 
 from c2cgeoportal_geoportal.lib.bashcolor import Color, colorize
 from c2cgeoportal_geoportal.lib.fulltextsearch import Normalize
@@ -45,6 +44,11 @@ from c2cgeoportal_geoportal.lib.i18n import LOCALE_PATH
 from c2cgeoportal_geoportal.scripts import fill_arguments, get_appsettings, get_session
 
 if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+    import pyramid.config
+    from sqlalchemy.orm.session import Session
+
     import c2cgeoportal_commons.models.main
 
 
@@ -95,12 +99,17 @@ def get_argparser() -> ArgumentParser:
         dest="layers",
         help="do not import the layers (tree leaf)",
     )
-    parser.add_argument("--package", help="the application package")
     parser.add_argument(
         "--stats",
         action="store_true",
         help="Print out statistics information",
     )
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Print out debug statements",
+    )
+    parser.add_argument("--package", help="the application package")
     fill_arguments(parser)
     return parser
 
@@ -109,6 +118,9 @@ def main() -> None:
     """Run the command."""
     options = get_argparser().parse_args()
     settings = get_appsettings(options)
+
+    if options.debug:
+        print("Script running, debug is activated")
 
     with transaction.manager:
         session = get_session(settings, transaction.manager)
@@ -124,6 +136,9 @@ class Import:
     """
 
     def __init__(self, session: Session, settings: pyramid.config.Configurator, options: Namespace) -> None:
+        if options.debug:
+            print("Import init")
+
         self.options = options
         self.imported: set[Any] = set()
         package = settings["package"]
@@ -168,6 +183,7 @@ class Import:
             LayerGroup,
             LayerWMS,
             LayerWMTS,
+            RestrictionArea,
             Role,
             Theme,
         )
@@ -189,10 +205,20 @@ class Import:
         print("Create cache")
         start_time = time.time()
         self._layerswms_cache = (
-            self.session.query(LayerWMS).options(sqlalchemy.orm.subqueryload(LayerWMS.metadatas)).all()
+            self.session.query(LayerWMS)
+            .options(
+                sqlalchemy.orm.subqueryload(LayerWMS.metadatas),
+                sqlalchemy.orm.subqueryload(LayerWMS.restrictionareas).subqueryload(RestrictionArea.roles),
+            )
+            .all()
         )
         self._layerswmts_cache = (
-            self.session.query(LayerWMTS).options(sqlalchemy.orm.subqueryload(LayerWMTS.metadatas)).all()
+            self.session.query(LayerWMTS)
+            .options(
+                sqlalchemy.orm.subqueryload(LayerWMTS.metadatas),
+                sqlalchemy.orm.subqueryload(LayerWMTS.restrictionareas).subqueryload(RestrictionArea.roles),
+            )
+            .all()
         )
         self._layergroup_cache = (
             self.session.query(LayerGroup)
@@ -223,6 +249,10 @@ class Import:
         print("Loading interfaces")
         start_time = time.time()
         query = self.session.query(Interface)
+
+        if options.debug:
+            print("Import got query interface")
+
         if options.interfaces is not None:
             query = query.filter(Interface.name.in_(options.interfaces))
         else:
@@ -232,7 +262,7 @@ class Import:
             print(f"Loaded {len(self.interfaces)} interfaces in {time.time() - start_time:.2f} seconds")
 
         print("Collecting data")
-        start_time = time.time()
+        collect_start_time = time.time()
 
         self.public_theme: dict[int, set[int]] = {}
         self.public_group: dict[int, set[int]] = {}
@@ -241,18 +271,55 @@ class Import:
             self.public_theme[interface.id] = set()
             self.public_group[interface.id] = set()
             self.public_layer[interface.id] = set()
+        self.theme_roles: dict[int, set[int]] = {}
 
         self.full_text_search: list[dict[str, Any]] = []
 
+        if options.debug:
+            print("Import adding public themes")
+
+        public_start_time = time.time()
+        nb_themes = 0
         for theme in self.session.query(Theme).filter_by(public=True).all():
             self._add_theme(theme)
+            nb_themes += 1
+        if nb_themes > 0 and options.stats:
+            print(
+                f"Done adding {nb_themes} public themes, average time: {(time.time() - public_start_time) / nb_themes}"
+            )
+
+        if options.debug:
+            print("Import adding private themes")
+
+        private_start_time = time.time()
+        nb_themes = 0
+
+        self.theme_roles = self._extract_themes_roles(all_themes)
 
         for role in self.session.query(Role).all():
             for theme in all_themes:
+                block_time = time.time()
                 self._add_theme(theme, role)
+                nb_themes += 1
+                if options.stats:
+                    print(
+                        f"... processed themes '{theme.name}' within role-theme combinations: "
+                        f"{time.time() - block_time}"
+                    )
+        if nb_themes > 0 and options.stats:
+            print(
+                f"Done adding {nb_themes} role-theme combinations, average time: "
+                f"{(time.time() - private_start_time) / nb_themes}"
+            )
+
+        if options.debug:
+            print("Import done successfully")
 
         if self.options.stats:
-            print(f"Collected {len(self.full_text_search)} entries in {time.time() - start_time:.2f} seconds")
+            print(
+                f"Collected {len(self.full_text_search)} entries in "
+                f"{time.time() - collect_start_time:.2f} seconds",
+            )
 
         print(f"Starting to fill the full-text search table with {len(self.full_text_search)} entries")
         start_time = time.time()
@@ -280,10 +347,10 @@ class Import:
 
     def _add_fts(
         self,
-        item: "c2cgeoportal_commons.models.main.TreeItem",
-        interface: "c2cgeoportal_commons.models.main.Interface",
+        item: c2cgeoportal_commons.models.main.TreeItem,
+        interface: c2cgeoportal_commons.models.main.Interface,
         action: str,
-        role: Optional["c2cgeoportal_commons.models.main.Role"],
+        role: c2cgeoportal_commons.models.main.Role | None,
     ) -> None:
         key = (
             item.name if self.options.name else item.id,
@@ -313,16 +380,49 @@ class Import:
                     },
                 )
 
+    def _extract_themes_roles(
+        self,
+        themes: list[c2cgeoportal_commons.models.main.Theme],
+    ) -> dict[int, set[int]]:
+        """
+        Get the roles that give access to each theme, indexed by theme id.
+
+        For a private theme, the roles are the restricted roles. For a public theme, the roles are
+        extracted from the restriction areas of the not public child layers.
+        """
+        from c2cgeoportal_commons.models.main import (  # pylint: disable=import-outside-toplevel
+            Layer,
+            LayerGroup,
+        )
+
+        themes_roles: dict[int, set[int]] = {}
+        for theme in themes:
+            roles = {role.id for role in theme.restricted_roles}
+            if theme.public:
+                stack = list(theme.children)
+                while stack:
+                    item = stack.pop()
+                    if isinstance(item, LayerGroup):
+                        stack.extend(item.children)
+                    elif isinstance(item, Layer) and not item.public:
+                        for restrictionarea in item.restrictionareas:
+                            roles.update(role.id for role in restrictionarea.roles)
+            themes_roles[theme.id] = roles
+        return themes_roles
+
     def _add_theme(
         self,
-        theme: "c2cgeoportal_commons.models.main.Theme",
-        role: Optional["c2cgeoportal_commons.models.main.Role"] = None,
+        theme: c2cgeoportal_commons.models.main.Theme,
+        role: c2cgeoportal_commons.models.main.Role | None = None,
     ) -> None:
-        if role is not None and role not in theme.restricted_roles:
+        if role is not None and role.id not in self.theme_roles[theme.id]:
             return
 
-        fill = False
+        start_time = time.time()
+        nb_fts_entries = 0
         for interface in self.interfaces:
+            # Reset per interface to not index the theme on an interface without visible content
+            fill = False
             if interface in theme.interfaces:
                 for child in theme.children:
                     fill = self._add_block(child, interface, role) or fill
@@ -333,40 +433,57 @@ class Import:
 
                     if role is None or theme.id not in self.public_theme[interface.id]:
                         self._add_fts(theme, interface, "add_theme", role)
+                        nb_fts_entries += 1
+
+        if self.options.debug:
+            print(
+                f"_add_theme added {nb_fts_entries} FTS entries for theme {theme}, "
+                f"role {role}, time: {time.time() - start_time}"
+            )
 
     def _add_block(
         self,
-        group: "c2cgeoportal_commons.models.main.LayerGroup",
-        interface: "c2cgeoportal_commons.models.main.Interface",
-        role: Optional["c2cgeoportal_commons.models.main.Role"],
+        group: c2cgeoportal_commons.models.main.LayerGroup,
+        interface: c2cgeoportal_commons.models.main.Interface,
+        role: c2cgeoportal_commons.models.main.Role | None,
     ) -> bool:
         return self._add_group(group, interface, self.options.blocks, role)
 
     def _add_folder(
         self,
-        group: "c2cgeoportal_commons.models.main.LayerGroup",
-        interface: "c2cgeoportal_commons.models.main.Interface",
-        role: Optional["c2cgeoportal_commons.models.main.Role"],
+        group: c2cgeoportal_commons.models.main.LayerGroup,
+        interface: c2cgeoportal_commons.models.main.Interface,
+        role: c2cgeoportal_commons.models.main.Role | None,
     ) -> bool:
         return self._add_group(group, interface, self.options.folders, role)
 
     def _add_group(
         self,
-        group: "c2cgeoportal_commons.models.main.LayerGroup",
-        interface: "c2cgeoportal_commons.models.main.Interface",
+        group: c2cgeoportal_commons.models.main.LayerGroup,
+        interface: c2cgeoportal_commons.models.main.Interface,
         export: bool,
-        role: Optional["c2cgeoportal_commons.models.main.Role"],
+        role: c2cgeoportal_commons.models.main.Role | None,
     ) -> bool:
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
             LayerGroup,
         )
 
         fill = False
+
+        time_block1 = time.time()
+        nb_children = 0
         for child in group.children:
+            nb_children += 1
             if isinstance(child, LayerGroup):
                 fill = self._add_folder(child, interface, role) or fill
             else:
                 fill = self._add_layer(child, interface, role) or fill
+        time_needed = time.time() - time_block1
+        if self.options.debug and time_needed > 0.1:
+            print(
+                f"Debug hint: code block in add_group took long: {time_needed} for group {group}, "
+                f"interface {interface}, role {role} nb_children: {nb_children}"
+            )
 
         if fill and export:
             if role is None:
@@ -379,8 +496,8 @@ class Import:
 
     @staticmethod
     def _layer_visible(
-        layer: "c2cgeoportal_commons.models.main.Layer",
-        role: Optional["c2cgeoportal_commons.models.main.Role"],
+        layer: c2cgeoportal_commons.models.main.Layer,
+        role: c2cgeoportal_commons.models.main.Role | None,
     ) -> bool:
         if layer.public:
             return True
@@ -390,9 +507,9 @@ class Import:
 
     def _add_layer(
         self,
-        layer: "c2cgeoportal_commons.models.main.Layer",
-        interface: "c2cgeoportal_commons.models.main.Interface",
-        role: Optional["c2cgeoportal_commons.models.main.Role"],
+        layer: c2cgeoportal_commons.models.main.Layer,
+        interface: c2cgeoportal_commons.models.main.Interface,
+        role: c2cgeoportal_commons.models.main.Role | None,
     ) -> bool:
         fill = interface in layer.interfaces and self._layer_visible(layer, role)
 
@@ -407,7 +524,7 @@ class Import:
 
     def _render_label(
         self,
-        item: "c2cgeoportal_commons.models.main.TreeItem",
+        item: c2cgeoportal_commons.models.main.TreeItem,
         lang: str,
     ) -> str:
         patterns = item.get_metadata("searchLabelPattern")
@@ -449,8 +566,8 @@ class Import:
 
     def _get_paths(
         self,
-        item: "c2cgeoportal_commons.models.main.TreeItem",
-    ) -> Iterator[list["c2cgeoportal_commons.models.main.TreeItem"]]:
+        item: c2cgeoportal_commons.models.main.TreeItem,
+    ) -> Iterator[list[c2cgeoportal_commons.models.main.TreeItem]]:
         if item is None:
             return
         if any(item.parents):

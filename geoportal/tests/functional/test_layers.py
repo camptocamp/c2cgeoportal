@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2025, Camptocamp SA
+# Copyright (c) 2013-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -105,7 +105,7 @@ class TestLayers(TestCase):
         none_area: bool = False,
         attr_list: bool = False,
         exclude_properties: bool = False,
-        metadatas: list["Metadata"] | None = None,
+        metadatas: list[Metadata] | None = None,
         geom_type: bool = False,
     ) -> None:
         """
@@ -466,12 +466,12 @@ class TestLayers(TestCase):
         assert request.response.status_int == 201
         assert isinstance(collection, FeatureCollection)
         assert len(collection.features) == 1
-        properties = collection.features[0]
+        properties = collection.features[0].properties
 
         assert request.user.username == "__test_user"
 
-        assert properties.last_update_user == request.user.id
-        assert isinstance(properties.last_update_date, datetime)
+        assert properties["last_update_user"] == request.user.id
+        assert isinstance(properties["last_update_date"], datetime)
 
     @pytest.mark.skip(reason="The new code does not accept invalid geometries anymore")
     def test_create_validation_fails(self) -> None:

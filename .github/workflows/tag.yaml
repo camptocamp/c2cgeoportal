@@ -6,22 +6,32 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   common:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Reset 4th version on tag
     timeout-minutes: 30
     if: "!startsWith(github.event.head_commit.message, '[skip ci] ')"
 
+    # The version push needs write access.
+    permissions:
+      contents: write
+
     steps:
-      - uses: actions/checkout@v6
+      # Previously configured by the removed gopass action, still required by the version push.
+      - name: Configure Git
+        run: |
+          git config --global user.email "geospatial-bot@camptocamp.com"
+          git config --global user.name "CI"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - run: scripts/get-main-version --github
         id: main-version
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.main-version.outputs.main_branch }}
 

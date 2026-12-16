@@ -1,4 +1,4 @@
-# Copyright (c) 2012-2025, Camptocamp SA
+# Copyright (c) 2012-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -26,9 +26,10 @@
 # either expressed or implied, of the FreeBSD Project.
 
 
+from __future__ import annotations
+
 import inspect
 import logging
-from collections.abc import Callable, Iterable, Mapping
 from typing import TYPE_CHECKING, Any
 
 import pyramid.interfaces
@@ -43,6 +44,8 @@ from sqlalchemy.orm.util import identity_key
 from c2cgeoportal_commons.models import Base
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable, Mapping
+
     from dogpile.cache.api import SerializedReturnType
 else:
     SerializedReturnType = Any
@@ -160,11 +163,11 @@ class HybridRedisBackend(CacheBackend):
 
     def delete(self, key: str) -> None:
         self._memory.delete(key)
-        self._redis.delete(key)
+        self._redis.delete(sha1_mangle_key(key.encode()))
 
     def delete_multi(self, keys: Iterable[str]) -> None:
-        self._memory.delete_multi(keys)
-        self._redis.delete_multi(keys)
+        for key in keys:
+            self.delete(key)
 
 
 class HybridRedisSentinelBackend(HybridRedisBackend):

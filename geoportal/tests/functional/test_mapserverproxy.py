@@ -1,4 +1,4 @@
-# Copyright (c) 2013-2025, Camptocamp SA
+# Copyright (c) 2013-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -268,6 +268,182 @@ class TestMapserverproxyView(TestCase):
         request = self._create_dummy_request()
         response = MapservProxy(request).proxy()
         assert response.status_code == 200
+
+    def test_ogcapi_mapserver_landing(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        # The DummyRequest headers are a plain dictionary, set the Host header as in a real request
+        request.headers["Host"] = "example.com"
+        # The landing route `/mapserv_proxy/{ogcserver}/ogcapi` has no `path` element in the matchdict
+        request.matchdict = {"ogcserver": "__test_ogc_server"}
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response) as mock_request:
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        assert mock_request.call_args.args[1].startswith("http://mapserver:8080/ogcapi?")
+        # The original Host header is forwarded to build correct links in the OGC API responses
+        assert mock_request.call_args.kwargs["headers"]["Host"] == "example.com"
+
+    def test_ogcapi_headers_service(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        request.headers["Host"] = "example.com"
+        request.matchdict = {"ogcserver": "__test_ogc_server"}
+        # The OGC API responses use the `mapserver_ogcapi` headers configuration, not `mapserver`
+        request.registry.settings["headers"] = {
+            "mapserver": {"headers": {"X-Test-Mapserver": "mapserver"}},
+            "mapserver_ogcapi": {"headers": {"X-Test-Ogcapi": "ogcapi"}},
+        }
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response):
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        assert response.headers["X-Test-Ogcapi"] == "ogcapi"
+        assert "X-Test-Mapserver" not in response.headers
+
+    def test_ogcapi_base_url(self) -> None:
+        """The OGC API requests are proxied to the base URL and not to the WFS URL."""
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.main import OGCServer
+        from c2cgeoportal_geoportal.lib import caching
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        ogc_server = DBSession.query(OGCServer).filter(OGCServer.name == "__test_ogc_server").one()
+        ogc_server.url_wfs = "http://tinyows:8080/"
+        DBSession.flush()
+        caching.invalidate_region()
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        request.headers["Host"] = "example.com"
+        # The landing route `/mapserv_proxy/{ogcserver}/ogcapi` has no `path` element in the matchdict
+        request.matchdict = {"ogcserver": "__test_ogc_server"}
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response) as mock_request:
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        assert mock_request.call_args.args[1].startswith("http://mapserver:8080/ogcapi?")
+
+    def test_ogcapi_edit_url(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.main import OGCServer
+        from c2cgeoportal_geoportal.lib import caching
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        ogc_server = DBSession.query(OGCServer).filter(OGCServer.name == "__test_ogc_server").one()
+        ogc_server.edit_url = "http://mapserver:8080/edit"
+        DBSession.flush()
+        caching.invalidate_region()
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        request.params["ogcserver_type"] = "edit"
+        request.headers["Host"] = "example.com"
+        # The landing route `/mapserv_proxy/{ogcserver}/ogcapi` has no `path` element in the matchdict
+        request.matchdict = {"ogcserver": "__test_ogc_server"}
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response) as mock_request:
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        # The `edit` type tells to the proxy to use the edit URL of the OGC server
+        assert mock_request.call_args.args[1].startswith("http://mapserver:8080/edit/ogcapi?")
+
+    def test_ogcapi_forward_path(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.main import OGCServer
+        from c2cgeoportal_geoportal.lib import caching
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        ogc_server = DBSession.query(OGCServer).filter(OGCServer.name == "__test_ogc_server").one()
+        ogc_server.ogc_api_forward_path = True
+        DBSession.flush()
+        caching.invalidate_region()
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        # The DummyRequest headers are a plain dictionary, set the Host header as in a real request
+        request.headers["Host"] = "example.com"
+        # Simulate an application served behind the `/next` entry point (VISIBLE_ENTRY_POINT)
+        request.script_name = "/next"
+        request.path = "/next/mapserv_proxy/__test_ogc_server/ogcapi"
+        # The landing route `/mapserv_proxy/{ogcserver}/ogcapi` has no `path` element in the matchdict
+        request.matchdict = {"ogcserver": "__test_ogc_server"}
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response) as mock_request:
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        # The full path visible by the client is forwarded to the backend to build correct links
+        # (including the entry point) in the OGC API responses
+        assert mock_request.call_args.args[1].startswith(
+            "http://mapserver:8080/next/mapserv_proxy/__test_ogc_server/ogcapi?",
+        )
+        assert mock_request.call_args.kwargs["headers"]["Host"] == "example.com"
+
+    def test_ogcapi_forward_path_sub_path(self) -> None:
+        from unittest.mock import MagicMock, patch
+
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.main import OGCServer
+        from c2cgeoportal_geoportal.lib import caching
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        ogc_server = DBSession.query(OGCServer).filter(OGCServer.name == "__test_ogc_server").one()
+        ogc_server.ogc_api_forward_path = True
+        DBSession.flush()
+        caching.invalidate_region()
+
+        request = self._create_dummy_request()
+        request.method = "GET"
+        request.headers["Host"] = "example.com"
+        # Simulate an application served behind the `/next` entry point (VISIBLE_ENTRY_POINT)
+        request.script_name = "/next"
+        request.path = "/next/mapserv_proxy/__test_ogc_server/ogcapi/collections"
+        request.matchdict = {"ogcserver": "__test_ogc_server", "path": ("collections",)}
+        backend_response = MagicMock()
+        backend_response.ok = True
+        backend_response.status_code = 200
+        backend_response.content = b"{}"
+        backend_response.headers = {"Content-Type": "application/json"}
+        with patch("requests.request", return_value=backend_response) as mock_request:
+            response = MapservProxy(request).proxy_ogcapi_mapserver()
+        assert response.status_code == 200
+        assert mock_request.call_args.args[1].startswith(
+            "http://mapserver:8080/next/mapserv_proxy/__test_ogc_server/ogcapi/collections?",
+        )
 
     def test_get_legend_graphic(self) -> None:
         from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy

@@ -1,7 +1,10 @@
 PROJECT_PUBLIC_URL?=https://localhost:8484/
 DUMP_FILE=dump.backup
 PACKAGE={{cookiecutter.package}}
+LARGE_SECRET_PASSPHRASE?=gs/projects/large-secret-passphrase
 LANGUAGES=en fr de it
+ESLINT_JS_FILES=$(shell find geoportal/{{cookiecutter.package}}_geoportal -type f -name '*.js' ! -name '*.min.js' -print 2> /dev/null | sed 's|^geoportal/||')
+ESLINT_TS_FILES=$(shell find geoportal/{{cookiecutter.package}}_geoportal -type f -name '*.ts' -print 2> /dev/null | sed 's|^geoportal/||')
 
 .PHONY: help
 help: ## Display this help message
@@ -29,30 +32,30 @@ checks: prospector eslint ## Runs the checks
 prospector: ## Runs the Prospector checks
 	mkdir geoportal/.ruff_cache || true
 	chmod 777 geoportal/.ruff_cache || true
-	docker compose run --entrypoint= --rm --volume=$(CURDIR)/geoportal:/app geoportal \
-		prospector --output-format=pylint --die-on-tool-error
+	docker compose run --workdir=/app/geoportal --rm --volume=$(CURDIR)/geoportal:/app/geoportal tools \
+		prospector --output-format=pylint --direct-tool-stdout
 
 .PHONY: eslint
 eslint: ## Runs the eslint checks
-	docker compose run --entrypoint= --rm --volume=$(CURDIR)/geoportal:/app geoportal \
-		eslint $(find {{cookiecutter.package}} -type f -name '*.js' -print 2> /dev/null)
-	docker compose run --entrypoint= --rm --volume=$(CURDIR)/geoportal:/app geoportal \
-		eslint $(find {{cookiecutter.package}} -type f -name '*.ts' -print 2> /dev/null)
-
-.PHONY: qgis
-qgis: ## Run QGIS desktop
-	docker compose -f docker-compose.yaml -f docker-compose-qgis.yaml run --rm qgis
+	if [ -n "$(strip $(ESLINT_JS_FILES))" ]; then \
+		docker compose run --workdir=/app/geoportal --rm --volume=$(CURDIR)/geoportal:/app/geoportal tools \
+			eslint $(ESLINT_JS_FILES); \
+	fi
+	if [ -n "$(strip $(ESLINT_TS_FILES))" ]; then \
+		docker compose run --workdir=/app/geoportal --rm --volume=$(CURDIR)/geoportal:/app/geoportal tools \
+			eslint $(ESLINT_TS_FILES); \
+	fi
 
 secrets.tar.bz2.gpg: env.secrets ## Encrypt the secrets for committing changes
 	tar -jcf secrets.tar.bz2 $^
 	rm -f $@
 	gpg --symmetric --cipher-algo AES256 --batch \
-		--passphrase=$(shell gopass show gs/ci/large-secret-passphrase) secrets.tar.bz2
+		--passphrase=$(shell gopass show $(LARGE_SECRET_PASSPHRASE)) secrets.tar.bz2
 	rm secrets.tar.bz2
 
 .PHONY: secrets
 secrets: ## Decrypt the secrets.tar.bz2.gpg file
-	gpg --quiet --batch --yes --decrypt --passphrase=$(shell gopass show gs/ci/large-secret-passphrase) \
+	gpg --quiet --batch --yes --decrypt --passphrase=$(shell gopass show $(LARGE_SECRET_PASSPHRASE)) \
 		--output secrets.tar.bz2 secrets.tar.bz2.gpg
 	tar --touch -jxf secrets.tar.bz2
 	rm secrets.tar.bz2

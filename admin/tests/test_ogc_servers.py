@@ -1,3 +1,27 @@
+# Copyright (c) 2025-2026, Camptocamp SA
+# All rights reserved.
+
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are met:
+
+# 1. Redistributions of source code must retain the above copyright notice, this
+#    list of conditions and the following disclaimer.
+# 2. Redistributions in binary form must reproduce the above copyright notice,
+#    this list of conditions and the following disclaimer in the documentation
+#    and/or other materials provided with the distribution.
+
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+# ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+# WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+# DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+# ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+# LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+# ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+# SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
 # pylint: disable=no-self-use
 
 import re
@@ -60,7 +84,7 @@ class TestOGCServer(AbstractViewsTests):
     def test_submit_new(self, dbsession, test_app) -> None:
         from c2cgeoportal_commons.models.main import Log, LogAction, OGCServer
 
-        with patch("c2cgeoportal_admin.views.ogc_servers.OGCServerViews._update_cache"):
+        with patch("c2cgeoportal_admin.views.ogc_servers.cache_invalidate_cb") as cache_invalidate:
             resp = test_app.post(
                 "/admin/ogc_servers/new",
                 {
@@ -73,6 +97,7 @@ class TestOGCServer(AbstractViewsTests):
                 },
                 status=302,
             )
+        cache_invalidate.assert_called_once_with()
         ogc_server = dbsession.query(OGCServer).filter(OGCServer.name == "new_name").one()
         assert str(ogc_server.id) == re.match(
             r"http://localhost/admin/ogc_servers/(.*)\?msg_col=submit_ok",
@@ -98,8 +123,9 @@ class TestOGCServer(AbstractViewsTests):
         assert self.get_first_field_named(form, "id").attrs["type"] == "hidden"
         assert ogc_server.name == form["name"].value
         form["description"] = "new_description"
-        with patch("c2cgeoportal_admin.views.ogc_servers.OGCServerViews._update_cache"):
+        with patch("c2cgeoportal_admin.views.ogc_servers.cache_invalidate_cb") as cache_invalidate:
             assert form.submit().status_int == 302
+        cache_invalidate.assert_called_once_with()
         assert ogc_server.description == "new_description"
 
         log = dbsession.query(Log).one()
@@ -133,8 +159,9 @@ class TestOGCServer(AbstractViewsTests):
         form = resp.form
         assert self.get_first_field_named(form, "id").value == ""
         self.set_first_field_named(form, "name", "clone")
-        with patch("c2cgeoportal_admin.views.ogc_servers.OGCServerViews._update_cache"):
+        with patch("c2cgeoportal_admin.views.ogc_servers.cache_invalidate_cb") as cache_invalidate:
             resp = form.submit("submit")
+        cache_invalidate.assert_called_once_with()
         assert resp.status_int == 302
         server = dbsession.query(OGCServer).filter(OGCServer.name == "clone").one()
         assert str(server.id) == re.match(

@@ -28,16 +28,16 @@
 
 import logging
 import os
-import sys
 from datetime import UTC, datetime
 from hashlib import sha1
 from hmac import compare_digest as compare_hash
 from typing import Any
 
+import crypt_r as crypt
 import sqlalchemy.schema
 from c2c.template.config import config
-from sqlalchemy import Column, ForeignKey, Table
-from sqlalchemy.dialects.postgresql import HSTORE
+from sqlalchemy import Column, ForeignKey, Table, text
+from sqlalchemy.dialects.postgresql import HSTORE, JSONB
 from sqlalchemy.ext.mutable import MutableDict
 from sqlalchemy.orm import Mapped, backref, mapped_column, relationship
 from sqlalchemy.types import Boolean, DateTime, Integer, String, Unicode
@@ -45,11 +45,6 @@ from sqlalchemy.types import Boolean, DateTime, Integer, String, Unicode
 from c2cgeoportal_commons.lib.literal import Literal
 from c2cgeoportal_commons.models import Base, _
 from c2cgeoportal_commons.models.main import AbstractLog, Role
-
-if sys.version_info >= (3, 13):
-    import crypt_r as crypt
-else:
-    import crypt  # pylint: disable=deprecated-module
 
 try:
     from c2cgeoform.ext.deform_ext import RelationSelect2Widget
@@ -179,6 +174,13 @@ class User(Base):  # type: ignore[valid-type,misc]
         info={"colanderalchemy": {"exclude": True}},
     )
     tech_data = mapped_column(MutableDict.as_mutable(HSTORE), info={"colanderalchemy": {"exclude": True}})
+    settings: Mapped[dict[str, Any]] = mapped_column(
+        MutableDict.as_mutable(JSONB),
+        default=dict,
+        nullable=False,
+        server_default=text("'{}'::jsonb"),
+        info={"colanderalchemy": {"exclude": True}},
+    )
     email: Mapped[str] = mapped_column(
         Unicode,
         nullable=False,
@@ -319,6 +321,7 @@ class User(Base):  # type: ignore[valid-type,misc]
         self.display_name = display_name or username
         self.password = password
         self.tech_data = {}
+        self.settings = {}
         self.email = email
         self.is_password_changed = is_password_changed
         if settings_role:
@@ -349,7 +352,8 @@ class User(Base):  # type: ignore[valid-type,misc]
     @staticmethod
     def __encrypt_password(password: str) -> str:
         """Hash the given password with SHA512."""
-        return crypt.crypt(password, crypt.METHOD_SHA512)  # pylint: disable=no-member
+        # crypt_r is not typed, its crypt() function returns a string
+        return crypt.crypt(password, crypt.METHOD_SHA512)  # type: ignore[no-any-return]  # pylint: disable=no-member
 
     def validate_password(self, passwd: str) -> bool:
         """
@@ -547,3 +551,16 @@ class Log(AbstractLog):
         "polymorphic_identity": "static",
         "concrete": True,
     }
+
+
+class Feedback(Base):  # type: ignore[valid-type,misc]
+    """The feedback table representation."""
+
+    __tablename__ = "feedback"
+    __table_args__ = {"schema": _schema}  # noqa: RUF012
+    id_feedback: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_agent: Mapped[str | None] = mapped_column(String)
+    application: Mapped[str | None] = mapped_column(String)
+    permalink: Mapped[str | None] = mapped_column(String)
+    text: Mapped[str | None] = mapped_column(String)
+    email: Mapped[str | None] = mapped_column(String)

@@ -10,8 +10,7 @@ template_vars:
   srid: {{cookiecutter.srid}}
   extent: {{cookiecutter.extent}}
   authtkt_secret: {{cookiecutter.authtkt_secret}}
-  tilecloud_chain_session_secret: {{cookiecutter.tilecloud_chain_session_secret}}
-  tilecloud_chain_session_salt: {{cookiecutter.tilecloud_chain_session_salt}}
+  tilecloudchain_jwt_secret: {{cookiecutter.tilecloudchain_jwt_secret}}
 env:
   files:
     - env.default

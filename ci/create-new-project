@@ -11,7 +11,7 @@ docker tag "camptocamp/geomapfish:${TAG}" "ghcr.io/camptocamp/geomapfish:$(scrip
 docker tag "camptocamp/geomapfish-tools:${TAG}" "ghcr.io/camptocamp/geomapfish-tools:$(scripts/get-version --full)"
 docker tag "camptocamp/geomapfish-config:${TAG}" "ghcr.io/camptocamp/geomapfish-config:$(scripts/get-version --major-minor)"
 
-QGIS_VERSION=4.0-gdal3.13
+QGIS_VERSION=4.4-gdal3.13
 DOCKER_BUILDKIT=1 docker build --target=runner --build-arg=VERSION=${QGIS_VERSION} \
     --build-arg="GEOMAPFISH_VERSION=${TAG}" \
     --tag="camptocamp/geomapfish-qgisserver:gmf${TAG}-qgis${QGIS_VERSION}" \
@@ -31,7 +31,7 @@ rm -rf "${WORKSPACE:?}/${PACKAGE}"
 mkdir --parent -- "${WORKSPACE}/${PACKAGE}"
 
 DOCKER_RUN_ENV_ARGS="--env=SRID=2056 --env=EXTENT=2489246.36,1078873.44,2837119.76,1296543.14"
-DOCKER_RUN_ARGS="--volume=${WORKSPACE}:/src --user=$(id -u):$(id -g) camptocamp/geomapfish-tools:${TAG}"
+DOCKER_RUN_ARGS="--volume=${WORKSPACE}:/src --user=$(id -u):$(id -g) ghcr.io/camptocamp/geomapfish-tools:${TAG}"
 PCREATE_CMD="run /src pcreate --overwrite ${PACKAGE}"
 
 # shellcheck disable=SC2086
@@ -94,6 +94,8 @@ git --no-pager diff
 echo ::endgroup::
 
 git add --all
-git commit --quiet --message='Format'
+# The created projects are delivered already formatted, in that case the commit
+# has nothing to commit and exits with 1, and that is the expected case
+git commit --quiet --message='Format' || true
 
 git clean -fX

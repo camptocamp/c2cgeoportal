@@ -260,7 +260,7 @@ Add the following lines at the end of ``Dockerfile``:
 
    ###############################################################################
 
-   FROM node:16-slim AS custom-build
+   FROM node:24-slim AS custom-build
 
    WORKDIR /app
    COPY package.json ./
@@ -310,6 +310,7 @@ The panel will be included with the following HTML:
 ```
 
 The modifications in the ``vars`` file are:
+
 - Add the JavaScript file as ``gmfCustomJavascriptUrl``.
 - Be sure that we have the CSS file as ``gmfCustomStylesheetUrl``.
 - Add in comment all the needed configuration to be able to debug.
@@ -420,7 +421,7 @@ Create a file named ``Dockerfile`` with the following content:
 
    ARG GEOMAPFISH_MAIN_VERSION
 
-   FROM camptocamp/geomapfish:${GEOMAPFISH_MAIN_VERSION} as runner
+   FROM ghcr.io/camptocamp/geomapfish:${GEOMAPFISH_MAIN_VERSION} as runner
 
    COPY authentication.py /app/geomapfishapp_geoportal/
 

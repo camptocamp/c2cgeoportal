@@ -11,7 +11,7 @@ components installed on your system:
 
 * **Git**
 * **Docker** >= 17.05
-* **Python** >= 3.10, with ``pip``
+* **Python** >= 3.11, with ``pip``
 * **Apache** >= 2.4 (optional, can be used as a front for SSL)
 * **PostgreSQL** >= 9.1/**PostGIS** >= 2.1
 
@@ -28,6 +28,7 @@ Required PostgreSQL extensions
 * ``postgis``
 * ``hstore``
 * ``pg_trgm`` (optional)
+* ``unaccent`` (optional)
 
 Requirements that can be installed in the user space
 ----------------------------------------------------

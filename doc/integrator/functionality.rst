@@ -2,9 +2,9 @@ Functionalities
 ---------------
 
 c2cgeoportal provides the concept of *functionality* that can be used to customize
-the application according to the user's permissions.
+the application according to the user's role permissions.
 
-A functionality may be associated to users through the admin interface.
+A functionality may be associated to the roles of users through the admin interface.
 
 Some technical roles are used to define default functionalities depending on the user's context,
 they are named `anonymous`, `registered` and `intranet`.
@@ -23,6 +23,17 @@ If his IP is included in the intranet networks::
 In all cases::
 
     - role named `anonymous`
+
+
+Functionalities for roles and for settings_role
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A functionality can be associated with one or multiple roles. A user can have multiple roles. In some cases
+you might want to define a specific role to take the settings from (like the functionalities). That's why a
+user can be linked to a `settings_role`, or "settings from role". This is mainly used to define which role
+and associated functionalities must be taken when an ``available_functionalities`` is defined as ``single``
+in the ``vars.yaml`` file. Typically, to know from which role must come the `default_basemap` for a specific
+user with multiple roles.
 
 
 Configuration

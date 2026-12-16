@@ -26,6 +26,8 @@
 # either expressed or implied, of the FreeBSD Project.
 
 
+from __future__ import annotations
+
 import asyncio
 import gc
 import logging
@@ -35,10 +37,9 @@ import sys
 import time
 from collections import Counter
 from math import sqrt
-from typing import Any, Optional, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import dogpile.cache.api
-import lxml.etree as lxml_etree
 import pyramid.httpexceptions
 import pyramid.request
 import requests
@@ -54,7 +55,7 @@ from pyramid.view import view_config
 from sqlalchemy.orm import subqueryload
 from sqlalchemy.orm.exc import NoResultFound  # type: ignore[attr-defined]
 
-from c2cgeoportal_geoportal import is_allowed_host, is_allowed_url
+from c2cgeoportal_geoportal import OGC_API_ROOT_PATH, is_allowed_host, is_allowed_url
 from c2cgeoportal_geoportal.lib import (
     get_roles_id,
     get_typed,
@@ -72,12 +73,17 @@ from c2cgeoportal_geoportal.lib.layers import (
 from c2cgeoportal_geoportal.lib.wmstparsing import TimeInformation, parse_extent
 from c2cgeoportal_geoportal.views.layers import get_layer_metadata
 
+if TYPE_CHECKING:
+    import lxml.etree as lxml_etree
+
 _LOG = logging.getLogger(__name__)
 _CACHE_REGION = get_region("std")
 _CACHE_OGC_SERVER_REGION = get_region("ogc-server")
 _TIMEOUT = int(os.environ.get("C2CGEOPORTAL_THEME_TIMEOUT", "300"))
 
 Metadata = str | int | float | bool | list[Any] | dict[str, Any]
+
+OGCServerProtocol = main.OGCServerMapProtocol | main.OGCServerFeatureProtocol | main.OGCServerEditProtocol
 
 
 async def get_http_cached(
@@ -186,7 +192,7 @@ class Theme:
         item: main.TreeItem,
         metadata: str,
         errors: set[str],
-    ) -> None | str | int | float | bool | list[Any] | dict[str, Any]:
+    ) -> str | int | float | bool | list[Any] | dict[str, Any] | None:
         metadatas = item.get_metadata(metadata)
         return (
             None
@@ -346,11 +352,11 @@ class Theme:
 
         return url, content, errors
 
-    def _create_layer_query(self, interface: str) -> sqlalchemy.orm.query.RowReturningQuery[tuple[str]]:
+    def _create_layer_query(self, interface: str) -> sqlalchemy.orm.query.RowReturningQuery[str]:
         """Create an SQLAlchemy query for Layer and for the role identified to by ``role_id``."""
         assert models.DBSession is not None
 
-        query: sqlalchemy.orm.query.RowReturningQuery[tuple[str]] = models.DBSession.query(
+        query: sqlalchemy.orm.query.RowReturningQuery[str] = models.DBSession.query(
             main.Layer.name,
         ).filter(main.Layer.public.is_(True))
 
@@ -718,22 +724,21 @@ class Theme:
                 errors |= gp_errors
                 if group_theme is not None:
                     children.append(group_theme)
-            elif self._layer_included(tree_item):
-                if tree_item.name in layers:
-                    layers_name.append(tree_item.name)
-                    if isinstance(tree_item, main.LayerWMS):
-                        wms_layers.extend(tree_item.layer.split(","))
+            elif self._layer_included(tree_item) and tree_item.name in layers:
+                layers_name.append(tree_item.name)
+                if isinstance(tree_item, main.LayerWMS):
+                    wms_layers.extend(tree_item.layer.split(","))
 
-                    layer_theme, l_errors = await self._layer(tree_item, mixed=mixed, time_=time_, dim=dim)
-                    errors |= l_errors
-                    if layer_theme is not None:
-                        if depth < min_levels:
-                            errors.add(
-                                f"The Layer '{path + '/' + tree_item.name}' is under indented "
-                                f"({depth:d}/{min_levels:d}).",
-                            )
-                        else:
-                            children.append(layer_theme)
+                layer_theme, l_errors = await self._layer(tree_item, mixed=mixed, time_=time_, dim=dim)
+                errors |= l_errors
+                if layer_theme is not None:
+                    if depth < min_levels:
+                        errors.add(
+                            f"The Layer '{path + '/' + tree_item.name}' is under indented "
+                            f"({depth:d}/{min_levels:d}).",
+                        )
+                    else:
+                        children.append(layer_theme)
 
         if children:
             group_theme = {
@@ -951,7 +956,7 @@ class Theme:
         ogc_server: main.OGCServer,
         preload: bool = False,
         cache: bool = True,
-    ) -> tuple[Optional[lxml_etree.Element], set[str]]:  # noqa: UP045 # pylint: disable=c-extension-no-member
+    ) -> tuple[lxml_etree.Element | None, set[str]]:  # pylint: disable=c-extension-no-member
         errors = set()
 
         wfs_url = wfs_url.clone()
@@ -1009,20 +1014,92 @@ class Theme:
             )
             return None, errors
 
+    def get_public_url(self, name: str, url: str, errors: set[str]) -> Url | None:
+        """
+        Resolve the public URL of an OGC server.
+
+        The ``config://`` schema is an internal way to refer to one of the servers of the ``servers``
+        configuration, it should never be exposed to the client, then it is interpreted here.
+        """
+        return get_url2(name, url, self.request, errors=errors)
+
+    def get_use_url(
+        self,
+        ogc_server: main.OGCServer,
+        type_: str,
+        protocol: OGCServerProtocol | None,
+        url: str | None,
+        auth: main.OGCServerAuth,
+        errors: set[str],
+    ) -> str | None:
+        """
+        Get the URL of one use (``map``, ``query`` or ``edit``) of an OGC server.
+
+        If no URL is defined for the use, the base URL and the base authentication of the OGC server
+        are used.
+
+        For the OGC API protocols the published URL is the root path of the API, built from the
+        ``ogcapi`` path of the proxy or from the base URL of the server, the client builds then the
+        requests from that root path. The other protocols use the WMS/WFS style URLs with parameters.
+        """
+        ogc_api = protocol is not None and protocol.startswith("OGC API")
+        if url is None or url == "":
+            # No URL defined for that use, then it's the base URL and the base authentication.
+            use_url, use_auth, defined_url = ogc_server.url, ogc_server.auth, False
+        else:
+            use_url, use_auth, defined_url = url, auth, True
+
+        if use_auth != main.OGCSERVER_AUTH_NOAUTH:
+            if not ogc_api:
+                # Without a URL defined for the use, the `map` type is used, then the proxy uses the
+                # base URL and the base authentication of the OGC server.
+                return cast(
+                    "str",
+                    self.request.route_url(
+                        "mapserverproxy",
+                        _query={
+                            "ogcserver": ogc_server.name,
+                            "ogcserver_type": type_ if defined_url else "map",
+                        },
+                    ),
+                )
+            # The `ogcserver_type` parameter tells to the proxy which URL and authentication of the
+            # OGC server should be used. It is only set when a URL is defined for the use, otherwise
+            # the proxy uses the base URL and the base authentication of the OGC server.
+            query = {"ogcserver_type": type_} if defined_url else {}
+            return cast(
+                "str",
+                self.request.route_url(
+                    "mapserverproxy_ogcapi_mapserver_root",
+                    ogcserver=ogc_server.name,
+                    _query=query,
+                ),
+            )
+
+        name = (
+            f"The OGC server ({type_}) '{ogc_server.name}'"
+            if defined_url
+            else f"The OGC server '{ogc_server.name}'"
+        )
+        url_object = self.get_public_url(name, use_url, errors)
+        if url_object is None:
+            return None
+        if ogc_api:
+            # The OGC API is served on a root path, the client builds the requests from it.
+            path = url_object.path.rstrip("/")
+            if not path.endswith(f"/{OGC_API_ROOT_PATH}"):
+                url_object.path = f"{path}/{OGC_API_ROOT_PATH}"
+        return url_object.url()
+
     def get_url_internal_wfs(
         self,
         ogc_server: main.OGCServer,
         errors: set[str],
-    ) -> tuple[Url | None, Url | None, Url | None, str, str, str]:
+    ) -> tuple[Url | None, Url | None, Url | None, str | None, str | None, str | None]:
         # required to do every time to validate the url.
-        map_url: str
         if ogc_server.auth != main.OGCSERVER_AUTH_NOAUTH:
             url: Url | None = Url(
                 self.request.route_url("mapserverproxy", _query={"ogcserver": ogc_server.name}),
-            )
-            map_url = self.request.route_url(
-                "mapserverproxy",
-                _query={"ogcserver": ogc_server.name, "ogcserver_type": "map"},
             )
             url_wfs: Url | None = url
             url_internal_wfs = get_url2(
@@ -1033,7 +1110,6 @@ class Theme:
             )
         else:
             url = get_url2(f"The OGC server '{ogc_server.name}'", ogc_server.url, self.request, errors=errors)
-            map_url = ogc_server.url
             url_wfs = (
                 get_url2(
                     f"The OGC server (WFS) '{ogc_server.name}'",
@@ -1046,25 +1122,23 @@ class Theme:
             )
             url_internal_wfs = url_wfs
 
-        query_url = map_url
-        if ogc_server.query_url is not None and ogc_server.query_url != "":
-            if ogc_server.query_auth != main.OGCSERVER_AUTH_NOAUTH:
-                query_url = self.request.route_url(
-                    "mapserverproxy",
-                    _query={"ogcserver": ogc_server.name, "ogcserver_type": "query"},
-                )
-            else:
-                query_url = ogc_server.query_url
-
-        edit_url = map_url
-        if ogc_server.edit_url is not None and ogc_server.edit_url != "":
-            if ogc_server.edit_auth != main.OGCSERVER_AUTH_NOAUTH:
-                edit_url = self.request.route_url(
-                    "mapserverproxy",
-                    _query={"ogcserver": ogc_server.name, "ogcserver_type": "edit"},
-                )
-            else:
-                edit_url = ogc_server.edit_url
+        map_url = self.get_use_url(ogc_server, "map", ogc_server.map_protocol, None, ogc_server.auth, errors)
+        query_url = self.get_use_url(
+            ogc_server,
+            "query",
+            ogc_server.query_protocol,
+            ogc_server.query_url,
+            ogc_server.query_auth,
+            errors,
+        )
+        edit_url = self.get_use_url(
+            ogc_server,
+            "edit",
+            ogc_server.edit_protocol,
+            ogc_server.edit_url,
+            ogc_server.edit_auth,
+            errors,
+        )
 
         return url_internal_wfs, url, url_wfs, map_url, query_url, edit_url
 
@@ -1250,7 +1324,8 @@ class Theme:
             if (time.time() - start_time) > 1:
                 _LOG.info("Do preload in %.3fs.", time.time() - start_time)
             _LOG.debug("Run garbage collection: %s", ", ".join([str(gc.collect(n)) for n in range(3)]))
-            result["ogcServers"] = {}
+            ogc_servers: dict[str, Any] = {}
+            result["ogcServers"] = ogc_servers
             for ogc_server, nb_layers in (
                 models.DBSession.query(
                     main.OGCServer,
@@ -1303,23 +1378,28 @@ class Theme:
                             if name in attributes:
                                 del attributes[name]
 
-                result["ogcServers"][ogc_server.name] = {
+                uses: dict[str, dict[str, str | None]] = {
+                    "map": {
+                        "url": map_url,
+                        "protocol": ogc_server.map_protocol,
+                    },
+                    "query": {
+                        "url": query_url,
+                        "protocol": ogc_server.query_protocol,
+                    },
+                }
+                # Not published if the edit protocol is disabled, to not have the clients
+                # trying to get the editable layers on a server that doesn't support it.
+                if ogc_server.edit_protocol is not None:
+                    uses["edit"] = {
+                        "url": edit_url,
+                        "protocol": ogc_server.edit_protocol,
+                    }
+
+                ogc_servers[ogc_server.name] = {
                     "url": url.url() if url else None,
                     "urlWfs": url_wfs.url() if url_wfs else None,
-                    "uses": {
-                        "map": {
-                            "url": map_url,
-                            "protocol": ogc_server.map_protocol,
-                        },
-                        "query": {
-                            "url": query_url,
-                            "protocol": ogc_server.query_protocol,
-                        },
-                        "edit": {
-                            "url": edit_url,
-                            "protocol": ogc_server.edit_protocol,
-                        },
-                    },
+                    "uses": uses,
                     "type": ogc_server.type,
                     "credential": ogc_server.auth != main.OGCSERVER_AUTH_NOAUTH,
                     "imageType": ogc_server.image_type,
@@ -1395,8 +1475,10 @@ class Theme:
             return (
                 None,
                 {
-                    f"Unable to find the Group named: {group}, Available Groups: "
-                    f"{', '.join([i[0] for i in models.DBSession.query(main.LayerGroup.name).all()])}",
+                    (
+                        f"Unable to find the Group named: {group}, Available Groups: "
+                        f"{', '.join([i[0] for i in models.DBSession.query(main.LayerGroup.name).all()])}"
+                    )
                 },
             )
 

@@ -7,21 +7,20 @@ env:
   HAS_SECRETS: ${{ secrets.HAS_SECRETS }}
   DOCKER_BUILDKIT: 1
   MAIN_BRANCH: master
-  MAJOR_VERSION: '2.10'
+  MAJOR_VERSION: '2.11'
 
 permissions:
-  packages: write
-  id-token: write
+  contents: read
 
 jobs:
   common:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: QGIS build
     timeout-minutes: 30
     if: "!startsWith(github.event.head_commit.message, '[skip ci] ')"
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -30,16 +29,21 @@ jobs:
       - run: docker save --output=/tmp/tools.docker camptocamp/geomapfish-tools
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tools.docker
           path: /tmp/tools.docker
 
   main:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: QGIS build
     timeout-minutes: 15
     needs: common
+
+    # tag-publish needs the write permissions to push the images and to log in with OpenId Connect.
+    permissions:
+      packages: write
+      id-token: write
 
     strategy:
       fail-fast: false
@@ -53,28 +57,21 @@ jobs:
       success-test-landing-pages: ${{ steps.success.outputs.success-test-landing-pages }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: camptocamp/initialise-gopass-summon-action@v2
-        with:
-          ci-gpg-private-key: ${{secrets.CI_GPG_PRIVATE_KEY}}
-          github-gopass-ci-token: ${{secrets.GOPASS_CI_GITHUB_TOKEN}}
-          patterns: docker
-        if: env.HAS_SECRETS == 'HAS_SECRETS'
-
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - run: python3 -m pip install --user --requirement=ci/requirements.txt
+      - run: python3 -m pip install --user '--only-binary=:all:' --requirement=ci/requirements.txt
 
       - run: scripts/get-version --auto-increment --github
         id: version
         if: env.HAS_SECRETS == 'HAS_SECRETS'
 
       - name: Download artifacts (Docker images) from previous workflows
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: tools.docker
           path: /tmp/
@@ -98,6 +95,10 @@ jobs:
         run:
           "! ( docker run --rm camptocamp/geomapfish-qgisserver ldd /usr/local/bin/qgis_mapserv.fcgi | grep 'not\
           \ found' )"
+
+        # Build dependencies (libc6-dev and its linux-libc-dev dependency) must not be published
+      - name: Check that the image does not include linux-libc-dev
+        run: '! docker run --rm --entrypoint=dpkg-query camptocamp/geomapfish-qgisserver --show linux-libc-dev'
 
       - name: Acceptance tests
         run: |
@@ -126,7 +127,7 @@ jobs:
 
       - run: git diff --exit-code --patch > /tmp/dpkg-versions.patch || true
         if: failure()
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Update QGIS ${{ matrix.version }} dpkg versions list.patch
           path: /tmp/dpkg-versions.patch
@@ -140,7 +141,7 @@ jobs:
           echo "::set-output name=success-${version//\./-}::true"
 
   success:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: QGIS build success
     timeout-minutes: 15
     needs: main

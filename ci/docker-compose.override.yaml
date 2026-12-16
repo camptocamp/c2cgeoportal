@@ -20,11 +20,6 @@ services:
       - GEOMAPFISH_OGCSERVER=mapserver
       - QGIS_SERVER_LOG_LEVEL=0
 
-  tilecloudchain:
-    environment:
-      - TILECLOUD_CHAIN_SESSION_SECRET=secret
-      - TILECLOUD_CHAIN_SESSION_SALT=salt
-
   tools:
     volumes_from:
       - config:rw
@@ -36,7 +31,7 @@ services:
     ports:
       - 54321:5432
     volumes:
-      - postgresql_data:/var/lib/postgresql/data
+      - postgresql_data:/var/lib/postgresql
       - ./ci/test-app-db:/docker-entrypoint-initdb.d
 
   externaldb:

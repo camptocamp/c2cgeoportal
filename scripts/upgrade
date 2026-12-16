@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Copyright (c) 2019-2025, Camptocamp SA
+# Copyright (c) 2019-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -29,11 +29,58 @@
 
 
 import argparse
+import contextlib
 import os
 import platform
 import re
+import sqlite3
 import subprocess  # nosec
 import sys
+
+
+def _repair_pre_commit_store(pre_commit_home: str) -> None:
+    """
+    Remove the dead entries of the pre-commit store database.
+
+    The pre-commit store database (db.db) records, for each cloned hook repository, its
+    absolute path. Previous versions of this script mounted the cache to another absolute
+    path (/tmp/.cache) inside the upgrade container, so the database contains entries with
+    /tmp paths that are not valid anymore on the host or with the current same-path mount.
+    pre-commit trusts the database and does not re-clone a repository whose path is missing,
+    it fails instead with an InvalidManifestError; removing the dead entries lets it
+    re-clone the corresponding repositories. Valid entries, recorded by a pre-commit running
+    on the host (without PRE_COMMIT_HOME) or in the container (mounted at the same path),
+    point to the same existing directories and are never removed.
+    """
+    db_path = os.path.join(pre_commit_home, "db.db")
+    if not os.path.isfile(db_path):
+        return
+
+    try:
+        with contextlib.closing(sqlite3.connect(db_path)) as db:
+            dead_paths = [
+                path
+                for (path,) in db.execute("SELECT path FROM repos").fetchall()
+                # This is exactly the file whose absence triggers the InvalidManifestError.
+                if not os.path.isfile(os.path.join(path, ".pre-commit-hooks.yaml"))
+            ]
+            for path in dead_paths:
+                db.execute("DELETE FROM repos WHERE path = ?", (path,))
+            db.commit()
+    except sqlite3.Error as exception:
+        # The cache is optional, we don't want to block the upgrade if we can't repair it.
+        print(
+            f"Warning: unable to repair the pre-commit cache '{db_path}': {exception}",
+            file=sys.stderr,
+        )
+        return
+
+    if dead_paths:
+        print(
+            f"Removed {len(dead_paths)} dead entries from the pre-commit cache '{db_path}', "
+            "they will be cloned again by pre-commit.",
+            file=sys.stderr,
+        )
 
 
 def _main() -> None:
@@ -100,7 +147,9 @@ def _main() -> None:
                         f"ghcr.io/camptocamp/geomapfish:{major_version}",
                     ],
                 )
-                subprocess.check_call(["docker", "pull", f"camptocamp/geomapfish-tools:{args.version}"])
+                subprocess.check_call(
+                    ["docker", "pull", f"ghcr.io/camptocamp/geomapfish-tools:{args.version}"],
+                )
                 subprocess.check_call(
                     [
                         "docker",
@@ -118,20 +167,43 @@ def _main() -> None:
 
         win = platform.system() == "Windows"
         if not win:
-            home = os.path.expanduser("~")
-            additional_args.extend(
-                [
-                    # In the container the /tmp is the home directory of the user
-                    f"--volume={home}/.cache:/tmp/.cache",
-                ],
-            )
-
             uid = subprocess.check_output(["id", "-u"]).decode().strip()
             gid = subprocess.check_output(["id", "-g"]).decode().strip()
             if not (uid.isdigit() and gid.isdigit()):
                 print("Error: Failed to retrieve numeric UID and GID from system commands.", file=sys.stderr)
                 sys.exit(1)
             additional_args.append(f"--user={uid}:{gid}")
+
+            home = os.path.expanduser("~")
+            cache_dir = os.path.join(home, ".cache")
+            try:
+                os.makedirs(cache_dir, exist_ok=True)
+            except OSError as exception:
+                # The cache is optional, we don't want to block the upgrade if we can't create it.
+                print(
+                    f"Warning: unable to create the cache directory '{cache_dir}': {exception}",
+                    file=sys.stderr,
+                )
+            if os.access(cache_dir, os.W_OK):
+                _repair_pre_commit_store(os.path.join(cache_dir, "pre-commit"))
+                # Mount the cache at the same absolute path inside the container: pre-commit
+                # records absolute paths in its store (db.db) and they must stay valid outside
+                # of the container (host pre-commit runs, GitHub Actions cache, ...).
+                # In the container the /tmp is the home directory of the user, so the store
+                # directory is forced with PRE_COMMIT_HOME to point on the mounted path.
+                additional_args.extend(
+                    [
+                        f"--volume={cache_dir}:{cache_dir}",
+                        f"--env=PRE_COMMIT_HOME={os.path.join(cache_dir, 'pre-commit')}",
+                    ],
+                )
+            else:
+                print(
+                    f"Warning: the cache directory '{cache_dir}' is not writable by the current user, "
+                    "the pre-commit cache will not be persisted. "
+                    f"You can fix it with: sudo chown -R {uid}:{gid} '{cache_dir}'",
+                    file=sys.stderr,
+                )
 
         sys.exit(
             subprocess.call(

@@ -25,16 +25,17 @@
 # of the authors and should not be interpreted as representing official policies,
 # either expressed or implied, of the FreeBSD Project.
 
-import datetime
+from __future__ import annotations
+
+import datetime as dt
 import importlib
 import json
 import logging
 import os
 import re
 import urllib.parse
-from collections.abc import Callable
 from functools import partial
-from typing import TYPE_CHECKING, Any, Optional, cast
+from typing import TYPE_CHECKING, Any, cast
 
 import c2cgeoform
 import c2cwsgiutils
@@ -43,7 +44,7 @@ import c2cwsgiutils.index
 import dateutil.parser
 import pyramid.config
 import pyramid.request
-import pyramid.response
+import simple_openid_connect.data
 import sqlalchemy
 import sqlalchemy.orm
 import zope.event.classhandler
@@ -54,7 +55,6 @@ from deform import Form
 from dogpile.cache import register_backend
 from papyrus.renderers import GeoJSON
 from prometheus_client.core import REGISTRY
-from pyramid.config import Configurator
 from pyramid.httpexceptions import HTTPException
 from pyramid.path import AssetResolver
 from pyramid_mako import add_mako_renderer
@@ -72,7 +72,7 @@ from c2cgeoportal_geoportal.lib import (
 )
 from c2cgeoportal_geoportal.lib.cacheversion import version_cache_buster
 from c2cgeoportal_geoportal.lib.caching import get_region
-from c2cgeoportal_geoportal.lib.common_headers import Cache, set_common_headers
+from c2cgeoportal_geoportal.lib.common_headers import CORS_METHODS, Cache, set_common_headers
 from c2cgeoportal_geoportal.lib.i18n import available_locale_names
 from c2cgeoportal_geoportal.lib.metrics import (
     MemoryCacheSizeCollector,
@@ -83,6 +83,11 @@ from c2cgeoportal_geoportal.lib.xsd import XSD
 from c2cgeoportal_geoportal.views.entry import Entry, canvas_view, custom_view
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    import pyramid.response
+    from pyramid.config import Configurator
+
     from c2cgeoportal_commons.models import (
         static,  # pylint: disable=ungrouped-imports,useless-suppression
     )
@@ -113,6 +118,10 @@ class AssetRendererFactory:
 INTERFACE_TYPE_NGEO = "ngeo"
 INTERFACE_TYPE_CANVAS = "canvas"
 INTERFACE_TYPE_CUSTOM = "custom"
+
+# The root path of the OGC API exposed by the proxy, it should be the same as the
+# ``QGIS_SERVER_API_WFS3_ROOT_PATH`` of the QGIS Server, its default value since QGIS 4.
+OGC_API_ROOT_PATH = "ogcapi"
 
 
 def add_interface_config(config: pyramid.config.Configurator, interface_config: dict[str, Any]) -> None:
@@ -361,15 +370,23 @@ def is_valid_referrer(request: pyramid.request.Request, settings: dict[str, Any]
 
 def create_get_user_from_request(
     settings: dict[str, Any],
-) -> Callable[[pyramid.request.Request, str | None], Optional["static.User"]]:
+) -> Callable[[pyramid.request.Request, str | None], static.User | None]:
     """Get the get_user_from_request function."""
 
     def get_user_from_request(
         request: pyramid.request.Request,
         username: str | None = None,
-    ) -> Optional["static.User"]:
+    ) -> static.User | None:
         """
         Return the User object for the request.
+
+        Resolution order:
+        1. ``Authorization: Bearer`` header (OIDC JWT access token) — used by
+           QGIS Desktop and other clients. Either query the userinfo endpoint
+           or parse the JWT locally, depending on ``query_user_info``.
+        2. ``unauthenticated_userid`` (auth cookie or header) — may contain a JSON
+           blob with OIDC remember info (including ``access_token_expires``).
+        3. Fallback to ``None`` (anonymous).
 
         Return ``None`` if:
         * user is anonymous
@@ -397,6 +414,8 @@ def create_get_user_from_request(
             user_info_remember: dict[str, Any] | None = None
             openid_connect_configuration = settings.get("authentication", {}).get("openid_connect", {})
             openid_connect_enabled = openid_connect_configuration.get("enabled", False)
+
+            # Bearer token (OIDC JWT access token)
             if (
                 openid_connect_enabled
                 and "Authorization" in request.headers
@@ -404,18 +423,42 @@ def create_get_user_from_request(
             ):
                 token = request.headers["Authorization"][7:]
                 client = oidc.get_oidc_client(request, request.host)
-                user_info = client.fetch_userinfo(token)
+
+                # Fetch userinfo from the provider (HTTP call)
+                if openid_connect_configuration.get("query_user_info", False):
+                    user_info = client.fetch_userinfo(token)
+                # Parse and validate the JWT locally (no HTTP call)
+                else:
+                    access_token = simple_openid_connect.data.JwtAccessToken.parse_jwt(
+                        token, client.provider_keys
+                    )
+                    access_token.validate_extern(
+                        issuer=client.provider_config.issuer,
+                        client_id=client.client_auth.client_id,
+                    )
+                    user_info = access_token
+
                 user_info_remember = {}
                 request.get_remember_from_user_info(user_info.dict(), user_info_remember)
+            # Auth cookie / header (unauthenticated_userid)
             elif username is None:
                 username = request.unauthenticated_userid
+
+            # Resolve the user from user_info_remember or username
             if username is not None or user_info_remember is not None:
-                if openid_connect_enabled:
-                    if user_info_remember is None:
-                        assert username is not None
+                # Username came from cookie — try to decode as JSON (OIDC remember blob)
+                if user_info_remember is None:
+                    assert username is not None
+                    try:
                         user_info_remember = json.loads(username)
-                    del username
+                    except json.JSONDecodeError:
+                        user_info_remember = None
+                        _LOG.info("Failed to decode username %s as JSON", username)
+                if isinstance(user_info_remember, dict) and openid_connect_enabled:
+                    # user_info_remember from an OIDC cookie (contains access_token_expires)
+                    # → check expiry, possibly refresh the token
                     if "access_token_expires" in user_info_remember:
+                        del username
                         access_token_expires = dateutil.parser.isoparse(
                             user_info_remember["access_token_expires"],
                         )
@@ -425,37 +468,40 @@ def create_get_user_from_request(
                                 "access_token_expires is not offset-aware, "
                                 "make it offset-aware by replacing tzinfo with UTC",
                             )
-                            access_token_expires = access_token_expires.replace(tzinfo=datetime.UTC)
-                        if access_token_expires < datetime.datetime.now(tz=datetime.UTC):
-                            if user_info_remember["refresh_token_expires"] is None:
-                                return None
+                            access_token_expires = access_token_expires.replace(tzinfo=dt.UTC)
+                        if access_token_expires < dt.datetime.now(tz=dt.UTC):
                             refresh_token = request.cookies.get("refresh_token")
                             if refresh_token is None:
                                 return None
-                            refresh_token_expires = dateutil.parser.isoparse(
-                                user_info_remember["refresh_token_expires"],
-                            )
-                            # If refresh_token_expires is not offset-aware make it offset-aware
-                            if refresh_token_expires.tzinfo is None:
-                                _LOG.warning(
-                                    "refresh_token_expires is not offset-aware, "
-                                    "make it offset-aware by replacing tzinfo with UTC",
+                            if user_info_remember["refresh_token_expires"] is not None:
+                                refresh_token_expires = dateutil.parser.isoparse(
+                                    user_info_remember["refresh_token_expires"],
                                 )
-                                refresh_token_expires = refresh_token_expires.replace(
-                                    tzinfo=datetime.UTC,
-                                )
-                            if refresh_token_expires < datetime.datetime.now(tz=datetime.UTC):
-                                return None
+                                if refresh_token_expires.tzinfo is None:
+                                    _LOG.warning(
+                                        "refresh_token_expires is not offset-aware, "
+                                        "make it offset-aware by replacing tzinfo with UTC",
+                                    )
+                                    refresh_token_expires = refresh_token_expires.replace(
+                                        tzinfo=dt.UTC,
+                                    )
+                                if refresh_token_expires < dt.datetime.now(tz=dt.UTC):
+                                    return None
                             token_response = oidc.get_oidc_client(
                                 request,
                                 request.host,
                             ).exchange_refresh_token(refresh_token)
+                            if isinstance(
+                                token_response,
+                                simple_openid_connect.data.TokenErrorResponse,
+                            ):
+                                return None
                             user_info_remember = oidc.OidcRemember(request).remember(
                                 token_response,
                                 request.host,
                             )
-
                     request.user_ = request.get_user_from_remember(user_info_remember)
+                # Non-OIDC user (DB lookup by username)
                 else:
                     # We know we will need the role object of the
                     # user so we use joined loading
@@ -551,11 +597,16 @@ class MapserverproxyRoutePredicate:
     phash = text
 
 
-def add_cors_route(config: pyramid.config.Configurator, pattern: str, service: str) -> None:
+def add_cors_route(
+    config: pyramid.config.Configurator,
+    pattern: str,
+    service: str,
+    allowed_methods: str | None = None,
+) -> None:
     """Add the OPTIONS route and view need for services supporting CORS."""
 
     def view(request: pyramid.request.Request) -> pyramid.response.Response:
-        return set_common_headers(request, service, Cache.PRIVATE_NO)
+        return set_common_headers(request, service, Cache.PRIVATE_NO, allowed_methods=allowed_methods)
 
     name = pattern + "_options"
     config.add_route(name, pattern, request_method="OPTIONS")
@@ -600,7 +651,7 @@ def includeme(config: pyramid.config.Configurator) -> None:
     config.add_request_method(lambda request, role_type: role_type, name="get_organization_role")
     # - Organization print URL
     config.add_request_method(
-        lambda request: request.registry.settings["print_url"],
+        lambda request: request.registry.settings.get("print_url", "").rstrip("/"),
         name="get_organization_print_url",
     )
     # - Organization interface name (in the config and in the admin interface)
@@ -704,22 +755,32 @@ def includeme(config: pyramid.config.Configurator) -> None:
     )
     # OGC Api routes
     config.add_route(
-        "mapserverproxy_ogcapi_mapserver",
-        "/mapserv_proxy/{ogcserver}/ogcapi/*path",
+        "mapserverproxy_ogcapi_mapserver_root",
+        f"/mapserv_proxy/{{ogcserver}}/{OGC_API_ROOT_PATH}",
         mapserverproxy=True,
         pregenerator=C2CPregenerator(role=True),
         request_method="GET",
     )
     config.add_route(
-        "mapserverproxy_ogcapi_qgisserver",
-        "/mapserv_proxy/{ogcserver}/wfs3/*path",
+        "mapserverproxy_ogcapi_mapserver",
+        f"/mapserv_proxy/{{ogcserver}}/{OGC_API_ROOT_PATH}/*path",
         mapserverproxy=True,
         pregenerator=C2CPregenerator(role=True),
         request_method=("GET", "POST", "PUT", "DELETE", "PATCH"),
     )
     add_cors_route(config, "/mapserv_proxy", "mapserver")
-    add_cors_route(config, "/mapserv_proxy/{ogcserver}/ogcapi/*path", "mapserver_ogcapi_mapserver")
-    add_cors_route(config, "/mapserv_proxy/{ogcserver}/wfs3/*path", "mapserver_ogcapi_qgisserver")
+    add_cors_route(
+        config,
+        f"/mapserv_proxy/{{ogcserver}}/{OGC_API_ROOT_PATH}",
+        "mapserver_ogcapi",
+        CORS_METHODS,
+    )
+    add_cors_route(
+        config,
+        f"/mapserv_proxy/{{ogcserver}}/{OGC_API_ROOT_PATH}/*path",
+        "mapserver_ogcapi",
+        CORS_METHODS,
+    )
 
     # Add route to the tinyows proxy
     config.add_route("tinyowsproxy", "/tinyows_proxy", pregenerator=C2CPregenerator(role=True))
@@ -740,6 +801,14 @@ def includeme(config: pyramid.config.Configurator) -> None:
     config.add_route("testi18n", "/testi18n.html", request_method="GET")
     config.add_route("oidc_login", "/oidc/login", request_method="GET")
     config.add_route("oidc_callback", "/oidc/callback", request_method="GET")
+
+    # Feedback
+    add_cors_route(config, "/feedback", "feedback")
+    config.add_route("feedback", "/feedback", request_method="POST")
+
+    # ALTCHA proof-of-work challenge
+    add_cors_route(config, "/altcha/challenge", "altcha")
+    config.add_route("altcha_challenge", "/altcha/challenge", request_method="GET")
 
     config.add_renderer(".map", AssetRendererFactory)
     config.add_renderer(".css", AssetRendererFactory)
@@ -800,6 +869,15 @@ def includeme(config: pyramid.config.Configurator) -> None:
 
     add_cors_route(config, "/profile.json", "profile")
     config.add_route("profile.json", "/profile.json", request_method="POST")
+
+    add_cors_route(config, "/user/settings", "user_settings")
+    config.add_route("user_settings_get", "/user/settings", request_method="GET")
+    config.add_route(
+        "user_settings_update",
+        "/user/settings",
+        request_method="POST",
+        header=_JSON_CONTENT_TYPE,
+    )
 
     # Access to vector tiles
     add_cors_route(config, "/vector_tiles", "vector_tiles")
@@ -880,7 +958,7 @@ def includeme(config: pyramid.config.Configurator) -> None:
 
     admin_interface = (
         config.get_settings().get("enable_admin_interface", False)
-        and importlib.util.find_spec("c2cgeoportal_admin") is not None  # type: ignore[attr-defined]
+        and importlib.util.find_spec("c2cgeoportal_admin") is not None
     )
     if admin_interface:
         add_admin_interface(config)

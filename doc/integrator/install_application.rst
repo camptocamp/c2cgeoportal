@@ -8,6 +8,7 @@ On this page, we explain the procedure to build an application from only the cur
 If you want to use an existing database, you should ignore all the commands concerning the database.
 
 This guide assumes that:
+
  - all dependencies described in the :ref:`requirements <integrator_requirements>` are installed,
  - Git is used as revision control.
 
@@ -104,7 +105,7 @@ This previous command will do many things like:
   * adapt the application configuration to your environment,
   * build the JavaScript and CSS resources into compressed files.
 
-Activate the devlopement environment:
+Activate the development environment:
 
 .. prompt:: bash
 
@@ -127,7 +128,7 @@ Then create the application tables:
 
 Your application should now be available at: ``https://localhost:8484/``.
 
-If you ahave an Apache in front of your application,
+If you have an Apache in front of your application,
 add in the ``/var/www/vhosts/<vhost_name>/conf/proxies.conf`` file
 (create it if it does not exist):
 

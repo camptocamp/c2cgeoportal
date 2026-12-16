@@ -30,13 +30,16 @@ import enum
 import logging
 import os
 import re
-from datetime import datetime
-from typing import Any, Literal, Optional, cast, get_args
 
-import pyramid.request
+# The `datetime` import is used in a `Mapped[datetime]` annotation: SQLAlchemy
+# resolves the class annotations at runtime, so it cannot be moved into the
+# `TYPE_CHECKING` block.
+from datetime import datetime
+from typing import TYPE_CHECKING, Any, Literal, cast, get_args
+
 import sqlalchemy.orm.base
 from c2c.template.config import config
-from geoalchemy2 import Geometry
+from geoalchemy2 import Geometry, WKBElement, WKTElement
 from geoalchemy2.shape import to_shape
 from papyrus.geo_interface import GeoInterface
 from sqlalchemy import Column, ForeignKey, Table, UniqueConstraint, event
@@ -49,6 +52,9 @@ import c2cgeoportal_commons.lib.literal
 from c2cgeoportal_commons.lib.url import get_url2
 from c2cgeoportal_commons.models import Base, _, cache_invalidate_cb
 from c2cgeoportal_commons.models.sqlalchemy import JSONEncodedDict, TsVector
+
+if TYPE_CHECKING:
+    import pyramid.request
 
 try:
     import colander
@@ -139,7 +145,9 @@ class FullTextSearch(GeoInterface, Base):  # type: ignore[valid-type,misc]
     lang: Mapped[str] = mapped_column(String(2), nullable=True)
     public: Mapped[bool] = mapped_column(Boolean, server_default="true")
     ts = mapped_column(TsVector)
-    the_geom = mapped_column(Geometry("GEOMETRY", srid=_srid, spatial_index=False))
+    the_geom: Mapped[WKBElement | WKTElement | None] = mapped_column(
+        Geometry("GEOMETRY", srid=_srid, spatial_index=False),
+    )
     params = mapped_column(JSONEncodedDict, nullable=True)
     actions = mapped_column(JSONEncodedDict, nullable=True)
     from_theme: Mapped[bool] = mapped_column(Boolean, server_default="false")
@@ -277,7 +285,7 @@ class Role(Base):  # type: ignore[valid-type,misc]
             },
         },
     )
-    extent = mapped_column(
+    extent: Mapped[WKBElement | WKTElement | None] = mapped_column(
         Geometry("POLYGON", srid=_srid, spatial_index=False),
         info={
             "colanderalchemy": {
@@ -308,7 +316,7 @@ class Role(Base):  # type: ignore[valid-type,misc]
         name: str = "",
         description: str = "",
         functionalities: list[Functionality] | None = None,
-        extent: Geometry | None = None,
+        extent: WKBElement | WKTElement | None = None,
     ) -> None:
         if functionalities is None:
             functionalities = []
@@ -324,7 +332,10 @@ class Role(Base):  # type: ignore[valid-type,misc]
     def bounds(self) -> tuple[float, float, float, float] | None:
         if self.extent is None:
             return None
-        return cast("tuple[float, float, float, float]", to_shape(self.extent).bounds)
+        return cast(
+            "tuple[float, float, float, float]",
+            to_shape(self.extent).bounds,
+        )
 
 
 event.listen(Role.functionalities, "set", cache_invalidate_cb)
@@ -376,7 +387,7 @@ class TreeItem(Base):  # type: ignore[valid-type,misc]
 
     @property
     # Better: def parents(self) -> List[TreeGroup]:
-    def parents(self) -> list["TreeItem"]:
+    def parents(self) -> list[TreeItem]:
         return [c.treegroup for c in self.parents_relation]
 
     def is_in_interface(self, name: str) -> bool:
@@ -385,7 +396,7 @@ class TreeItem(Base):  # type: ignore[valid-type,misc]
 
         return any(interface.name == name for interface in self.interfaces)
 
-    def get_metadata(self, name: str) -> list["Metadata"]:
+    def get_metadata(self, name: str) -> list[Metadata]:
         return [metadata for metadata in self.metadatas if metadata.name == name]
 
     def __init__(self, name: str = "") -> None:
@@ -454,7 +465,7 @@ class LayergroupTreeitem(Base):  # type: ignore[valid-type,misc]
 
     def __init__(
         self,
-        group: Optional["TreeGroup"] = None,
+        group: TreeGroup | None = None,
         item: TreeItem | None = None,
         ordering: int = 0,
     ) -> None:
@@ -727,6 +738,26 @@ OGCSERVER_AUTH_STANDARD: OGCServerAuth = "Standard auth"
 OGCSERVER_AUTH_GEOSERVER: OGCServerAuth = "Geoserver auth"
 OGCSERVER_AUTH_PROXY: OGCServerAuth = "Proxy"
 
+_ogc_server_auth_types = _(
+    """
+    <ul>
+        <li><code>No auth</code>: the client requests the OGC server directly, without going
+            through the <code>mapserv_proxy</code> service and without adding any information.
+            The URL of the server should then be reachable from the browser, then this type should
+            only be used for a server exposed to the outside.</li>
+        <li><code>Proxy</code>: the requests go through the <code>mapserv_proxy</code> service,
+            without adding any authentication information. To be used for a server that is only
+            reachable from within the infrastructure (MapServer, QGIS Server, ...).</li>
+        <li><code>Standard auth</code>: the requests go through the <code>mapserv_proxy</code>
+            service, the <code>role_ids</code> and <code>user_id</code> parameters are added to the
+            requests.</li>
+        <li><code>Geoserver auth</code>: the requests go through the <code>mapserv_proxy</code>
+            service, the <code>sec-username</code> and <code>sec-roles</code> headers are added to
+            the requests.</li>
+    </ul>
+    """
+)
+
 OGCServerMapProtocol = Literal["WMS", "OGC API - Maps"]
 OGCSERVER_MAP_PROTOCOL_WMS: OGCServerMapProtocol = "WMS"
 OGCSERVER_MAP_PROTOCOL_OGCAPI: OGCServerMapProtocol = "OGC API - Maps"
@@ -744,6 +775,26 @@ TimeMode = Literal["disabled", "value", "range"]
 TimeWidget = Literal["slider", "datepicker"]
 
 
+_OGCSERVER_URL_SCHEMAS_HELP = _(
+    """
+    <p>The <code>config://&lt;name&gt;</code> schema refers to one of the servers of the
+    <code>servers</code> section of the configuration, and the
+    <code>static://&lt;path&gt;</code> schema to a static view of the application. Those schemas are
+    internal to the application, they are interpreted before the URL is published in the themes, then
+    the client only ever gets a plain URL. The resolved value is displayed under the field once
+    saved.</p>
+    """
+)
+
+
+_OGCSERVER_PROTOCOL_HELP = _(
+    """
+    <p>It is published in the <code>uses</code> of the themes, it tells to the next generation
+    clients which protocol they have to use to build their requests.</p>
+    """
+)
+
+
 class OGCServer(Base):  # type: ignore[valid-type,misc]
     """The ogc_server table representation."""
 
@@ -756,9 +807,15 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
             _(
                 """
             <div class="help-block">
+                <p>An <code>OGC server</code> is a source of map (<code>WMS</code>) and of feature
+                (<code>WFS</code>) information. It is used by the <code>WMS layers</code> with the
+                <code>OGC server</code> field of the layer, and by the other layer types with the
+                <code>ogcServer</code> metadata, to query them or to print them in high quality.</p>
                 <p>This is the description of an OGC server (WMS/WFS).\n
                 For one server we try to create only one request when it is possible.</p>
-                <p>If you want to query the same server to get PNG and JPEG images,\n
+                <p>A <code>OGC server</code> should be defined for one given combination of URL,
+                authentication type and image type. If you want to query the same server to get PNG
+                and JPEG images,\n
                 you should define two <code>OGC servers</code>.</p>
                 <hr>
             </div>
@@ -805,8 +862,11 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Base URL"),
-                "description": _(
-                    "The OGC server URL, used at least to get the map, as a default for querying and editing.",
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _(
+                        "The OGC server URL, used at least to get the map, as a default for querying and editing.",
+                    ),
+                    _OGCSERVER_URL_SCHEMAS_HELP,
                 ),
             },
         },
@@ -818,7 +878,10 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Base authentication type"),
-                "description": _("The kind of authentication to use."),
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _("The kind of authentication to use."),
+                    _ogc_server_auth_types,
+                ),
                 "widget": SelectWidget(values=[(e, e) for e in get_args(OGCServerAuth)]),
             },
         },
@@ -830,7 +893,10 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Map protocol"),
-                "description": _("The protocol to use for the map requests. Not used by ngeo."),
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _("The protocol to use for the map requests. Not used by ngeo."),
+                    _OGCSERVER_PROTOCOL_HELP,
+                ),
                 "widget": SelectWidget(values=[(e, e) for e in get_args(OGCServerMapProtocol)]),
             },
         },
@@ -841,8 +907,11 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Query URL"),
-                "description": _(
-                    "The URL to use for the map query requests. If empty, the <code>Base URL</code> is used. Not used by ngeo.",
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _(
+                        "The URL to use for the map query requests. If empty, the <code>Base URL</code> is used. Not used by ngeo.",
+                    ),
+                    _OGCSERVER_URL_SCHEMAS_HELP,
                 ),
             },
         },
@@ -854,10 +923,11 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Query authentication type"),
-                "description": c2cgeoportal_commons.lib.literal.Literal(
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
                     _(
                         "The kind of authentication to use for the query, if <code>Query URL</code> is not set the <code>Authentication type</code> will be used. Not used by ngeo.",
                     ),
+                    _ogc_server_auth_types,
                 ),
                 "widget": SelectWidget(values=[(e, e) for e in get_args(OGCServerAuth)]),
             },
@@ -870,7 +940,10 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Query protocol"),
-                "description": _("The protocol to use for the feature query requests. Not used by ngeo."),
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _("The protocol to use for the feature query requests. Not used by ngeo."),
+                    _OGCSERVER_PROTOCOL_HELP,
+                ),
                 "widget": SelectWidget(values=[(e, e) for e in get_args(OGCServerFeatureProtocol)]),
             },
         },
@@ -881,8 +954,11 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Edit URL"),
-                "description": _(
-                    "The URL to use for the feature editing requests. If empty, the <code>Base URL</code> is used. Not used by ngeo.",
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _(
+                        "The URL to use for the feature editing requests. If empty, the <code>Base URL</code> is used. Not used by ngeo.",
+                    ),
+                    _OGCSERVER_URL_SCHEMAS_HELP,
                 ),
             },
         },
@@ -894,24 +970,35 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Edit authentication type"),
-                "description": c2cgeoportal_commons.lib.literal.Literal(
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
                     _(
                         "The kind of authentication to use for the editing, if <code>Edit URL</code> is not set the <code>Authentication type</code> will be used. Not used by ngeo.",
                     ),
+                    _ogc_server_auth_types,
                 ),
                 "widget": SelectWidget(values=[(e, e) for e in get_args(OGCServerAuth)]),
             },
         },
     )
     edit_protocol: Mapped[OGCServerEditProtocol | None] = mapped_column(
-        Enum(*get_args(OGCServerEditProtocol), native_enum=False),
+        # `evaluates_none()` is required to be able to save a NULL value on insert,
+        # otherwise the default value is used.
+        Enum(*get_args(OGCServerEditProtocol), native_enum=False).evaluates_none(),
         default=OGCSERVER_EDIT_PROTOCOL_OGCAPI,
         nullable=True,
         info={
             "colanderalchemy": {
                 "title": _("Edit protocol"),
-                "description": _("The protocol to use for the feature editing requests. Not used by ngeo."),
-                "widget": SelectWidget(values=[(e, e) for e in get_args(OGCServerEditProtocol)]),
+                # Required to be able to save a NULL value, otherwise the default value is used.
+                "missing": None,
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _("The protocol to use for the feature editing requests. Not used by ngeo."),
+                    _OGCSERVER_PROTOCOL_HELP,
+                ),
+                "widget": SelectWidget(
+                    values=[("", _("Disable (Not editable)"))]
+                    + [(e, e) for e in get_args(OGCServerEditProtocol)],
+                ),
             },
         },
     )
@@ -936,8 +1023,12 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Image type"),
-                "description": c2cgeoportal_commons.lib.literal.Literal(
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
                     _("The MIME type of the images (e.g.: <code>image/png</code>)."),
+                    _(
+                        "<p>It is published as <code>imageType</code> in the themes, and used as the "
+                        "<code>FORMAT</code> parameter of the <code>GetMap</code> requests.</p>",
+                    ),
                 ),
                 "widget": SelectWidget(values=[(e, e) for e in get_args(ImageType)]),
                 "column": 2,
@@ -949,8 +1040,12 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("WFS URL"),
-                "description": _(
-                    "The WFS server URL. If empty, the <code>Base URL</code> is used. Not used by GeoGirafe.",
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _(
+                        "The WFS server URL. If empty, the <code>Base URL</code> is used. Not used by GeoGirafe.",
+                    ),
+                    _("The OGC API requests are served by the <code>Base URL</code>, not by this URL."),
+                    _OGCSERVER_URL_SCHEMAS_HELP,
                 ),
                 "column": 2,
             },
@@ -961,7 +1056,14 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("WFS support"),
-                "description": _("Whether WFS is supported by the server. Not used by GeoGirafe."),
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _("Whether WFS is supported by the server. Not used by GeoGirafe."),
+                    _(
+                        "<p>When enabled, the attributes of the layers of this server are read with a "
+                        "<code>DescribeFeatureType</code> request on the <code>WFS URL</code>, and "
+                        "published in the themes.</p>",
+                    ),
+                ),
                 "column": 2,
             },
         },
@@ -971,7 +1073,34 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         info={
             "colanderalchemy": {
                 "title": _("Single tile"),
-                "description": _("Whether to use the single tile mode (Legacy)."),
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _("Whether to use the single tile mode (Legacy)."),
+                    _(
+                        "<p>Published as <code>isSingleTile</code> in the themes, it is not used by the "
+                        "next generation clients.</p>",
+                    ),
+                ),
+                "column": 2,
+            },
+        },
+    )
+    ogc_api_forward_path: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        info={
+            "colanderalchemy": {
+                "title": _("OGC API path forwarding"),
+                "description": c2cgeoportal_commons.lib.literal.LiteralConcat(
+                    _(
+                        "Forward the full path visible by the client (including the entry point) to the "
+                        "backend for the OGC API requests. Required for backends that build the OGC API "
+                        "links from the request URL like QGIS Server.",
+                    ),
+                    _(
+                        "<p>The paths of the <code>Query URL</code> and <code>Edit URL</code> are then not "
+                        "used, only their parameters are sent to the backend.</p>"
+                    ),
+                ),
                 "column": 2,
             },
         },
@@ -988,6 +1117,7 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         auth: OGCServerAuth = OGCSERVER_AUTH_STANDARD,
         wfs_support: bool = True,
         is_single_tile: bool = False,
+        ogc_api_forward_path: bool = False,
     ) -> None:
         self.name = name
         self.description = description
@@ -998,6 +1128,7 @@ class OGCServer(Base):  # type: ignore[valid-type,misc]
         self.auth = auth
         self.wfs_support = wfs_support
         self.is_single_tile = is_single_tile
+        self.ogc_api_forward_path = ogc_api_forward_path
 
     def __str__(self) -> str:
         return self.name or ""
@@ -1579,7 +1710,7 @@ class RestrictionArea(Base):  # type: ignore[valid-type,misc]
             },
         },
     )
-    area = mapped_column(
+    area: Mapped[WKBElement | WKTElement | None] = mapped_column(
         Geometry("MULTIPOLYGON", srid=_srid),
         info={
             "colanderalchemy": {
@@ -1655,7 +1786,7 @@ class RestrictionArea(Base):  # type: ignore[valid-type,misc]
         description: str = "",
         layers: list[Layer] | None = None,
         roles: list[Role] | None = None,
-        area: Geometry | None = None,
+        area: WKBElement | WKTElement | None = None,
         readwrite: bool = False,
     ) -> None:
         if layers is None:

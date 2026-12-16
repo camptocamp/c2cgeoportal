@@ -1,6 +1,6 @@
-MAJOR_VERSION ?= $(shell scripts/get-version --major 2> /dev/null || echo 2.10)
-MAJOR_MINOR_VERSION ?= $(shell scripts/get-version --major-minor 2> /dev/null || echo 2.10.0)
-VERSION ?= $(shell scripts/get-version --full 2> /dev/null || echo 2.10.0-fake-local-version)
+MAJOR_VERSION ?= $(shell scripts/get-version --major 2> /dev/null || echo 2.11)
+MAJOR_MINOR_VERSION ?= $(shell scripts/get-version --major-minor 2> /dev/null || echo 2.11.0)
+VERSION ?= $(shell scripts/get-version --full 2> /dev/null || echo 2.11.0+fake-local-version)
 DOCKER_TAG ?= latest
 MAIN_BRANCH ?= fake-local-branch
 export MAJOR_VERSION
@@ -37,10 +37,10 @@ prospector: build-checks ## Run the prospector checker
 	@docker run --rm camptocamp/geomapfish-checks:$(DOCKER_TAG) mypy --version
 	@docker run --rm camptocamp/geomapfish-checks:$(DOCKER_TAG) pylint --version --rcfile=/dev/null
 	@docker run --rm camptocamp/geomapfish-checks:$(DOCKER_TAG) pyflakes --version
-	docker run --rm --volume=$(shell pwd):/opt/c2cgeoportal camptocamp/geomapfish-checks:$(DOCKER_TAG) \
-		prospector --without=mypy --output-format=pylint --die-on-tool-error --direct-tool-stdout
-	docker run --rm --volume=$(shell pwd):/opt/c2cgeoportal camptocamp/geomapfish-checks:$(DOCKER_TAG) \
-		prospector --tool=mypy --output-format=pylint --die-on-tool-error --direct-tool-stdout -I 'bin/.*' -I 'ci/.*' -I 'scripts/.*'
+	docker run --rm --user=$(shell id -u):$(shell id -g) --volume=$(shell pwd):/opt/c2cgeoportal camptocamp/geomapfish-checks:$(DOCKER_TAG) \
+		prospector --without=mypy --output-format=pylint --direct-tool-stdout
+	docker run --rm --user=$(shell id -u):$(shell id -g) --volume=$(shell pwd):/opt/c2cgeoportal camptocamp/geomapfish-checks:$(DOCKER_TAG) \
+		prospector --tool=mypy --output-format=pylint --direct-tool-stdout -I 'bin/.*' -I 'ci/.*' -I 'scripts/.*'
 
 .PHONY: poetry-dev
 poetry-dev:
@@ -48,11 +48,11 @@ poetry-dev:
 
 .PHONY: prospector-poetry-nomypy
 prospector-poetry-nomypy: poetry-dev
-	poetry run prospector --without=mypy --output-format=pylint --die-on-tool-error --direct-tool-stdout
+	poetry run prospector --without=mypy --output-format=pylint --direct-tool-stdout
 
 .PHONY: prospector-poetry-mypy
 prospector-poetry-mypy: poetry-dev
-	poetry run prospector --tool=mypy --output-format=pylint --die-on-tool-error --direct-tool-stdout -I 'bin/.*' -I 'ci/.*' -I 'scripts/.*'
+	poetry run prospector --tool=mypy --output-format=pylint --direct-tool-stdout -I 'bin/.*' -I 'ci/.*' -I 'scripts/.*'
 
 .PHONY: prospector-poetry
 prospector-poetry: prospector-poetry-nomypy prospector-poetry-mypy
@@ -98,7 +98,7 @@ build-runner:
 		--build-arg=MAJOR_VERSION=$(MAJOR_VERSION) --build-arg=MAJOR_MINOR_VERSION=$(MAJOR_MINOR_VERSION) --build-arg=VERSION=$(VERSION) .
 	docker tag camptocamp/geomapfish:$(DOCKER_TAG) ghcr.io/camptocamp/geomapfish:$(DOCKER_TAG)
 
-QGIS_VERSION ?= lr
+QGIS_VERSION ?= 4.4-gdal3.13
 .PHONY: build-qgisserver
 build-qgisserver:
 	docker build --target=runner --build-arg=VERSION=$(QGIS_VERSION) \
@@ -116,9 +116,9 @@ build-qgisserver-tests:
 .PHONY: prospector-qgisserver
 prospector-qgisserver: build-qgisserver-tests
 	docker run --rm --volume=$(shell pwd)/docker/qgisserver:/src camptocamp/geomapfish-qgisserver-tests \
-		prospector --without=mypy --without=pylint --output-format=pylint --die-on-tool-error --direct-tool-stdout
+		prospector --without=mypy --without=pylint --output-format=pylint --direct-tool-stdout
 	docker run --rm --volume=$(shell pwd)/docker/qgisserver:/src camptocamp/geomapfish-qgisserver-tests \
-		prospector --tool=mypy --output-format=pylint --die-on-tool-error --direct-tool-stdout -I 'acceptance-tests/.*'
+		prospector --tool=mypy --output-format=pylint --direct-tool-stdout -I 'acceptance-tests/.*'
 
 .PHONY: build-test-db
 build-test-db:

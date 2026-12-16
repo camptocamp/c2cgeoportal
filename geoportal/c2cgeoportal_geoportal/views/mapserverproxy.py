@@ -26,8 +26,10 @@
 # either expressed or implied, of the FreeBSD Project.
 
 
+from __future__ import annotations
+
 import logging
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pyramid.httpexceptions import (
     HTTPForbidden,
@@ -35,18 +37,22 @@ from pyramid.httpexceptions import (
     HTTPInternalServerError,
     HTTPUnauthorized,
 )
-from pyramid.request import Request
-from pyramid.response import Response
 from pyramid.view import view_config
 
-from c2cgeoportal_commons.lib.url import Url
 from c2cgeoportal_commons.models import main
+from c2cgeoportal_geoportal import OGC_API_ROOT_PATH
 from c2cgeoportal_geoportal.lib import get_roles_id, get_roles_name
 from c2cgeoportal_geoportal.lib.caching import get_region
 from c2cgeoportal_geoportal.lib.common_headers import Cache
 from c2cgeoportal_geoportal.lib.filter_capabilities import filter_capabilities
 from c2cgeoportal_geoportal.lib.functionality import get_mapserver_substitution_params
 from c2cgeoportal_geoportal.views.ogcproxy import OGCProxy
+
+if TYPE_CHECKING:
+    from pyramid.request import Request
+    from pyramid.response import Response
+
+    from c2cgeoportal_commons.lib.url import Url
 
 _CACHE_REGION = get_region("std")
 _LOG = logging.getLogger(__name__)
@@ -142,6 +148,7 @@ class MapservProxy(OGCProxy):
 
         response = self._proxy_callback(
             cache_control,
+            "mapserver",
             url=_url,
             params=self.params,
             cache=use_cache,
@@ -188,12 +195,9 @@ class MapservProxy(OGCProxy):
             self.params.update(get_mapserver_substitution_params(self.request))
 
     @view_config(route_name="mapserverproxy_ogcapi_mapserver")  # type: ignore[untyped-decorator]
+    @view_config(route_name="mapserverproxy_ogcapi_mapserver_root")  # type: ignore[untyped-decorator]
     def proxy_ogcapi_mapserver(self) -> Response:
-        return self.proxy_ogcapi("ogcapi")
-
-    @view_config(route_name="mapserverproxy_ogcapi_qgisserver")  # type: ignore[untyped-decorator]
-    def proxy_ogcapi_qgisserver(self) -> Response:
-        return self.proxy_ogcapi("wfs3")
+        return self.proxy_ogcapi(OGC_API_ROOT_PATH)
 
     def proxy_ogcapi(self, subpath: str) -> Response:
         self._setup_auth()
@@ -202,9 +206,28 @@ class MapservProxy(OGCProxy):
 
         errors: set[str] = set()
 
-        _url = self._get_wfs_url(errors)
+        ogcserver_type = self.lower_params.get("ogcserver_type")
+        if ogcserver_type in ("map", "query", "edit"):
+            url_methods = {
+                "map": self._get_wms_url,
+                "query": self._get_query_url,
+                "edit": self._get_edit_url,
+            }
+            _url = url_methods[ogcserver_type](errors)
+        else:
+            # Without an `ogcserver_type` parameter the OGC API is served by the base URL of the
+            # OGC server, the WFS URL is a legacy WFS configuration that doesn't serve OGC API.
+            _url = self._get_wms_url(errors)
         if _url is not None:
-            _url.path = "/".join([_url.path.rstrip("/"), subpath, *self.request.matchdict["path"]])
+            if self.ogc_server.ogc_api_forward_path:
+                # Some backends like QGIS Server build the OGC API links from the request URL path,
+                # forward the full path visible by the client (including the entry point) to have
+                # correct links in the generated responses.
+                _url.path = self.request.path
+            else:
+                _url.path = "/".join(
+                    [_url.path.rstrip("/"), subpath, *self.request.matchdict.get("path", ())],
+                )
 
         if _url is None:
             _LOG.error("Error getting the URL:\n%s", "\n".join(errors))
@@ -220,16 +243,21 @@ class MapservProxy(OGCProxy):
 
         return self._proxy_callback(
             cache_control,
+            "mapserver_ogcapi",
             url=_url,
             params=self.params,
             cache=use_cache,
             headers=headers,
             body=self.request.body,
+            # The OGC API backends build the links from the request URL, the original Host header
+            # is required to have correct links (protocol and hostname) in the generated responses.
+            forward_host=True,
         )
 
     def _proxy_callback(
         self,
         cache_control: Cache,
+        service_name: str,
         url: Url,
         params: dict[str, str],
         **kwargs: Any,
@@ -254,4 +282,10 @@ class MapservProxy(OGCProxy):
 
         content_type = response.headers["Content-Type"]
 
-        return self._build_response(response, content, cache_control, "mapserver", content_type=content_type)
+        return self._build_response(
+            response,
+            content,
+            cache_control,
+            service_name,
+            content_type=content_type,
+        )

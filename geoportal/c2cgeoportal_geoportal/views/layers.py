@@ -25,17 +25,17 @@
 # of the authors and should not be interpreted as representing official policies,
 # either expressed or implied, of the FreeBSD Project.
 
-import datetime
+from __future__ import annotations
+
+import datetime as dt
 import json
 import logging
 import os
-from collections.abc import Generator
 from typing import TYPE_CHECKING, Any, TypedDict, cast
 
 import geoalchemy2.elements
 import geojson.geometry
 import pyramid.request
-import pyramid.response
 import shapely.geometry
 import sqlalchemy.ext.declarative
 import sqlalchemy.orm
@@ -75,6 +75,11 @@ from c2cgeoportal_geoportal.lib.dbreflection import (
 )
 
 if TYPE_CHECKING:
+    from collections.abc import Generator
+
+    import pyramid.response
+    from sqlalchemy.sql.schema import Table
+
     from c2cgeoportal_commons.models import (
         main,  # pylint: disable=ungrouped-imports.useless-suppression
     )
@@ -85,13 +90,13 @@ _CACHE_REGION = get_region("std")
 
 
 class _BaseCallback:
-    def __init__(self, layer: "main.Layer") -> None:
+    def __init__(self, layer: main.Layer) -> None:
         self.layer = layer
 
     def update(self, request: pyramid.request.Request, obj: Any) -> None:
         last_update_date = Layers.get_metadata(self.layer, "lastUpdateDateColumn")
         if last_update_date is not None:
-            setattr(obj, last_update_date, datetime.datetime.now(tz=datetime.UTC))
+            setattr(obj, last_update_date, dt.datetime.now(tz=dt.UTC))
 
         last_update_user = Layers.get_metadata(self.layer, "lastUpdateUserColumn")
         if last_update_user is not None:
@@ -100,7 +105,7 @@ class _BaseCallback:
     def _get_geometry_check_base_query(
         self,
         request: pyramid.request.Request,
-    ) -> sqlalchemy.orm.query.RowReturningQuery[tuple[int]]:
+    ) -> sqlalchemy.orm.query.RowReturningQuery[int]:
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
             Layer,
             RestrictionArea,
@@ -209,7 +214,7 @@ class Layers:
         return cast("dict[str, Any]", request.registry.settings.get("layers", {}))
 
     @staticmethod
-    def _get_geom_col_info(layer: "main.Layer") -> tuple[str, int]:
+    def _get_geom_col_info(layer: main.Layer) -> tuple[str, int]:
         """
         Return information about the layer's geometry column.
 
@@ -229,7 +234,7 @@ class Layers:
         raise HTTPInternalServerError(f'Failed getting geometry column info for table "{layer.geo_table!s}".')
 
     @staticmethod
-    def _get_layer(layer_id: int) -> "main.Layer":
+    def _get_layer(layer_id: int) -> main.Layer:
         """Return a ``Layer`` object for ``layer_id``."""
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
             Layer,
@@ -248,9 +253,9 @@ class Layers:
             raise HTTPInternalServerError(f"Too many layers found with id {layer_id:d}") from None
         if not geo_table:
             raise HTTPNotFound(f"Layer {layer_id:d} has no geo table")
-        return cast("main.Layer", layer)
+        return layer
 
-    def _get_layers_for_request(self) -> Generator["main.Layer", None, None]:
+    def _get_layers_for_request(self) -> Generator[main.Layer]:
         """
         Get a generator function that yields ``Layer`` objects.
 
@@ -267,11 +272,11 @@ class Layers:
                 f"A Layer id in '{self.request.matchdict['layer_id']}' is not an integer",
             )
 
-    def _get_layer_for_request(self) -> "main.Layer":
+    def _get_layer_for_request(self) -> main.Layer:
         """Return a ``Layer`` object for the first layer id found in the ``layer_id`` matchdict."""
         return next(self._get_layers_for_request())
 
-    def _get_protocol_for_layer(self, layer: "main.Layer") -> Protocol:
+    def _get_protocol_for_layer(self, layer: main.Layer) -> Protocol:
         """Return a papyrus ``Protocol`` for the ``Layer`` object."""
         cls = get_layer_class(layer)
         geom_attr = self._get_geom_col_info(layer)[0]
@@ -290,7 +295,7 @@ class Layers:
         layer = self._get_layer_for_request()
         return self._get_protocol_for_layer(layer)
 
-    def _proto_read(self, layer: "main.Layer") -> FeatureCollection:
+    def _proto_read(self, layer: main.Layer) -> FeatureCollection:
         """Read features for the layer based on the self.request."""
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
             Layer,
@@ -460,7 +465,7 @@ class Layers:
                 raise TopologicalError(reason)
 
     @staticmethod
-    def get_metadata(layer: "main.Layer", key: str, default: str | None = None) -> str | None:
+    def get_metadata(layer: main.Layer, key: str, default: str | None = None) -> str | None:
         metadata = layer.get_metadata(key)
         if len(metadata) == 1:
             metadata = metadata[0]
@@ -468,7 +473,7 @@ class Layers:
         return default
 
     @classmethod
-    def _get_validation_setting(cls, layer: "main.Layer", request: pyramid.request.Request) -> bool:
+    def _get_validation_setting(cls, layer: main.Layer, request: pyramid.request.Request) -> bool:
         # The validation UIMetadata is stored as a string, not a boolean
         should_validate = cls.get_metadata(layer, "geometryValidation", None)
         if should_validate:
@@ -546,7 +551,7 @@ class Layers:
         return set(cast("list[tuple[str, ...]]", dbsession.query(attribute).order_by(attribute).all()))
 
 
-def get_layer_class(layer: "main.Layer", with_last_update_columns: bool = False) -> type:
+def get_layer_class(layer: main.Layer, with_last_update_columns: bool = False) -> type:
     """
     Get the SQLAlchemy class to edit a GeoMapFish layer.
 
@@ -593,7 +598,7 @@ def get_layer_class(layer: "main.Layer", with_last_update_columns: bool = False)
 
     for attribute_name in attributes_order or []:
         if attribute_name not in column_properties:
-            table = mapper.mapped_table
+            table = cast("Table", mapper.local_table)
             _LOG.warning(
                 'Attribute "%s" does not exists in table "%s.%s".\n'
                 'Please correct metadata "editingAttributesOrder" in layer "%s" (id=%s).\n'
@@ -623,7 +628,7 @@ class ColumnProperties(TypedDict, total=False):
     totalDigits: int
 
 
-def get_layer_metadata(layer: "main.Layer") -> list[ColumnProperties]:
+def get_layer_metadata(layer: main.Layer) -> list[ColumnProperties]:
     """Get the metadata related to a layer."""
     assert models.DBSession is not None
 

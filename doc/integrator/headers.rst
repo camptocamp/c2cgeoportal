@@ -20,9 +20,9 @@ You may wish to override the values being written. All this is done in the confi
           access_control_allow_origin: [] # list oh hosts (e.g. https://example.com) or '*'
           headers: {} # list of additional headers
 
-Where ``<view>`` can be: ``dynamic``, ``index``, ``api``, ``apihelp``, ``profile``, ``raster``, ``error``,
-``themes``, ``config``, ``print``, ``fulltextsearch``, ``mapserver``, ``tinyows``, ``layers``,
-``shortener``, ``login``.
+Where ``<view>`` can be: ``altcha``, ``api``, ``apihelp``, ``config``, ``dynamic``, ``error``, ``feedback``,
+``fulltextsearch``, ``index``, ``layers``, ``login``, ``mapserver``, ``mapserver_ogcapi``, ``print``,
+``profile``, ``raster``, ``shortener``, ``themes``, ``tinyows``, ``user_settings``, ``vector_tiles``.
 
 Content-Security-Policy
 -----------------------
@@ -76,6 +76,13 @@ Notes::
   According the 'Access-Control-Allow-Origin' standard, when we specify a '*' the browser can read the
   content from all origins, but the browser will not send the credentials.
 
+OPTIONS requests
+----------------
+
+On the routes configured for CORS, the ``OPTIONS`` method is allowed (preflight and real requests) and the
+``Allow`` header listing the supported methods is exposed through ``Access-Control-Expose-Headers``, to let
+the OGC API Features clients discover with an ``OPTIONS`` request the CRUD operations supported by a
+collection.
 
 Global headers
 --------------

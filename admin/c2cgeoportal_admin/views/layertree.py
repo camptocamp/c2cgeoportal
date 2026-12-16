@@ -1,4 +1,4 @@
-# Copyright (c) 2017-2025, Camptocamp SA
+# Copyright (c) 2017-2026, Camptocamp SA
 # All rights reserved.
 
 # Redistribution and use in source and binary forms, with or without
@@ -26,9 +26,10 @@
 # either expressed or implied, of the FreeBSD Project.
 
 
-from typing import Any
+from __future__ import annotations
 
-import pyramid.request
+from typing import TYPE_CHECKING, Any
+
 from c2cgeoform.views.abstract_views import DeleteResponse, ItemAction
 from pyramid.httpexceptions import HTTPNotFound
 from pyramid.view import view_config, view_defaults
@@ -42,6 +43,9 @@ from c2cgeoportal_commons.models.main import (
     Theme,
     TreeItem,
 )
+
+if TYPE_CHECKING:
+    import pyramid.request
 
 itemtypes_tables = {
     "theme": "themes",
@@ -69,7 +73,9 @@ class LayerTreeViews:
     @view_config(route_name="layertree_children", renderer="fast_json")  # type: ignore[untyped-decorator]
     def children(self) -> list[dict[str, Any]]:
         interface = self._request.params.get("interface", None)
-        group_id = self._request.params.get("group_id", None)
+        group_id: int | None = self._request.params.get("group_id", None)
+        if group_id is not None:
+            group_id = int(group_id)
         path = self._request.params.get("path", "")
 
         client_tsf = TranslationStringFactory(f"{self._request.registry.package_name}-client")
