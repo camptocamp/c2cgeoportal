@@ -1,3 +1,7 @@
+##### 2.10.rc.232
+
+- Name the missing parameters in the feedback bad request [c2cgeoportal#13936](https://github.com/camptocamp/c2cgeoportal/pull/13936)
+
 ##### 2.10.rc.227
 
 - Audit Dpkg 2.10 [c2cgeoportal#13940](https://github.com/camptocamp/c2cgeoportal/pull/13940)
