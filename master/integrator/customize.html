@@ -86,8 +86,8 @@ the URL <code class="docutils literal notranslate"><span class="pre">https://exa
 <section id="functionalities">
 <span id="integrator-functionality"></span><h2>Functionalities<a class="headerlink" href="#functionalities" title="Link to this heading">¶</a></h2>
 <p>c2cgeoportal provides the concept of <em>functionality</em> that can be used to customize
-the application according to the user’s permissions.</p>
-<p>A functionality may be associated to users through the admin interface.</p>
+the application according to the user’s role permissions.</p>
+<p>A functionality may be associated to the roles of users through the admin interface.</p>
 <p>Some technical roles are used to define default functionalities depending on the user’s context,
 they are named <cite>anonymous</cite>, <cite>registered</cite> and <cite>intranet</cite>.</p>
 <p>User get functionalities from, by priority order:</p>
@@ -104,6 +104,15 @@ they are named <cite>anonymous</cite>, <cite>registered</cite> and <cite>intrane
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>- role named `anonymous`
 </pre></div>
 </div>
+<section id="functionalities-for-roles-and-for-settings-role">
+<h3>Functionalities for roles and for settings_role<a class="headerlink" href="#functionalities-for-roles-and-for-settings-role" title="Link to this heading">¶</a></h3>
+<p>A functionality can be associated with one or multiple roles. A user can have multiple roles. In some cases
+you might want to define a specific role to take the settings from (like the functionalities). That’s why a
+user can be linked to a <cite>settings_role</cite>, or “settings from role”. This is mainly used to define which role
+and associated functionalities must be taken when an <code class="docutils literal notranslate"><span class="pre">available_functionalities</span></code> is defined as <code class="docutils literal notranslate"><span class="pre">single</span></code>
+in the <code class="docutils literal notranslate"><span class="pre">vars.yaml</span></code> file. Typically, to know from which role must come the <cite>default_basemap</cite> for a specific
+user with multiple roles.</p>
+</section>
 <section id="configuration">
 <h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">vars.yaml</span></code> file includes variables for managing <em>functionalities</em>.</p>
