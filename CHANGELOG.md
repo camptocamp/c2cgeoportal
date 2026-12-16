@@ -1,3 +1,7 @@
+##### 2.9.0.694
+
+- Fix the chained automatic version bumps from the QGIS build [c2cgeoportal#13942](https://github.com/camptocamp/c2cgeoportal/pull/13942)
+
 ##### 2.9.0.691
 
 - Audit Dpkg 2.9 [c2cgeoportal#13884](https://github.com/camptocamp/c2cgeoportal/pull/13884)
