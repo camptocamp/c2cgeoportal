@@ -85,7 +85,10 @@ jobs:
           python-version: '3.14'
       - run: python3 -m pip install --user '--only-binary=:all:' --requirement=ci/requirements.txt
 
-      - run: scripts/get-version --auto-increment --github
+      # No auto-increment here, only the Continuous integration workflow bumps the version in
+      # ci/ci.yaml, otherwise the failure patch artifacts would contain version bumps re-applied
+      # by GHCI in an endless chain of commits
+      - run: scripts/get-version --github
         id: version
         if: env.HAS_SECRETS == 'HAS_SECRETS'
 
@@ -144,7 +147,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - run: git diff --exit-code --patch > /tmp/dpkg-versions.patch || true
+      - run: git diff --exit-code --patch -- .github/dpkg-versions.yaml > /tmp/dpkg-versions.patch || true
         if: failure()
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
