@@ -1,3 +1,7 @@
+##### 2.10.rc.233
+
+- Fix the disabled edit protocol of an OGC server shown as OGC API - Features [c2cgeoportal#13937](https://github.com/camptocamp/c2cgeoportal/pull/13937)
+
 ##### 2.10.rc.232
 
 - Name the missing parameters in the feedback bad request [c2cgeoportal#13936](https://github.com/camptocamp/c2cgeoportal/pull/13936)
