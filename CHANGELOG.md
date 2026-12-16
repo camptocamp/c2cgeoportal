@@ -1,3 +1,7 @@
+##### 2.9.0.691
+
+- Audit Dpkg 2.9 [c2cgeoportal#13884](https://github.com/camptocamp/c2cgeoportal/pull/13884)
+
 ##### 2.9.0.670
 
 - Update dependency terser to v5.51.3 [SECURITY] (2.9) [c2cgeoportal#13834](https://github.com/camptocamp/c2cgeoportal/pull/13834)
