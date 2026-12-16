@@ -1,3 +1,8 @@
+##### 2.10.rc.227
+
+- Audit Dpkg 2.10 [c2cgeoportal#13940](https://github.com/camptocamp/c2cgeoportal/pull/13940)
+- [Backport 2.10] Define settings_role [c2cgeoportal#13943](https://github.com/camptocamp/c2cgeoportal/pull/13943)
+
 ##### 2.10.rc.221
 
 - Update CI dependencies (2.10) [c2cgeoportal#13911](https://github.com/camptocamp/c2cgeoportal/pull/13911)
