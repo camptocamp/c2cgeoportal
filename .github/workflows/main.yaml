@@ -289,7 +289,7 @@ jobs:
           git add ci/ci.yaml ci/changelog.yaml CHANGELOG.md
           git diff --staged --quiet || (\
             git commit -m "[skip ci] Update the minor version"; \
-            git pull origin ${{ env.MAIN_BRANCH }}; \
+            git pull --rebase origin ${{ env.MAIN_BRANCH }}; \
             git push origin HEAD:${{ env.MAIN_BRANCH }} \
           )
         if: >
