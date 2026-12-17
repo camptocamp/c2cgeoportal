@@ -1,3 +1,8 @@
+##### 2.9.0.695
+
+- Use all the interfaces with the requested name in the full text search [c2cgeoportal#13745](https://github.com/camptocamp/c2cgeoportal/pull/13745)
+- Audit Dpkg 2.9 [c2cgeoportal#13952](https://github.com/camptocamp/c2cgeoportal/pull/13952)
+
 ##### 2.9.0.694
 
 - Fix the chained automatic version bumps from the QGIS build [c2cgeoportal#13942](https://github.com/camptocamp/c2cgeoportal/pull/13942)
