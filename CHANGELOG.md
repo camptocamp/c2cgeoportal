@@ -1,3 +1,7 @@
+##### 2.8.1.441
+
+- Update QGIS 3.28-gdal3.7 dpkg versions list [c2cgeoportal#13965](https://github.com/camptocamp/c2cgeoportal/pull/13965)
+
 ##### 2.8.1.440
 
 - Audit Dpkg 2.8 [c2cgeoportal#13962](https://github.com/camptocamp/c2cgeoportal/pull/13962)
