@@ -249,7 +249,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
   ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
-  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.2
+  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
   ubuntu_22_04/libharfbuzz0b: 2.7.4-1ubuntu3.2
   ubuntu_22_04/libhogweed6: 3.7.3-1build2
@@ -634,7 +634,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
   ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
-  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.2
+  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
   ubuntu_22_04/libharfbuzz0b: 2.7.4-1ubuntu3.2
   ubuntu_22_04/libhogweed6: 3.7.3-1build2
@@ -1014,7 +1014,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
   ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
-  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.2
+  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
   ubuntu_22_04/libharfbuzz0b: 2.7.4-1ubuntu3.2
   ubuntu_22_04/libhogweed6: 3.7.3-1build2
@@ -1418,7 +1418,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
   ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
-  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.2
+  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
   ubuntu_22_04/libharfbuzz0b: 2.7.4-1ubuntu3.2
   ubuntu_22_04/libhdf4-0-alt: 4.2.15-4
@@ -1861,7 +1861,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
   ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
-  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.2
+  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
   ubuntu_22_04/libharfbuzz0b: 2.7.4-1ubuntu3.2
   ubuntu_22_04/libhdf4-0-alt: 4.2.15-4
@@ -2304,7 +2304,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
   ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
-  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.2
+  ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
   ubuntu_22_04/libharfbuzz0b: 2.7.4-1ubuntu3.2
   ubuntu_22_04/libhdf4-0-alt: 4.2.15-4
@@ -2982,7 +2982,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/vim-addon-manager: 0.5.10
   ubuntu_22_04/vim-common: 2:8.2.3995-1ubuntu2.37
   ubuntu_22_04/vim-editorconfig: 0.3.3+dfsg-2.1
-  ubuntu_22_04/vim-nox: 2:8.2.3995-1ubuntu2.36
+  ubuntu_22_04/vim-nox: 2:8.2.3995-1ubuntu2.37
   ubuntu_22_04/vim-runtime: 2:8.2.3995-1ubuntu2.37
   ubuntu_22_04/x11-common: 1:7.7+23ubuntu2
   ubuntu_22_04/xkb-data: 2.33-1
