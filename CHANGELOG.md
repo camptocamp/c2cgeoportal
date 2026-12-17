@@ -1,3 +1,7 @@
+##### 2.10.rc.242
+
+- [Backport 2.10] Fix the version push failing on a divergent branch [c2cgeoportal#13955](https://github.com/camptocamp/c2cgeoportal/pull/13955)
+
 ##### 2.10.rc.240
 
 - [Backport 2.10] Fix the chained automatic version bumps from the QGIS build [c2cgeoportal#13944](https://github.com/camptocamp/c2cgeoportal/pull/13944)
