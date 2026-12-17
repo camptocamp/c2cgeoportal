@@ -1,3 +1,7 @@
+##### 2.9.0.696
+
+- Fix the version push failing on a divergent branch [c2cgeoportal#13954](https://github.com/camptocamp/c2cgeoportal/pull/13954)
+
 ##### 2.9.0.695
 
 - Use all the interfaces with the requested name in the full text search [c2cgeoportal#13745](https://github.com/camptocamp/c2cgeoportal/pull/13745)
