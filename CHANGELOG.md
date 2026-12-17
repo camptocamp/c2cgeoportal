@@ -1,3 +1,9 @@
+##### 2.10.rc.240
+
+- [Backport 2.10] Fix the chained automatic version bumps from the QGIS build [c2cgeoportal#13944](https://github.com/camptocamp/c2cgeoportal/pull/13944)
+- [Backport 2.10] Use all the interfaces with the requested name in the full text search [c2cgeoportal#13947](https://github.com/camptocamp/c2cgeoportal/pull/13947)
+- Audit Dpkg 2.10 [c2cgeoportal#13953](https://github.com/camptocamp/c2cgeoportal/pull/13953)
+
 ##### 2.10.rc.233
 
 - Fix the disabled edit protocol of an OGC server shown as OGC API - Features [c2cgeoportal#13937](https://github.com/camptocamp/c2cgeoportal/pull/13937)
