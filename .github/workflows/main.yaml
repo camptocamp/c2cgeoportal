@@ -92,7 +92,8 @@ jobs:
             pre-commit-${{ env.MAIN_BRANCH }}-${{ hashFiles('.pre-commit-config.yaml') }}
             pre-commit-${{ env.MAIN_BRANCH }}-
       - run: pre-commit run --all-files --color=always
-      - run: git diff --exit-code --patch > /tmp/pre-commit.patch; git diff --color; git reset --hard || true
+      - run: >
+          git diff --exit-code --patch -- . ':(exclude)ci/ci.yaml' > /tmp/pre-commit.patch; git diff --color; git reset --hard || true
         if: failure()
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -230,13 +231,6 @@ jobs:
           c2cciutils-docker-logs
         if: failure()
 
-      - run: git stash
-      - run: git pull --ff-only origin ${{ env.MAIN_BRANCH }}
-        if: >
-          github.ref == format('refs/heads/{0}', env.MAIN_BRANCH)
-          && env.HAS_SECRETS == 'HAS_SECRETS'
-      - run: git stash pop || true
-
         # Test Upgrade
       - run: DOCKER_TAG=${{ steps.version.outputs.full }} make build-tools
       - run: docker tag ghcr.io/camptocamp/geomapfish-tools:${{ steps.version.outputs.full }} ghcr.io/camptocamp/geomapfish-tools:${{ env.MAJOR_VERSION }}
@@ -279,6 +273,7 @@ jobs:
           git add ci/ci.yaml ci/changelog.yaml CHANGELOG.md
           git diff --staged --quiet || (\
             git commit -m "[skip ci] Update the minor version"; \
+            git pull origin ${{ env.MAIN_BRANCH }}; \
             git push origin HEAD:${{ env.MAIN_BRANCH }} \
           )
         if: >
