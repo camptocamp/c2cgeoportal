@@ -1,3 +1,7 @@
+##### 2.9.0.697
+
+- [Backport 2.9] Reduce the SBOM sent to the Rekor transparency log [c2cgeoportal#13960](https://github.com/camptocamp/c2cgeoportal/pull/13960)
+
 ##### 2.9.0.696
 
 - Fix the version push failing on a divergent branch [c2cgeoportal#13954](https://github.com/camptocamp/c2cgeoportal/pull/13954)
