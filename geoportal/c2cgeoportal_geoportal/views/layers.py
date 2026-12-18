@@ -130,20 +130,26 @@ class _InsertCallback(_BaseCallback):
         assert models.DBSession is not None
 
         geom = feature.geometry
+        spatial_elt = None
         if geom and not isinstance(geom, geojson.geometry.Default):
             shape = shapely.geometry.shape(geom)
             srid = Layers._get_geom_col_info(self.layer)[1]  # noqa: SLF001
             spatial_elt = from_shape(shape, srid=srid)
-            allowed = self._get_geometry_check_base_query(request)
+
+        allowed = self._get_geometry_check_base_query(request)
+        if spatial_elt is None:
+            # a feature without geometry can only be created within an unrestricted restriction area
+            allowed = allowed.filter(RestrictionArea.area.is_(None))
+        else:
             allowed = allowed.filter(
                 or_(RestrictionArea.area.is_(None), RestrictionArea.area.ST_Contains(spatial_elt)),
             )
-            if allowed.scalar() == 0:
-                raise HTTPForbidden
+        if allowed.scalar() == 0:
+            raise HTTPForbidden
 
-            # Check if geometry is valid
-            if Layers._get_validation_setting(self.layer, request):  # noqa: SLF001
-                Layers._validate_geometry(spatial_elt)  # noqa: SLF001
+        # Check if geometry is valid
+        if spatial_elt is not None and Layers._get_validation_setting(self.layer, request):  # noqa: SLF001
+            Layers._validate_geometry(spatial_elt)  # noqa: SLF001
 
         self.update(request, obj)
 
@@ -295,6 +301,23 @@ class Layers:
         layer = self._get_layer_for_request()
         return self._get_protocol_for_layer(layer)
 
+    def _get_restriction_area_count_query(
+        self, layer: main.Layer
+    ) -> sqlalchemy.orm.query.RowReturningQuery[int]:
+        """Build a query counting the restriction areas of the user's roles for the given layer."""
+        from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
+            Layer,
+            RestrictionArea,
+            Role,
+        )
+
+        assert models.DBSession is not None
+        query = models.DBSession.query(func.count(RestrictionArea.id))  # pylint: disable=not-callable
+        query = query.join(RestrictionArea.roles)
+        query = query.join(RestrictionArea.layers)
+        query = query.filter(Role.id.in_(get_roles_id(self.request)))
+        return query.filter(Layer.id == layer.id)
+
     def _proto_read(self, layer: main.Layer) -> FeatureCollection:
         """Read features for the layer based on the self.request."""
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
@@ -353,9 +376,7 @@ class Layers:
     @view_config(route_name="layers_read_one", renderer="geojson")  # type: ignore[untyped-decorator]
     def read_one(self) -> Feature:
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
-            Layer,
             RestrictionArea,
-            Role,
         )
 
         assert models.DBSession is not None
@@ -373,19 +394,19 @@ class Layers:
         if self.request.user is None:
             raise HTTPForbidden
         geom = feature.geometry
-        if not geom or isinstance(geom, geojson.geometry.Default):
-            return feature
-        shape = shapely.geometry.shape(geom)
-        srid = self._get_geom_col_info(layer)[1]
-        spatial_elt = from_shape(shape, srid=srid)
-        allowed = models.DBSession.query(func.count(RestrictionArea.id))  # pylint: disable=not-callable
-        allowed = allowed.join(RestrictionArea.roles)
-        allowed = allowed.join(RestrictionArea.layers)
-        allowed = allowed.filter(Role.id.in_(get_roles_id(self.request)))
-        allowed = allowed.filter(Layer.id == layer.id)
-        allowed = allowed.filter(
-            or_(RestrictionArea.area.is_(None), RestrictionArea.area.ST_Contains(spatial_elt)),
-        )
+        spatial_elt = None
+        if geom and not isinstance(geom, geojson.geometry.Default):
+            shape = shapely.geometry.shape(geom)
+            srid = self._get_geom_col_info(layer)[1]
+            spatial_elt = from_shape(shape, srid=srid)
+        allowed = self._get_restriction_area_count_query(layer)
+        if spatial_elt is None:
+            # a feature without geometry can only be read within an unrestricted restriction area
+            allowed = allowed.filter(RestrictionArea.area.is_(None))
+        else:
+            allowed = allowed.filter(
+                or_(RestrictionArea.area.is_(None), RestrictionArea.area.ST_Contains(spatial_elt)),
+            )
         if allowed.scalar() == 0:
             raise HTTPForbidden
 
@@ -395,7 +416,14 @@ class Layers:
     def count(self) -> int:
         set_common_headers(self.request, "layers", Cache.PRIVATE_NO)
 
-        protocol = self._get_protocol_for_request()
+        layer = self._get_layer_for_request()
+        if not layer.public:
+            if self.request.user is None:
+                raise HTTPForbidden
+            if self._get_restriction_area_count_query(layer).scalar() == 0:
+                raise HTTPForbidden
+
+        protocol = self._get_protocol_for_layer(layer)
         count = protocol.count(self.request)
         if isinstance(count, HTTPException):
             raise count
