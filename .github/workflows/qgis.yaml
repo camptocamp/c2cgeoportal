@@ -146,6 +146,9 @@ jobs:
           && steps.version.outputs.versions != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The public Rekor transparency log answers 502 to request bodies above ~24 Mio,
+          # and the per-file entries make the SBOM of some images larger than that.
+          SYFT_FILE_METADATA_SELECTION: none
 
       - run: git diff --exit-code --patch -- .github/dpkg-versions.yaml > /tmp/dpkg-versions.patch || true
         if: failure()
