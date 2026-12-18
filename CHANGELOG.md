@@ -1,3 +1,7 @@
+##### 2.10.rc.243
+
+- [Backport 2.10] Reduce the SBOM sent to the Rekor transparency log [c2cgeoportal#13958](https://github.com/camptocamp/c2cgeoportal/pull/13958)
+
 ##### 2.10.rc.242
 
 - [Backport 2.10] Fix the version push failing on a divergent branch [c2cgeoportal#13955](https://github.com/camptocamp/c2cgeoportal/pull/13955)
