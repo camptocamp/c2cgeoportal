@@ -1,3 +1,7 @@
+##### 2.10.rc.244
+
+- Audit Dpkg 2.10 [c2cgeoportal#13964](https://github.com/camptocamp/c2cgeoportal/pull/13964)
+
 ##### 2.10.rc.243
 
 - [Backport 2.10] Reduce the SBOM sent to the Rekor transparency log [c2cgeoportal#13958](https://github.com/camptocamp/c2cgeoportal/pull/13958)
