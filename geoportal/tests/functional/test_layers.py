@@ -91,6 +91,7 @@ class TestLayers(TestCase):
         exclude_properties=False,
         metadatas=None,
         geom_type=False,
+        null_geom=False,
     ):
         """
         This function is central for this test class.
@@ -171,6 +172,9 @@ class TestLayers(TestCase):
         connection.execute(ins)
         ins = table2.insert().values(child_id=c2_id, name="bar", geom=WKTElement("POINT(6 46)", 21781))
         connection.execute(ins)
+        if null_geom:
+            ins = table2.insert().values(child_id=c2_id, name="null-geom")
+            connection.execute(ins)
         if attr_list:
             ins = table2.insert().values(
                 child_id=c2_id, name="aaa,bbb,foo", geom=WKTElement("POINT(6 46)", 21781)
@@ -360,7 +364,7 @@ class TestLayers(TestCase):
         from c2cgeoportal_geoportal.views.layers import Layers
 
         layer_id = self._create_layer()
-        request = self._get_request(layer_id)
+        request = self._get_request(layer_id, username="__test_user")
 
         layers = Layers(request)
         response = layers.count()
@@ -822,7 +826,7 @@ class TestLayers(TestCase):
         from c2cgeoportal_geoportal.views.layers import Layers
 
         layer_id = self._create_layer(none_area=True)
-        request = self._get_request(layer_id)
+        request = self._get_request(layer_id, username="__test_user")
 
         layers = Layers(request)
         response = layers.count()
@@ -948,3 +952,146 @@ class TestLayers(TestCase):
         self.assertEqual(
             response, {"items": [{"value": "aaa"}, {"value": "bar"}, {"value": "bbb"}, {"value": "foo"}]}
         )
+
+    # # # With null geometry # # #
+    def _create_user_without_restriction_area(self):
+        import transaction
+
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.main import Role
+        from c2cgeoportal_commons.models.static import User
+
+        role = Role(name="__test_role_without_ra")
+        user = User(
+            username="__test_user_without_ra",
+            password="__test_user_without_ra",
+            settings_role=role,
+            roles=[role],
+        )
+        DBSession.add(role)
+        DBSession.add(user)
+        transaction.commit()
+
+    def test_read_one_no_perm_null_geom(self):
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer(null_geom=True)
+        request = self._get_request(layer_id, username="__test_user")
+        request.matchdict["feature_id"] = 3
+
+        layers = Layers(request)
+        self.assertRaises(HTTPForbidden, layers.read_one)
+
+    def test_read_one_without_ra_null_geom(self):
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        self._create_user_without_restriction_area()
+        layer_id = self._create_layer(null_geom=True)
+        request = self._get_request(layer_id, username="__test_user_without_ra")
+        request.matchdict["feature_id"] = 3
+
+        layers = Layers(request)
+        self.assertRaises(HTTPForbidden, layers.read_one)
+
+    def test_read_one_none_area_null_geom(self):
+        from geojson.feature import Feature
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer(none_area=True, null_geom=True)
+        request = self._get_request(layer_id, username="__test_user")
+        request.matchdict["feature_id"] = 3
+
+        layers = Layers(request)
+        feature = layers.read_one()
+        assert isinstance(feature, Feature)
+        assert feature.properties["name"] == "null-geom"
+
+    def test_read_many_none_area_null_geom(self):
+        from geojson.feature import FeatureCollection
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer(none_area=True, null_geom=True)
+        request = self._get_request(layer_id, username="__test_user")
+
+        layers = Layers(request)
+        collection = layers.read_many()
+        assert isinstance(collection, FeatureCollection)
+        assert [f.properties["name"] for f in collection.features] == ["foo", "bar", "null-geom"]
+
+    def test_count_no_auth(self):
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer()
+        request = self._get_request(layer_id)
+
+        layers = Layers(request)
+        self.assertRaises(HTTPForbidden, layers.count)
+
+    def test_count_without_ra(self):
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        self._create_user_without_restriction_area()
+        layer_id = self._create_layer()
+        request = self._get_request(layer_id, username="__test_user_without_ra")
+
+        layers = Layers(request)
+        self.assertRaises(HTTPForbidden, layers.count)
+
+    def test_count_public(self):
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer(public=True)
+        request = self._get_request(layer_id)
+
+        layers = Layers(request)
+        response = layers.count()
+        assert response == 2
+
+    def test_create_no_perm_null_geom(self):
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer()
+        request = self._get_request(layer_id, username="__test_user")
+        request.method = "POST"
+        request.body = '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "foo", "child": "c1é"}, "geometry": null}]}'
+        layers = Layers(request)
+        self.assertRaises(HTTPForbidden, layers.create)
+
+    def test_create_without_ra_null_geom(self):
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        self._create_user_without_restriction_area()
+        layer_id = self._create_layer()
+        request = self._get_request(layer_id, username="__test_user_without_ra")
+        request.method = "POST"
+        request.body = '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "foo", "child": "c1é"}, "geometry": null}]}'
+        layers = Layers(request)
+        self.assertRaises(HTTPForbidden, layers.create)
+
+    def test_create_none_area_null_geom(self):
+        from geojson.feature import FeatureCollection
+
+        from c2cgeoportal_geoportal.views.layers import Layers
+
+        layer_id = self._create_layer(none_area=True)
+        request = self._get_request(layer_id, username="__test_user")
+        request.method = "POST"
+        request.body = '{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "foo", "child": "c1é"}, "geometry": null}]}'
+        layers = Layers(request)
+        collection = layers.create()
+        assert isinstance(collection, FeatureCollection)
+        assert len(collection.features) == 1

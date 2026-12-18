@@ -226,19 +226,23 @@ class Layers:
         if self.request.user is None:
             raise HTTPForbidden()
         geom = feature.geometry
-        if not geom or isinstance(geom, geojson.geometry.Default):
-            return feature
-        shape = asShape(geom)
-        srid = self._get_geom_col_info(layer)[1]
-        spatial_elt = from_shape(shape, srid=srid)
+        spatial_elt = None
+        if geom and not isinstance(geom, geojson.geometry.Default):
+            shape = asShape(geom)
+            srid = self._get_geom_col_info(layer)[1]
+            spatial_elt = from_shape(shape, srid=srid)
         allowed = models.DBSession.query(func.count(RestrictionArea.id))
         allowed = allowed.join(RestrictionArea.roles)
         allowed = allowed.join(RestrictionArea.layers)
         allowed = allowed.filter(Role.id.in_(get_roles_id(self.request)))
         allowed = allowed.filter(Layer.id == layer.id)
-        allowed = allowed.filter(
-            or_(RestrictionArea.area.is_(None), RestrictionArea.area.ST_Contains(spatial_elt))
-        )
+        if spatial_elt is None:
+            # a feature without geometry can only be read within an unrestricted restriction area
+            allowed = allowed.filter(RestrictionArea.area.is_(None))
+        else:
+            allowed = allowed.filter(
+                or_(RestrictionArea.area.is_(None), RestrictionArea.area.ST_Contains(spatial_elt))
+            )
         if allowed.scalar() == 0:
             raise HTTPForbidden()
 
@@ -246,9 +250,27 @@ class Layers:
 
     @view_config(route_name="layers_count", renderer="string")  # type: ignore
     def count(self) -> int:
+        from c2cgeoportal_commons.models.main import (  # pylint: disable=import-outside-toplevel
+            Layer,
+            RestrictionArea,
+            Role,
+        )
+
         set_common_headers(self.request, "layers", Cache.PRIVATE_NO)
 
-        protocol = self._get_protocol_for_request()
+        layer = self._get_layer_for_request()
+        if not layer.public:
+            if self.request.user is None:
+                raise HTTPForbidden()
+            allowed = models.DBSession.query(func.count(RestrictionArea.id))
+            allowed = allowed.join(RestrictionArea.roles)
+            allowed = allowed.join(RestrictionArea.layers)
+            allowed = allowed.filter(Role.id.in_(get_roles_id(self.request)))
+            allowed = allowed.filter(Layer.id == layer.id)
+            if allowed.scalar() == 0:
+                raise HTTPForbidden()
+
+        protocol = self._get_protocol_for_layer(layer)
         count = protocol.count(self.request)
         if isinstance(count, HTTPException):
             raise count
@@ -274,25 +296,30 @@ class Layers:
         def check_geometry(_: Any, feature: Feature, obj: Any) -> None:
             del obj  # unused
             geom = feature.geometry
+            spatial_elt = None
             if geom and not isinstance(geom, geojson.geometry.Default):
                 shape = asShape(geom)
                 srid = self._get_geom_col_info(layer)[1]
                 spatial_elt = from_shape(shape, srid=srid)
-                allowed = models.DBSession.query(func.count(RestrictionArea.id))
-                allowed = allowed.join(RestrictionArea.roles)
-                allowed = allowed.join(RestrictionArea.layers)
-                allowed = allowed.filter(RestrictionArea.readwrite.is_(True))
-                allowed = allowed.filter(Role.id.in_(get_roles_id(self.request)))
-                allowed = allowed.filter(Layer.id == layer.id)
+            allowed = models.DBSession.query(func.count(RestrictionArea.id))
+            allowed = allowed.join(RestrictionArea.roles)
+            allowed = allowed.join(RestrictionArea.layers)
+            allowed = allowed.filter(RestrictionArea.readwrite.is_(True))
+            allowed = allowed.filter(Role.id.in_(get_roles_id(self.request)))
+            allowed = allowed.filter(Layer.id == layer.id)
+            if spatial_elt is None:
+                # a feature without geometry can only be created within an unrestricted restriction area
+                allowed = allowed.filter(RestrictionArea.area.is_(None))
+            else:
                 allowed = allowed.filter(
                     or_(RestrictionArea.area.is_(None), RestrictionArea.area.ST_Contains(spatial_elt))
                 )
-                if allowed.scalar() == 0:
-                    raise HTTPForbidden()
+            if allowed.scalar() == 0:
+                raise HTTPForbidden()
 
-                # Check if geometry is valid
-                if self._get_validation_setting(layer):
-                    self._validate_geometry(spatial_elt)
+            # Check if geometry is valid
+            if spatial_elt is not None and self._get_validation_setting(layer):
+                self._validate_geometry(spatial_elt)
 
         protocol = self._get_protocol_for_layer(layer, before_create=check_geometry)
         try:
