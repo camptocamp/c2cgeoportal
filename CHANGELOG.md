@@ -1,3 +1,7 @@
+##### 2.10.rc.245
+
+- Audit Dpkg 2.10 [c2cgeoportal#13969](https://github.com/camptocamp/c2cgeoportal/pull/13969)
+
 ##### 2.10.rc.244
 
 - Audit Dpkg 2.10 [c2cgeoportal#13964](https://github.com/camptocamp/c2cgeoportal/pull/13964)
