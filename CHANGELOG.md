@@ -1,3 +1,7 @@
+##### 2.10.rc.249
+
+- Fix mypy type argument of the restriction area count query [c2cgeoportal#13982](https://github.com/camptocamp/c2cgeoportal/pull/13982)
+
 ##### 2.10.rc.245
 
 - Audit Dpkg 2.10 [c2cgeoportal#13969](https://github.com/camptocamp/c2cgeoportal/pull/13969)
