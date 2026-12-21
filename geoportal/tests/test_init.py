@@ -105,6 +105,80 @@ class TestIncludeme(TestCase):
         assert routes["mapserverproxy_ogcapi_mapserver"] == "/mapserv_proxy/{ogcserver}/ogcapi/*path"
 
 
+class TestErrorHandler(TestCase):
+    def test_bearer_401_gets_generic_challenge(self) -> None:
+        from pyramid.httpexceptions import HTTPUnauthorized
+
+        from c2cgeoportal_geoportal import error_handler
+        from tests import create_dummy_request
+
+        request = create_dummy_request({"authentication": {"openid_connect": {"enabled": True}}})
+        request.headers["Authorization"] = "bearer xyz"
+
+        response = error_handler(HTTPUnauthorized("See server logs for details"), request)
+        assert response.status_int == 401
+        assert response.headers["WWW-Authenticate"] == "Bearer"
+
+        # A response that already has a challenge is preserved
+        exception = HTTPUnauthorized(
+            "See server logs for details",
+            headers=[("WWW-Authenticate", 'Bearer error="invalid_token"')],
+        )
+        response = error_handler(exception, request)
+        assert response.headers["WWW-Authenticate"] == 'Bearer error="invalid_token"'
+
+    def test_basic_401_gets_basic_challenge(self) -> None:
+        from pyramid.httpexceptions import HTTPUnauthorized
+
+        from c2cgeoportal_geoportal import error_handler
+        from tests import create_dummy_request
+
+        request = create_dummy_request({"basicauth": "True"})
+        request.headers["Authorization"] = "Basic dGVzdA=="
+
+        response = error_handler(HTTPUnauthorized("See server logs for details"), request)
+        assert response.status_int == 401
+        assert response.headers["WWW-Authenticate"] == 'Basic realm="Access to the application"'
+
+    def test_disabled_schemes_get_no_challenge(self) -> None:
+        from pyramid.httpexceptions import HTTPUnauthorized
+
+        from c2cgeoportal_geoportal import error_handler
+        from tests import create_dummy_request
+
+        # The Basic header of a reverse-proxied request must not trigger a credentials prompt
+        # when the scheme is not enabled, and the same for a Bearer without OpenID Connect
+        for authorization in ("Basic dGVzdA==", "Bearer xyz"):
+            request = create_dummy_request({})
+            request.headers["Authorization"] = authorization
+            response = error_handler(HTTPUnauthorized("See server logs for details"), request)
+            assert response.status_int == 401
+            assert "WWW-Authenticate" not in response.headers
+
+    def test_401_without_bearer_no_challenge(self) -> None:
+        from pyramid.httpexceptions import HTTPUnauthorized
+
+        from c2cgeoportal_geoportal import error_handler
+        from tests import create_dummy_request
+
+        request = create_dummy_request({})
+        response = error_handler(HTTPUnauthorized("See server logs for details"), request)
+        assert response.status_int == 401
+        assert "WWW-Authenticate" not in response.headers
+
+    def test_403_not_modified(self) -> None:
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal import error_handler
+        from tests import create_dummy_request
+
+        request = create_dummy_request({})
+        request.headers["Authorization"] = "Bearer xyz"
+        response = error_handler(HTTPForbidden("See server logs for details"), request)
+        assert response.status_int == 403
+        assert "WWW-Authenticate" not in response.headers
+
+
 @pytest.mark.parametrize(
     ("authorized", "value", "expected"),
     [

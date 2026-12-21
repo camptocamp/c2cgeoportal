@@ -62,6 +62,7 @@ in the vars file:
       print: *auth_header
       fulltextsearch: *auth_header
       mapserver: *auth_header
+      mapserver_ogcapi: *auth_header
       tinyows: *auth_header
       layers: *auth_header
       shortener: *auth_header
@@ -82,7 +83,7 @@ OPTIONS requests
 On the routes configured for CORS, the ``OPTIONS`` method is allowed (preflight and real requests) and the
 ``Allow`` header listing the supported methods is exposed through ``Access-Control-Expose-Headers``, to let
 the OGC API Features clients discover with an ``OPTIONS`` request the CRUD operations supported by a
-collection.
+collection. The ``WWW-Authenticate`` challenge of the ``401`` responses is also exposed.
 
 Global headers
 --------------

@@ -40,11 +40,14 @@ import c2cgeoform
 import c2cwsgiutils
 import c2cwsgiutils.db
 import c2cwsgiutils.index
+import cryptojwt.exception
 import dateutil.parser
 import pyramid.config
 import pyramid.request
 import pyramid.response
+import simple_openid_connect.client
 import simple_openid_connect.data
+import simple_openid_connect.exceptions
 import sqlalchemy
 import sqlalchemy.orm
 import zope.event.classhandler
@@ -56,7 +59,7 @@ from dogpile.cache import register_backend
 from papyrus.renderers import GeoJSON
 from prometheus_client.core import REGISTRY
 from pyramid.config import Configurator
-from pyramid.httpexceptions import HTTPException
+from pyramid.httpexceptions import HTTPException, HTTPForbidden, HTTPUnauthorized
 from pyramid.path import AssetResolver
 from pyramid_mako import add_mako_renderer
 from sqlalchemy.orm import joinedload
@@ -364,6 +367,69 @@ def is_valid_referrer(request: pyramid.request.Request, settings: dict[str, Any]
     return True
 
 
+def _get_user_info_from_bearer_token(
+    client: simple_openid_connect.client.OpenidClient,
+    query_user_info: bool,
+    token: str,
+) -> dict[str, Any] | None:
+    """
+    Resolve the user information from a Bearer token, or None when the token is invalid.
+
+    An invalid Bearer token sent by a client is not a server error, it must not fail with an
+    internal server error (the request is then processed as unauthenticated). Conversely, a
+    failure of the identity provider is a server error, it must not be silently handled as an
+    invalid token that would downgrade a valid credential to anonymous.
+    """
+    if query_user_info:
+        # Fetch userinfo from the provider (HTTP call), a failure of the provider is not
+        # handled here, it's not a client error
+        user_info = client.fetch_userinfo(token)
+        if isinstance(user_info, simple_openid_connect.data.UserinfoErrorResponse):
+            _LOG.warning("Bearer token refused by the identity provider: %s", user_info.error)
+            if user_info.error == "insufficient_scope":
+                # The token is valid but doesn't have the required scope, per RFC 6750 it's a
+                # forbidden request, a 401 would incorrectly ask the client to authenticate
+                raise HTTPForbidden(
+                    "See server logs for details",
+                    headers=[("WWW-Authenticate", 'Bearer error="insufficient_scope"')],
+                )
+            if user_info.error != "invalid_token":
+                # An other error doesn't mean that the token is invalid, it must not silently
+                # fall back to an anonymous or cookie identity
+                raise HTTPUnauthorized(
+                    "See server logs for details",
+                    headers=[("WWW-Authenticate", f'Bearer error="{user_info.error}"')],
+                )
+            return None
+        return user_info.dict()
+
+    # Resolve the provider data before the guarded parsing and validation, a failure of the
+    # provider while loading its keys must not be handled as an invalid client token
+    provider_keys = client.provider_keys
+    issuer = client.provider_config.issuer
+    client_id = client.client_auth.client_id
+
+    try:
+        # Parse and validate the JWT locally (no HTTP call)
+        access_token = simple_openid_connect.data.JwtAccessToken.parse_jwt(token, provider_keys)
+        access_token.validate_extern(issuer=issuer, client_id=client_id)
+    except (
+        # ValueError covers the pydantic validation errors and the malformed token decoding
+        # errors (UnicodeDecodeError, json.JSONDecodeError, binascii.Error, ...), the
+        # TypeError and AttributeError come from the decoding of a token with a header that
+        # is not an object or with a non-string algorithm
+        cryptojwt.exception.JWKESTException,
+        ValueError,
+        TypeError,
+        AttributeError,
+        simple_openid_connect.exceptions.ValidationError,
+    ) as exception:
+        # The exception messages can contain parts of the token, only the type is logged
+        _LOG.warning("Invalid Bearer token: %s", type(exception).__name__)
+        return None
+    return access_token.dict()
+
+
 def create_get_user_from_request(
     settings: dict[str, Any],
 ) -> Callable[[pyramid.request.Request, str | None], Optional["static.User"]]:
@@ -379,7 +445,9 @@ def create_get_user_from_request(
         Resolution order:
         1. ``Authorization: Bearer`` header (OIDC JWT access token) — used by
            QGIS Desktop and other clients. Either query the userinfo endpoint
-           or parse the JWT locally, depending on ``query_user_info``.
+           or parse the JWT locally, depending on ``query_user_info``. An
+           invalid token is ignored, the request is processed as
+           unauthenticated (the authentication cookie is then used if present).
         2. ``unauthenticated_userid`` (auth cookie or header) — may contain a JSON
            blob with OIDC remember info (including ``access_token_expires``).
         3. Fallback to ``None`` (anonymous).
@@ -411,33 +479,28 @@ def create_get_user_from_request(
             openid_connect_configuration = settings.get("authentication", {}).get("openid_connect", {})
             openid_connect_enabled = openid_connect_configuration.get("enabled", False)
 
-            # Bearer token (OIDC JWT access token)
-            if (
-                openid_connect_enabled
-                and "Authorization" in request.headers
-                and request.headers["Authorization"].startswith("Bearer ")
-            ):
-                token = request.headers["Authorization"][7:]
-                client = oidc.get_oidc_client(request, request.host)
-
-                # Fetch userinfo from the provider (HTTP call)
-                if openid_connect_configuration.get("query_user_info", False):
-                    user_info = client.fetch_userinfo(token)
-                # Parse and validate the JWT locally (no HTTP call)
-                else:
-                    access_token = simple_openid_connect.data.JwtAccessToken.parse_jwt(
-                        token, client.provider_keys
-                    )
-                    access_token.validate_extern(
-                        issuer=client.provider_config.issuer,
-                        client_id=client.client_auth.client_id,
-                    )
-                    user_info = access_token
-
-                user_info_remember = {}
-                request.get_remember_from_user_info(user_info.dict(), user_info_remember)
+            # Bearer token (OIDC JWT access token), the authentication scheme is case-insensitive
+            authorization: str = request.headers.get("Authorization", "")
+            if openid_connect_enabled and authorization.lower().startswith("bearer "):
+                token = authorization[7:]
+                user_info = _get_user_info_from_bearer_token(
+                    oidc.get_oidc_client(request, request.host),
+                    bool(openid_connect_configuration.get("query_user_info", False)),
+                    token,
+                )
+                if user_info is not None:
+                    user_info_remember = {}
+                    try:
+                        request.get_remember_from_user_info(user_info, user_info_remember)
+                    except HTTPUnauthorized as exception:
+                        # The user information of the token cannot be used, here the client
+                        # effectively presented a Bearer credential, so add the challenge if
+                        # the hook didn't set its own one, the exception is re-raised as is
+                        if "WWW-Authenticate" not in exception.headers:
+                            exception.headers["WWW-Authenticate"] = 'Bearer error="invalid_token"'
+                        raise
             # Auth cookie / header (unauthenticated_userid)
-            elif username is None:
+            if user_info_remember is None and username is None:
                 username = request.unauthenticated_userid
 
             # Resolve the user from user_info_remember or username
@@ -609,12 +672,39 @@ def add_cors_route(
     config.add_view(view, route_name=name)
 
 
+def add_authentication_challenge(http_exception: HTTPException, request: pyramid.request.Request) -> None:
+    """
+    Add a `WWW-Authenticate` challenge to a 401 without one, according to the enabled schemes.
+
+    Only the schemes effectively configured are advertised, an other one would trigger a
+    useless browser credentials prompt or a failing authentication retry, and an already set
+    challenge, more precise, is never replaced.
+    """
+    if http_exception.status_code != 401 or "WWW-Authenticate" in http_exception.headers:
+        return
+
+    settings = request.registry.settings
+    authorization: str = request.headers.get("Authorization", "")
+    if authorization.lower().startswith("basic ") and (
+        settings.get("basicauth", "False").lower() in ("true", "yes", "1")
+    ):
+        # Give the Basic clients a way to prompt for new credentials
+        http_exception.headers["WWW-Authenticate"] = 'Basic realm="Access to the application"'
+    elif authorization.lower().startswith("bearer ") and (
+        settings.get("authentication", {}).get("openid_connect", {}).get("enabled", False)
+    ):
+        # Give the Bearer clients a way to discover the authentication mechanism, with the
+        # generic scheme, as the handler cannot tell if the token was effectively rejected
+        http_exception.headers["WWW-Authenticate"] = "Bearer"
+
+
 def error_handler(
     http_exception: HTTPException,
     request: pyramid.request.Request,
 ) -> pyramid.response.Response:
     """View callable for handling all the exceptions that are not already handled."""
     _LOG.warning("%s returned status code %s", request.url, http_exception.status_code)
+    add_authentication_challenge(http_exception, request)
     return set_common_headers(request, "error", Cache.PRIVATE_NO, http_exception)
 
 

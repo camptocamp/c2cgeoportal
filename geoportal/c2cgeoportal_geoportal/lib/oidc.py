@@ -106,7 +106,6 @@ def get_remember_from_user_info(
     :param user_info: The user info from the ID token or from the user info view according to the `query_user_info` configuration.
     :param remember_object: The object to fill, by default with the `username`, `email`, `settings_role` and `roles`,
         the corresponding field from `user_info` can be configured in `user_info_fields`.
-    :param settings: The OpenID Connect configuration.
     """
     settings_fields = (
         request.registry.settings.get("authentication", {})
@@ -132,13 +131,21 @@ def get_remember_from_user_info(
                 user_info_fields = [user_info_field_template]
 
             for user_info_field in user_info_fields:
-                if user_info_field not in user_info:
+                if user_info_field not in user_info or (
+                    # The username and the email are required by the user resolution
+                    field_ in ("username", "email") and user_info[user_info_field] is None
+                ):
                     _LOG.error(
-                        "Field '%s' not found in user info, available: %s.",
+                        "Field '%s' not usable in user info, available: %s.",
                         user_info_field,
                         ", ".join(user_info.keys()),
                     )
-                    raise HTTPInternalServerError(f"Field '{user_info_field}' not found in user info.")
+                    # The identity provider gave a credential that cannot be used for this
+                    # application, it's an unauthorized request and not a server error. The
+                    # Bearer challenge is added by the Bearer token call site, this hook also
+                    # runs on the login callback and the cookie refresh where there is no
+                    # Bearer credential for the client to retry
+                    raise HTTPUnauthorized("See server logs for details")
 
             user_info_value = (
                 user_info_field_template.format(**user_info)
