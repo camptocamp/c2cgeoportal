@@ -1,3 +1,7 @@
+##### 2.10.rc.250
+
+- Exclude the auto-incremented version from the checks patch [c2cgeoportal#13983](https://github.com/camptocamp/c2cgeoportal/pull/13983)
+
 ##### 2.10.rc.249
 
 - Fix mypy type argument of the restriction area count query [c2cgeoportal#13982](https://github.com/camptocamp/c2cgeoportal/pull/13982)
