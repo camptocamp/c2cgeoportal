@@ -43,13 +43,13 @@ camptocamp/geomapfish-config:latest:
   ubuntu_22_04/libgmp10: 2:6.2.1+dfsg-3ubuntu1
   ubuntu_22_04/libgnutls30: 3.7.3-4ubuntu1.9
   ubuntu_22_04/libgpg-error0: 1.43-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libhogweed6: 3.7.3-1build2
   ubuntu_22_04/libidn2-0: 2.3.2-2build1
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblz4-1: 1.9.3-2build2
   ubuntu_22_04/liblzma5: 5.2.5-2ubuntu1.2
   ubuntu_22_04/libmount1: 2.37.2-4ubuntu3.6
@@ -247,7 +247,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgsl27: 2.7.1+dfsg-3
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
   ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
@@ -269,10 +269,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libjs-jquery: 3.6.0+dfsg+~3.5.13-1
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
   ubuntu_22_04/liblcms2-2: 2.12~rc1-2ubuntu0.1
   ubuntu_22_04/libldap-2.5-0: 2.5.20+dfsg-0ubuntu0.22.04.1
@@ -632,7 +632,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgsl27: 2.7.1+dfsg-3
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
   ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
@@ -653,10 +653,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libjs-jquery: 3.6.0+dfsg+~3.5.13-1
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
   ubuntu_22_04/libldap-2.5-0: 2.5.20+dfsg-0ubuntu0.22.04.1
   ubuntu_22_04/libllvm15: 1:15.0.7-0ubuntu0.22.04.3
@@ -1012,7 +1012,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgsl27: 2.7.1+dfsg-3
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
   ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
@@ -1034,10 +1034,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libjs-jquery: 3.6.0+dfsg+~3.5.13-1
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
   ubuntu_22_04/liblcms2-2: 2.12~rc1-2ubuntu0.1
   ubuntu_22_04/libldap-2.5-0: 2.5.20+dfsg-0ubuntu0.22.04.1
@@ -1416,7 +1416,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgsl27: 2.7.1+dfsg-3
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
   ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
@@ -1443,13 +1443,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
   ubuntu_22_04/libjson-c5: 0.15-3~ubuntu1.22.04.2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
   ubuntu_22_04/libkmlbase1: 1.3.0-9
   ubuntu_22_04/libkmldom1: 1.3.0-9
   ubuntu_22_04/libkmlengine1: 1.3.0-9
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
   ubuntu_22_04/liblaszip8: 3.4.3-2
   ubuntu_22_04/liblcms2-2: 2.12~rc1-2ubuntu0.1
@@ -1859,7 +1859,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgsl27: 2.7.1+dfsg-3
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
   ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
@@ -1886,13 +1886,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
   ubuntu_22_04/libjson-c5: 0.15-3~ubuntu1.22.04.2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
   ubuntu_22_04/libkmlbase1: 1.3.0-9
   ubuntu_22_04/libkmldom1: 1.3.0-9
   ubuntu_22_04/libkmlengine1: 1.3.0-9
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
   ubuntu_22_04/liblaszip8: 3.4.3-2
   ubuntu_22_04/liblcms2-2: 2.12~rc1-2ubuntu0.1
@@ -2302,7 +2302,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgsl27: 2.7.1+dfsg-3
   ubuntu_22_04/libgslcblas0: 2.7.1+dfsg-3
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgstreamer-plugins-base1.0-0: 1.20.1-1ubuntu0.11
   ubuntu_22_04/libgstreamer1.0-0: 1.20.3-0ubuntu1.3
   ubuntu_22_04/libgudev-1.0-0: 1:237-2build1
@@ -2329,13 +2329,13 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
   ubuntu_22_04/libjson-c5: 0.15-3~ubuntu1.22.04.2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
   ubuntu_22_04/libkmlbase1: 1.3.0-9
   ubuntu_22_04/libkmldom1: 1.3.0-9
   ubuntu_22_04/libkmlengine1: 1.3.0-9
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
   ubuntu_22_04/liblaszip8: 3.4.3-2
   ubuntu_22_04/liblcms2-2: 2.12~rc1-2ubuntu0.1
@@ -2745,7 +2745,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/libgpm2: 1.20.7-10build1
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgraphviz-dev: 2.42.2-6ubuntu0.1
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgtk-3-0: 3.24.33-1ubuntu2.2
   ubuntu_22_04/libgtk-3-common: 3.24.33-1ubuntu2.2
   ubuntu_22_04/libgtk2.0-0: 2.24.33-2ubuntu2.1
@@ -2768,11 +2768,11 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
   ubuntu_22_04/libjson-c5: 0.15-3~ubuntu1.22.04.2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
   ubuntu_22_04/libkmod2: 29-1ubuntu1.1
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libksba8: 1.6.0-2ubuntu0.2
   ubuntu_22_04/liblab-gamut1: 2.42.2-6ubuntu0.1
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
@@ -3112,7 +3112,7 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/libgpg-error0: 1.43-3
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgraphviz-dev: 2.42.2-6ubuntu0.1
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgtk-3-0: 3.24.33-1ubuntu2.2
   ubuntu_22_04/libgtk-3-common: 3.24.33-1ubuntu2.2
   ubuntu_22_04/libgtk2.0-0: 2.24.33-2ubuntu2.1
@@ -3134,11 +3134,11 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
   ubuntu_22_04/libjson-c5: 0.15-3~ubuntu1.22.04.2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
   ubuntu_22_04/libkmod2: 29-1ubuntu1.1
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libksba8: 1.6.0-2ubuntu0.2
   ubuntu_22_04/liblab-gamut1: 2.42.2-6ubuntu0.1
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
@@ -3433,7 +3433,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/libgpg-error0: 1.43-3
   ubuntu_22_04/libgraphite2-3: 1.3.14-1ubuntu0.1
   ubuntu_22_04/libgraphviz-dev: 2.42.2-6ubuntu0.1
-  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libgssapi-krb5-2: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libgtk-3-0: 3.24.33-1ubuntu2.2
   ubuntu_22_04/libgtk-3-common: 3.24.33-1ubuntu2.2
   ubuntu_22_04/libgtk2.0-0: 2.24.33-2ubuntu2.1
@@ -3455,11 +3455,11 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/libjs-sphinxdoc: 4.3.2-1
   ubuntu_22_04/libjs-underscore: 1.13.2~dfsg-2
   ubuntu_22_04/libjson-c5: 0.15-3~ubuntu1.22.04.2
-  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libk5crypto3: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libkeyutils1: 1.6.1-2ubuntu3
   ubuntu_22_04/libkmod2: 29-1ubuntu1.1
-  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.12
-  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.12
+  ubuntu_22_04/libkrb5-3: 1.19.2-2ubuntu0.13
+  ubuntu_22_04/libkrb5support0: 1.19.2-2ubuntu0.13
   ubuntu_22_04/libksba8: 1.6.0-2ubuntu0.2
   ubuntu_22_04/liblab-gamut1: 2.42.2-6ubuntu0.1
   ubuntu_22_04/liblapack3: 3.10.0-2ubuntu1
