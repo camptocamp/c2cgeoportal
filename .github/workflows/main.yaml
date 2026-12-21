@@ -111,7 +111,8 @@ jobs:
       - run: make build-tools
 
       - run: make checks
-      - run: git diff --exit-code --patch > /tmp/checks.patch; git diff --color; git reset --hard || true
+      - run: >
+          git diff --exit-code --patch -- . ':(exclude)ci/ci.yaml' > /tmp/checks.patch; git diff --color; git reset --hard || true
         if: failure()
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
