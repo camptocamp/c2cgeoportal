@@ -298,7 +298,7 @@ class Layers:
 
     def _get_restriction_area_count_query(
         self, layer: "main.Layer"
-    ) -> sqlalchemy.orm.query.RowReturningQuery[int]:
+    ) -> sqlalchemy.orm.query.RowReturningQuery[tuple[int]]:
         """Build a query counting the restriction areas of the user's roles for the given layer."""
         from c2cgeoportal_commons.models.main import (  # noqa: PLC0415 # pylint: disable=import-outside-toplevel
             Layer,
