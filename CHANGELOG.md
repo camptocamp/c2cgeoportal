@@ -1,3 +1,7 @@
+##### 2.10.rc.254
+
+- Audit Dpkg 2.10 [c2cgeoportal#13990](https://github.com/camptocamp/c2cgeoportal/pull/13990)
+
 ##### 2.10.rc.253
 
 - Lock file maintenance (2.10) [c2cgeoportal#13978](https://github.com/camptocamp/c2cgeoportal/pull/13978)
