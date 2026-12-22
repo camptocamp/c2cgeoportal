@@ -1,3 +1,7 @@
+##### 2.10.rc.252
+
+- [Backport 2.10] Remove linux-libc-dev from the published images [c2cgeoportal#13920](https://github.com/camptocamp/c2cgeoportal/pull/13920)
+
 ##### 2.10.rc.251
 
 - Update dependency poetry-dynamic-versioning to v1.10.2 (2.10) [c2cgeoportal#13975](https://github.com/camptocamp/c2cgeoportal/pull/13975)
