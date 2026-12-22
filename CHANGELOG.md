@@ -1,3 +1,8 @@
+##### 2.9.0.702
+
+- Lock file maintenance (2.9) [c2cgeoportal#13977](https://github.com/camptocamp/c2cgeoportal/pull/13977)
+- Audit Dpkg 2.9 [c2cgeoportal#13989](https://github.com/camptocamp/c2cgeoportal/pull/13989)
+
 ##### 2.9.0.701
 
 - Update dependency terser to v5.51.4 (2.9) [c2cgeoportal#13974](https://github.com/camptocamp/c2cgeoportal/pull/13974)
