@@ -1,3 +1,7 @@
+##### 2.10.rc.251
+
+- Update dependency poetry-dynamic-versioning to v1.10.2 (2.10) [c2cgeoportal#13975](https://github.com/camptocamp/c2cgeoportal/pull/13975)
+
 ##### 2.10.rc.250
 
 - Exclude the auto-incremented version from the checks patch [c2cgeoportal#13983](https://github.com/camptocamp/c2cgeoportal/pull/13983)
