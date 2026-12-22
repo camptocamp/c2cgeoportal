@@ -1,3 +1,8 @@
+##### 2.9.0.701
+
+- Update dependency terser to v5.51.4 (2.9) [c2cgeoportal#13974](https://github.com/camptocamp/c2cgeoportal/pull/13974)
+- Add QGIS server 3.44 images [c2cgeoportal#13985](https://github.com/camptocamp/c2cgeoportal/pull/13985)
+
 ##### 2.9.0.700
 
 - Fix mypy type argument of the restriction area count query [c2cgeoportal#13981](https://github.com/camptocamp/c2cgeoportal/pull/13981)
