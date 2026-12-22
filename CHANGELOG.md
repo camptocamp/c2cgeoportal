@@ -1,3 +1,7 @@
+##### 2.7.1.397
+
+- Update CI dependencies (2.7) [c2cgeoportal#13970](https://github.com/camptocamp/c2cgeoportal/pull/13970)
+
 ##### 2.7.1.387
 
 - Audit Dpkg 2.7 [c2cgeoportal#13967](https://github.com/camptocamp/c2cgeoportal/pull/13967)
