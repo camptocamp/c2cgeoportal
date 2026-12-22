@@ -1,3 +1,8 @@
+##### 2.10.rc.253
+
+- Lock file maintenance (2.10) [c2cgeoportal#13978](https://github.com/camptocamp/c2cgeoportal/pull/13978)
+- Update c2cgeoform to 2.7.0 [c2cgeoportal#13997](https://github.com/camptocamp/c2cgeoportal/pull/13997)
+
 ##### 2.10.rc.252
 
 - [Backport 2.10] Remove linux-libc-dev from the published images [c2cgeoportal#13920](https://github.com/camptocamp/c2cgeoportal/pull/13920)
