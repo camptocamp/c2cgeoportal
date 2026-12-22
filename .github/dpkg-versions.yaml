@@ -4570,7 +4570,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libdrm2: 2.4.131-1
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
-  ubuntu_26_04/liberror-perl: 0.17030-1
+  ubuntu_26_04/liberror-perl: 0.17030-1ubuntu0.26.04.1
   ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
@@ -5249,7 +5249,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libdrm2: 2.4.131-1
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
-  ubuntu_26_04/liberror-perl: 0.17030-1
+  ubuntu_26_04/liberror-perl: 0.17030-1ubuntu0.26.04.1
   ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -5874,7 +5874,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libdrm2: 2.4.131-1
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
-  ubuntu_26_04/liberror-perl: 0.17030-1
+  ubuntu_26_04/liberror-perl: 0.17030-1ubuntu0.26.04.1
   ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
