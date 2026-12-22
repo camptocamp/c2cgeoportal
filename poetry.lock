@@ -444,14 +444,14 @@ pyyaml-include = ">=2.0"
 
 [[package]]
 name = "c2cgeoform"
-version = "2.5.1"
+version = "2.7.0"
 description = "c2cgeoform"
 optional = false
-python-versions = ">=3.11"
+python-versions = ">=3.13"
 groups = ["main"]
 files = [
-    {file = "c2cgeoform-2.5.1-py3-none-any.whl", hash = "sha256:f3ce96478bb2b179e7f571fa30ae887f74d48b1a988c7208ac8b458664e9d9bf"},
-    {file = "c2cgeoform-2.5.1.tar.gz", hash = "sha256:69c5d8f8919d144c107b6a189bb1f300fe0f5ebbabdf29bd381180e109a87c4e"},
+    {file = "c2cgeoform-2.7.0-py3-none-any.whl", hash = "sha256:46d5e3714ce55801dc141c3533a47822d34c269ab7c5648c7bed6060d34f59c9"},
+    {file = "c2cgeoform-2.7.0.tar.gz", hash = "sha256:498267b9103e7621f6c36bf9a549e2726e8956445b732924385e8f0088f0b063"},
 ]
 
 [package.dependencies]
@@ -463,18 +463,19 @@ geojson = "*"
 lingua = "*"
 pyproj = "*"
 pyramid = "*"
-pyramid-beaker = "*"
 pyramid-chameleon = "*"
 pyramid-jinja2 = "*"
 requests = "*"
 setuptools = "<81.0.0"
 shapely = "*"
-sqlalchemy = "*"
+sqlalchemy = "<2.2"
 zope-sqlalchemy = "*"
 
 [package.extras]
+psycopg-binary = ["psycopg-binary", "psycopg[binary]"]
 psycopg2 = ["psycopg2"]
 psycopg2-binary = ["psycopg2-binary"]
+upload = ["pyramid-beaker"]
 
 [[package]]
 name = "c2cwsgiutils"
@@ -3773,26 +3774,6 @@ webob = ">=1.8.3"
 "zope.interface" = ">=3.8.0"
 
 [[package]]
-name = "pyramid-beaker"
-version = "0.9"
-description = "Beaker session factory backend for Pyramid"
-optional = false
-python-versions = "*"
-groups = ["main"]
-files = [
-    {file = "pyramid_beaker-0.9-py3-none-any.whl", hash = "sha256:222da97b6507b39a02f5ecdb5dac92978729c56a3a3d80efe615f9443235a70a"},
-    {file = "pyramid_beaker-0.9.tar.gz", hash = "sha256:ccc513eb4cfb5b41657f29b6e6b28ca2bd7b3bf9fda91306a1029aee92d1cfa5"},
-]
-
-[package.dependencies]
-beaker = "*"
-pyramid = "*"
-
-[package.extras]
-docs = ["Sphinx", "docutils", "pylons-sphinx-themes"]
-testing = ["coverage", "nose"]
-
-[[package]]
 name = "pyramid-chameleon"
 version = "0.3"
 description = "pyramid_chameleon"
@@ -5449,4 +5430,4 @@ test = ["zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<4"
-content-hash = "95027a52c7fbb7b51e4ceb077dbc00f3aacf9c8c5a213cd517cff9707d5c21bf"
+content-hash = "b36855ad969ddb19b38f4b96d1f2f2032d88f75943e3debb4e1bf42bdac3b135"
