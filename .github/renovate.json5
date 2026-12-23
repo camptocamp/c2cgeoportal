@@ -234,19 +234,30 @@
       matchDepNames: ['psycopg2'],
     },
     /**
-     * Don't update requests on branch 2.8, the CVE-2026-25645 remediation (requests >= 2.33.0)
-     * requires Python >= 3.10 while the branch supports Python >= 3.9.2, < 3.11, so the security
-     * update cannot be resolved there and the poetry lock file artifact update of the Renovate
-     * pull requests always fails (closed pull requests #13279, #13297, #13432, #13634 and #13923).
+     * Don't update the root `pyproject.toml` requests on branch 2.8, the CVE-2026-25645 remediation
+     * (requests >= 2.33.0) requires Python >= 3.10 while the geoportal Poetry manifest supports
+     * Python >= 3.9.2, < 3.11, so the security update cannot be resolved there and the poetry lock
+     * file artifact update of the Renovate pull requests always fails (closed pull requests #13279,
+     * #13297, #13432, #13634 and #13923).
      * The vulnerability is a predictable temp file reuse in `requests.utils.extract_zipped_paths()`,
      * a utility function not used by c2cgeoportal, and the requirements.txt floors keep the version
      * updatable to >= 2.33.0 on the Python 3.10 images.
-     * The `force` is needed because vulnerability alert updates are merged with `force.enabled`
-     * and would otherwise override a plain `enabled: false`.
+     * requests 2.32.5 is the last release that still supports Python 3.9, so `constraintsFiltering`
+     * with the branch's minimum Python filters out every >= 2.33.0 candidate before the lock is
+     * attempted, which is what the previous `force.enabled: false` rule alone failed to do: it was
+     * merged on 2026-12-12 (#13926) yet Renovate still re-created the same unresolvable pull request
+     * (#14008) on 2026-12-23. Both mechanisms are kept, `force` also stops any non-security update.
+     * The rule is scoped to `pyproject.toml` (the conflicting geoportal manifest); the `doc` project
+     * runs Python >= 3.10 and may keep updating requests, so it is deliberately left out.
      */
     {
       matchDepNames: ['requests'],
       matchBaseBranches: ['2.8'],
+      matchFileNames: ['pyproject.toml'],
+      constraints: {
+        python: '3.9',
+      },
+      constraintsFiltering: 'strict',
       force: {
         enabled: false,
       },
