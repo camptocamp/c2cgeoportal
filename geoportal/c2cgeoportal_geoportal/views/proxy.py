@@ -28,12 +28,13 @@
 
 import logging
 import sys
-from typing import Any
+from typing import Any, cast
 
 import pyramid.request
 import pyramid.response
 import requests
 from pyramid.httpexceptions import HTTPBadGateway, exception_response
+from webob.headers import ResponseHeaders
 
 from c2cgeoportal_commons.lib.url import Url
 from c2cgeoportal_geoportal.lib.caching import get_region
@@ -266,9 +267,15 @@ class Proxy:
         return {k.lower(): str(v).lower() for k, v in params.items()}
 
     def get_headers(self) -> dict[str, str]:
-        headers: dict[str, str] = self.request.headers
-        if "Cookie" in headers:
-            headers.pop("Cookie")
-        if "Authorization" in headers:
-            headers.pop("Authorization")
-        return headers
+        # Build a case-insensitive copy of the request headers: the request headers themselves
+        # must stay untouched, some parts of the application still rely on them after the proxy
+        # call, and the case-insensitivity avoids a client-provided header sent with a different
+        # case to bypass the replacement by the trusted value, like the GeoServer identity
+        # headers, or to pass the case-sensitive headers whitelist
+        headers = ResponseHeaders(self.request.headers.items())
+        # The credentials must never reach the OGC server, and the GeoServer identity headers
+        # are only set by the application for an identified user, the client-provided ones
+        # are always dropped to not let an anonymous request impersonate another user
+        for header in ("Cookie", "Authorization", "Sec-Username", "Sec-Roles"):
+            headers.pop(header, None)
+        return cast("dict[str, str]", headers)

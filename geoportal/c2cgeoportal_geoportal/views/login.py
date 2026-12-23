@@ -41,6 +41,7 @@ import pyramid.response
 import simple_openid_connect.client
 from pyramid.httpexceptions import (
     HTTPBadRequest,
+    HTTPException,
     HTTPForbidden,
     HTTPFound,
     HTTPInternalServerError,
@@ -57,7 +58,7 @@ import c2cgeoportal_commons.lib.url
 from c2cgeoportal_commons import models
 from c2cgeoportal_commons.lib.email_ import send_email_config
 from c2cgeoportal_commons.models import static
-from c2cgeoportal_geoportal import is_allowed_url, is_valid_referrer
+from c2cgeoportal_geoportal import error_handler, is_allowed_url, is_valid_referrer
 from c2cgeoportal_geoportal.lib import get_setting, is_intranet, oauth2, oidc
 from c2cgeoportal_geoportal.lib.common_headers import Cache, set_common_headers
 from c2cgeoportal_geoportal.lib.functionality import get_functionality
@@ -97,24 +98,168 @@ class Login:
 
     @forbidden_view_config(renderer="login.html")  # type: ignore[untyped-decorator]
     def loginform403(self) -> dict[str, Any] | pyramid.response.Response:
+        try:
+            return self._loginform403()
+        except HTTPException as exception:
+            # This view is itself an exception view, an exception raised here, like a 401
+            # raised during the resolution of the user, would escape the exception handlers
+            # and return without the CORS and common headers; the error handler is called
+            # directly to also get its authentication challenge when the exception has none
+            return self._vary_login_detection(error_handler(exception, self.request))
+
+    def _loginform403(self) -> dict[str, Any] | pyramid.response.Response:
+        """Build the response of the forbidden view."""
+        # The exception view machinery stores the handled exception on the request; a 403
+        # with a challenge comes from the resolution of the user, like the `insufficient_scope`
+        # error of the identity provider, and must keep its status and challenge, the
+        # resolution itself is no more available here as it was cached as no user
+        original_exception = self.request.exception if hasattr(self.request, "exception") else None
+        if isinstance(original_exception, HTTPForbidden) and "WWW-Authenticate" in original_exception.headers:
+            return self._vary_login_detection(
+                set_common_headers(self.request, "error", Cache.PRIVATE_NO, original_exception)
+            )
+
         if self.request.authenticated_userid is not None:
-            return HTTPForbidden()
+            # The user is identified by its session cookie but doesn't have the permission,
+            # a 401 would incorrectly ask the client to authenticate again. The lookup of the
+            # authenticated user id can also raise an exception as it resolves the user
+            return self._vary_login_detection(
+                set_common_headers(self.request, "error", Cache.PRIVATE_NO, HTTPForbidden())
+            )
 
         if self.authentication_settings.get("openid_connect", {}).get("enabled", False):
-            return HTTPFound(
-                location=self.request.route_url(
-                    "oidc_login",
-                    _query={"came_from": f"{self.request.path}?{urllib.parse.urlencode(self.request.GET)}"},
-                ),
+            # Only a user resolved from a Bearer token can give an identified user here, the
+            # cookie users have an authenticated user id, and the unauthenticated user id of
+            # the Basic authentication is set even with a rejected password, so the
+            # resolution must be limited to the Bearer requests
+            authorization: str = self.request.headers.get("Authorization", "")
+            if authorization.lower().startswith("bearer ") and self.request.user is not None:
+                # The user is identified by its Bearer token but doesn't have the permission,
+                # a 401 would incorrectly ask the client to authenticate again
+                return self._vary_login_detection(
+                    set_common_headers(self.request, "error", Cache.PRIVATE_NO, HTTPForbidden())
+                )
+
+            if self._is_xhr():
+                # A fetch/XHR request cannot use the redirect to the identity provider: the
+                # browser follows it to the external IdP and fails with an opaque network error
+                # (the client then cannot detect that the user is not logged in). Native Bearer
+                # clients, like QGIS, cannot use an HTML login at all. Respond with a real 401
+                # and the CORS headers instead. The invalid_token challenge is added by the
+                # user resolution when it effectively rejects a Bearer token, here the token
+                # cannot be distinguished from an invalid referrer.
+                # A client that tried the Basic scheme must be able to prompt for new
+                # credentials only when this scheme is enabled, the others get the Bearer
+                # challenge, an other one would trigger a useless browser credentials prompt
+                basicauth_enabled: bool = self.request.registry.settings.get(
+                    "basicauth", "False"
+                ).lower() in ("true", "yes", "1")
+                challenge = (
+                    'Basic realm="Access to the application"'
+                    if basicauth_enabled and authorization.lower().startswith("basic ")
+                    else "Bearer"
+                )
+                return self._vary_login_detection(
+                    set_common_headers(
+                        self.request,
+                        "error",
+                        Cache.PRIVATE_NO,
+                        HTTPUnauthorized(
+                            "See server logs for details",
+                            headers=[("WWW-Authenticate", challenge)],
+                        ),
+                    )
+                )
+            return self._vary_login_detection(
+                set_common_headers(
+                    self.request,
+                    "login",
+                    Cache.PRIVATE_NO,
+                    HTTPFound(
+                        location=self.request.route_url("oidc_login", _query={"came_from": self._came_from()})
+                    ),
+                )
             )
 
         set_common_headers(self.request, "login", Cache.PRIVATE_NO)
 
         return {
             "lang": self.lang,
-            "login_params": {"came_from": f"{self.request.path}?{urllib.parse.urlencode(self.request.GET)}"},
+            "login_params": {"came_from": self._came_from()},
             "two_fa": self.two_factor_auth,
         }
+
+    def _vary_login_detection(self, response: pyramid.response.Response) -> pyramid.response.Response:
+        """
+        Add the headers used to distinguish a fetch/XHR request from a navigation to the Vary.
+
+        Without them, the cached redirect of a navigation could be served to a subsequent
+        XMLHttpRequest, reproducing the CORS failure that the 401 response avoids. The
+        resolution of the user also depends on the referrer, which then has to vary too.
+        """
+        response.vary = *(response.vary or ()), "Sec-Fetch-Mode", "X-Requested-With", "Accept", "Referer"
+        return response
+
+    def _is_xhr(self) -> bool:
+        """Tell whether the request is a fetch/XHR/Bearer client request and not a navigation."""
+        sec_fetch_mode: str | None = self.request.headers.get("Sec-Fetch-Mode")
+        if sec_fetch_mode is not None:
+            return sec_fetch_mode != "navigate"
+        # Android WebViews add the application package name to the X-Requested-With header of
+        # their ordinary navigations, only the XMLHttpRequest value identifies an XHR request
+        x_requested_with: str = self.request.headers.get("X-Requested-With", "")
+        if x_requested_with.lower() == "xmlhttprequest":
+            return True
+        authorization: str = self.request.headers.get("Authorization", "")
+        if authorization.lower().startswith("bearer "):
+            return True
+        # Clients without the Fetch Metadata request headers, like on some old browsers: a
+        # navigation accepts text/html, the XMLHttpRequest and fetch requests used by the
+        # applications don't, a request that accepts text/html is then still redirected to the
+        # login. But a link navigation never sends an Origin header while a cross-origin fetch
+        # does, and HTML form submissions are limited to the GET and POST methods with a form
+        # content type, so a cross-origin GET or a cross-origin POST that is not a form
+        # submission is a fetch request even when it accepts text/html
+        if not self._accepts_html():
+            return True
+        if "Origin" not in self.request.headers:
+            return False
+        if self.request.method == "POST":
+            content_type: str = self.request.headers.get("Content-Type", "")
+            # Compare the exact media type, without the parameters, `text/plain+json` is not
+            # the `text/plain` form encoding, and a fetch request with a string body sends
+            # `text/plain` with a charset parameter, the HTML form encoding being bare. The
+            # URL-encoded form encoding is bare too, `fetch` adds a charset to a URLSearchParams
+            # body, while the multipart form always has its boundary parameter
+            media_type = content_type.partition(";")[0].strip().lower()
+            if media_type in ("text/plain", "application/x-www-form-urlencoded"):
+                return ";" in content_type
+            return media_type != "multipart/form-data"
+        return True
+
+    def _accepts_html(self) -> bool:
+        """Tell whether the request Accept header effectively accepts the text/html media type."""
+        for media_range in self.request.headers.get("Accept", "").split(","):
+            media_type, _, parameters = media_range.partition(";")
+            if media_type.strip().lower() != "text/html":
+                continue
+            for parameter in parameters.split(";"):
+                name, _, value = parameter.partition("=")
+                if name.strip().lower() != "q":
+                    continue
+                try:
+                    # A media range with an explicitly rejected quality is not accepted
+                    return float(value) > 0
+                except ValueError:
+                    # Malformed quality value, keep the default of accepting the media type
+                    return True
+            return True
+        return False
+
+    def _came_from(self) -> str:
+        """Build the ``came_from`` login parameter from the current request."""
+        query_string = urllib.parse.urlencode(self.request.GET)
+        return f"{self.request.path}?{query_string}" if query_string else self.request.path
 
     @view_config(route_name="loginform", renderer="login.html")  # type: ignore[untyped-decorator]
     def loginform(self) -> dict[str, Any]:

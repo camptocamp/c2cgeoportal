@@ -50,9 +50,19 @@ def restrict_headers(headers: dict[str, str], whitelist: list[str], blacklist: l
     """
     Filter headers with a whitelist then a blacklist.
 
+    The HTTP header names are case-insensitive, and the header name normalizations are not
+    the same everywhere, the configured lists and the header names are then matched without
+    taking the case into account, otherwise the proxy identity headers could be dropped by a
+    whitelist written with an other case, like `Sec-Username` and `Sec-Roles`.
+
     Some default pyramid headers will be added back by pyramid.
     """
     if len(whitelist) > 0:
-        headers = {key: value for key, value in headers.items() if key in whitelist}
+        allowed = {key.lower() for key in whitelist}
+        headers = {key: value for key, value in headers.items() if key.lower() in allowed}
 
-    return {key: value for key, value in headers.items() if key not in blacklist}
+    if len(blacklist) > 0:
+        blocked = {key.lower() for key in blacklist}
+        headers = {key: value for key, value in headers.items() if key.lower() not in blocked}
+
+    return headers

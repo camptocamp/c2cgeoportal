@@ -269,6 +269,37 @@ class TestMapserverproxyView(TestCase):
         response = MapservProxy(request).proxy()
         assert response.status_code == 200
 
+    def test_get_headers_does_not_mutate_request(self) -> None:
+        from c2cgeoportal_geoportal.views.mapserverproxy import MapservProxy
+
+        request = self._create_dummy_request(username="__test_user1")
+        request.headers["Cookie"] = "auth_tkt=xyz"
+        request.headers["Authorization"] = "Bearer xyz"
+
+        request.headers["Sec-Username"] = "__test_user2"
+        request.headers["sec-roles"] = "__test_role2"
+
+        headers = MapservProxy(request).get_headers()
+
+        # The credentials and the GeoServer identity headers provided by the client are not
+        # forwarded, the identity headers are only set back by the application for an
+        # identified user, an anonymous request cannot impersonate another user
+        assert "Cookie" not in headers
+        assert "Authorization" not in headers
+        assert "Sec-Username" not in headers
+        assert "sec-roles" not in headers
+        # But the request headers are untouched, the application still uses them after
+        # the proxy call, like the forbidden view detecting a Bearer client request
+        assert request.headers["Cookie"] == "auth_tkt=xyz"
+        assert request.headers["Authorization"] == "Bearer xyz"
+        assert request.headers["Sec-Username"] == "__test_user2"
+
+        # The headers are case-insensitive, the identity header set by the GeoServer flow
+        # replaces the one provided by the client, whatever the case used by the client
+        headers["sec-username"] = "__test_user1"
+        assert headers["Sec-Username"] == "__test_user1"
+        assert len([key for key in headers if key.lower() == "sec-username"]) == 1
+
     def test_ogcapi_mapserver_landing(self) -> None:
         from unittest.mock import MagicMock, patch
 
