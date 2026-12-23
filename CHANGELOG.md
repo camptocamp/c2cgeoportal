@@ -1,3 +1,7 @@
+##### 2.9.0.705
+
+- Geoportal: Remove the vulnerable tar dependency of qruri [c2cgeoportal#13998](https://github.com/camptocamp/c2cgeoportal/pull/13998)
+
 ##### 2.9.0.704
 
 - Audit Dpkg 2.9 [c2cgeoportal#14002](https://github.com/camptocamp/c2cgeoportal/pull/14002)
