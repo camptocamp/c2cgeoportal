@@ -1,3 +1,7 @@
+##### 2.9.0.704
+
+- Audit Dpkg 2.9 [c2cgeoportal#14002](https://github.com/camptocamp/c2cgeoportal/pull/14002)
+
 ##### 2.9.0.703
 
 - Update dependency docutils to v0.23.1 [SECURITY] (2.9) [c2cgeoportal#13995](https://github.com/camptocamp/c2cgeoportal/pull/13995)
