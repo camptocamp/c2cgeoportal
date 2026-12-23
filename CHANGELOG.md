@@ -1,3 +1,8 @@
+##### 2.8.1.448
+
+- Update CI dependencies (2.8) [c2cgeoportal#13972](https://github.com/camptocamp/c2cgeoportal/pull/13972)
+- Lock file maintenance (2.8) [c2cgeoportal#13976](https://github.com/camptocamp/c2cgeoportal/pull/13976)
+
 ##### 2.8.1.447
 
 - Audit Dpkg 2.8 [c2cgeoportal#14001](https://github.com/camptocamp/c2cgeoportal/pull/14001)
