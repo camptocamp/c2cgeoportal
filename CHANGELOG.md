@@ -1,3 +1,7 @@
+##### 2.10.rc.255
+
+- Update dependency docutils to v0.23.1 [SECURITY] (2.10) [c2cgeoportal#13996](https://github.com/camptocamp/c2cgeoportal/pull/13996)
+
 ##### 2.10.rc.254
 
 - Audit Dpkg 2.10 [c2cgeoportal#13990](https://github.com/camptocamp/c2cgeoportal/pull/13990)
