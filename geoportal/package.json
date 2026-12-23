@@ -54,5 +54,10 @@
     "webpack-cli": "5.1.4",
     "webpack-dev-server": "5.2.7",
     "webpack-merge": "6.0.1"
+  },
+  "overrides": {
+    "qruri": {
+      "canvas": "3.2.5"
+    }
   }
 }
