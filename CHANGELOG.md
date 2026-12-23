@@ -1,3 +1,7 @@
+##### 2.8.1.449
+
+- Update dependency docutils to v0.23.1 [SECURITY] (2.8) [c2cgeoportal#13994](https://github.com/camptocamp/c2cgeoportal/pull/13994)
+
 ##### 2.8.1.448
 
 - Update CI dependencies (2.8) [c2cgeoportal#13972](https://github.com/camptocamp/c2cgeoportal/pull/13972)
