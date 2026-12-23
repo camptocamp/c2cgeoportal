@@ -1,3 +1,7 @@
+##### 2.9.0.706
+
+- Rename the QGIS server version 3.44-gdal3.10 to 3.44-gdal3.11 [c2cgeoportal#14005](https://github.com/camptocamp/c2cgeoportal/pull/14005)
+
 ##### 2.9.0.705
 
 - Geoportal: Remove the vulnerable tar dependency of qruri [c2cgeoportal#13998](https://github.com/camptocamp/c2cgeoportal/pull/13998)
