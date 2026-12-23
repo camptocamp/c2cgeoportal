@@ -1,3 +1,7 @@
+##### 2.10.rc.257
+
+- [Backport 2.10] Geoportal: Remove the vulnerable tar dependency of qruri [c2cgeoportal#14007](https://github.com/camptocamp/c2cgeoportal/pull/14007)
+
 ##### 2.10.rc.256
 
 - Audit Dpkg 2.10 [c2cgeoportal#14003](https://github.com/camptocamp/c2cgeoportal/pull/14003)
