@@ -27,15 +27,15 @@ camptocamp/geomapfish-config:latest:
   ubuntu_22_04/libaudit1: 1:3.0.7-1ubuntu0.1
   ubuntu_22_04/libblkid1: 2.37.2-4ubuntu3.6
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcom-err2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libcrypt1: 1:4.4.27-1
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdebconfclient0: 0.261ubuntu1
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libffi8: 3.4.2-4
   ubuntu_22_04/libgcc-s1: 12.3.0-1ubuntu1~22.04.5
@@ -180,10 +180,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcap2-bin: 1:2.44-1ubuntu0.22.04.3
@@ -214,8 +214,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libevdev2: 1.12.1+dfsg-1
   ubuntu_22_04/libexiv2-27: 0.27.5-3ubuntu1.3
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libfcgi0ldbl: 2.4.2-2ubuntu0.1
   ubuntu_22_04/libffi8: 3.4.2-4
@@ -566,10 +566,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcap2-bin: 1:2.44-1ubuntu0.22.04.3
@@ -600,8 +600,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libevdev2: 1.12.1+dfsg-1
   ubuntu_22_04/libexiv2-27: 0.27.5-3ubuntu1.3
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libfcgi0ldbl: 2.4.2-2ubuntu0.1
   ubuntu_22_04/libffi8: 3.4.2-4
@@ -945,10 +945,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcap2-bin: 1:2.44-1ubuntu0.22.04.3
@@ -979,8 +979,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libevdev2: 1.12.1+dfsg-1
   ubuntu_22_04/libexiv2-27: 0.27.5-3ubuntu1.3
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libfcgi0ldbl: 2.4.2-2ubuntu0.1
   ubuntu_22_04/libffi8: 3.4.2-4
@@ -1339,10 +1339,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcap2-bin: 1:2.44-1ubuntu0.22.04.3
@@ -1378,8 +1378,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libevdev2: 1.12.1+dfsg-1
   ubuntu_22_04/libexiv2-27: 0.27.5-3ubuntu1.3
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libfcgi0ldbl: 2.4.2-2ubuntu0.1
   ubuntu_22_04/libffi8: 3.4.2-4
@@ -1782,10 +1782,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcap2-bin: 1:2.44-1ubuntu0.22.04.3
@@ -1821,8 +1821,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libevdev2: 1.12.1+dfsg-1
   ubuntu_22_04/libexiv2-27: 0.27.5-3ubuntu1.3
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libfcgi0ldbl: 2.4.2-2ubuntu0.1
   ubuntu_22_04/libffi8: 3.4.2-4
@@ -2225,10 +2225,10 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
   ubuntu_22_04/libcap2: 1:2.44-1ubuntu0.22.04.3
   ubuntu_22_04/libcap2-bin: 1:2.44-1ubuntu0.22.04.3
@@ -2264,8 +2264,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libevdev2: 1.12.1+dfsg-1
   ubuntu_22_04/libexiv2-27: 0.27.5-3ubuntu1.3
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libfcgi0ldbl: 2.4.2-2ubuntu0.1
   ubuntu_22_04/libffi8: 3.4.2-4
@@ -2684,10 +2684,10 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcairo-gobject2: 1.16.0-5ubuntu2.1
   ubuntu_22_04/libcairo2: 1.16.0-5ubuntu2.1
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
@@ -2718,8 +2718,8 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/libelf1: 0.186-1ubuntu0.2
   ubuntu_22_04/libepoxy0: 1.5.10-1
   ubuntu_22_04/liberror-perl: 0.17029-1ubuntu0.22.04.1
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libffi8: 3.4.2-4
   ubuntu_22_04/libfontconfig1: 2.13.1-4.2ubuntu5
@@ -3058,10 +3058,10 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcairo-gobject2: 1.16.0-5ubuntu2.1
   ubuntu_22_04/libcairo2: 1.16.0-5ubuntu2.1
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
@@ -3086,8 +3086,8 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/libdrm-common: 2.4.113-2~ubuntu0.22.04.1
   ubuntu_22_04/libdrm2: 2.4.113-2~ubuntu0.22.04.1
   ubuntu_22_04/libepoxy0: 1.5.10-1
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libffi8: 3.4.2-4
   ubuntu_22_04/libfontconfig1: 2.13.1-4.2ubuntu5
@@ -3379,10 +3379,10 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/libbrotli1: 1.0.9-2ubuntu0.1
   ubuntu_22_04/libbsd0: 0.11.5-1
   ubuntu_22_04/libbz2-1.0: 1.0.8-5ubuntu0.1
-  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6: 2.35-0ubuntu3.19
-  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.19
+  ubuntu_22_04/libc-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc-dev-bin: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6: 2.35-0ubuntu3.20
+  ubuntu_22_04/libc6-dev: 2.35-0ubuntu3.20
   ubuntu_22_04/libcairo-gobject2: 1.16.0-5ubuntu2.1
   ubuntu_22_04/libcairo2: 1.16.0-5ubuntu2.1
   ubuntu_22_04/libcap-ng0: 0.7.9-2.2build3
@@ -3407,8 +3407,8 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/libdrm-common: 2.4.113-2~ubuntu0.22.04.1
   ubuntu_22_04/libdrm2: 2.4.113-2~ubuntu0.22.04.1
   ubuntu_22_04/libepoxy0: 1.5.10-1
-  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.13
-  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.13
+  ubuntu_22_04/libexpat1: 2.4.7-1ubuntu0.14
+  ubuntu_22_04/libexpat1-dev: 2.4.7-1ubuntu0.14
   ubuntu_22_04/libext2fs2: 1.46.5-2ubuntu1.2
   ubuntu_22_04/libffi8: 3.4.2-4
   ubuntu_22_04/libfontconfig1: 2.13.1-4.2ubuntu5
