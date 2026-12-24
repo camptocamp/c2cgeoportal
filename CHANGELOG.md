@@ -1,3 +1,7 @@
+##### 2.8.1.450
+
+- Audit Dpkg 2.8 [c2cgeoportal#14015](https://github.com/camptocamp/c2cgeoportal/pull/14015)
+
 ##### 2.8.1.449
 
 - Update dependency docutils to v0.23.1 [SECURITY] (2.8) [c2cgeoportal#13994](https://github.com/camptocamp/c2cgeoportal/pull/13994)
