@@ -1,3 +1,7 @@
+##### 2.9.0.707
+
+- Update dependency ujson to v6 [SECURITY] (2.9) [c2cgeoportal#14013](https://github.com/camptocamp/c2cgeoportal/pull/14013)
+
 ##### 2.9.0.706
 
 - Rename the QGIS server version 3.44-gdal3.10 to 3.44-gdal3.11 [c2cgeoportal#14005](https://github.com/camptocamp/c2cgeoportal/pull/14005)
