@@ -83,11 +83,11 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
   ubuntu_26_04/libbz2-dev: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
   ubuntu_26_04/libcfitsio-dev: 4.6.3-1
   ubuntu_26_04/libcfitsio10t64: 4.6.3-1
@@ -104,8 +104,8 @@ camptocamp/geomapfish-config:latest:
   ubuntu_26_04/libdeflate-dev: 1.23-2ubuntu1
   ubuntu_26_04/libdeflate0: 1.23-2ubuntu1
   ubuntu_26_04/libevent-2.1-7t64: 2.1.12-stable-10ubuntu0.3
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libexprtk-dev: 0.0.3-4
   ubuntu_26_04/libext2fs-dev: 1.47.2-3ubuntu4
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
@@ -465,11 +465,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -508,8 +508,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -988,11 +988,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -1031,8 +1031,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.2-gdal3.13:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -1511,11 +1511,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -1554,8 +1554,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -2034,11 +2034,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -2077,8 +2077,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis4.4-gdal3.13:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -2557,11 +2557,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -2600,8 +2600,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -3082,11 +3082,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -3128,8 +3128,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgislr-debug:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -3603,9 +3603,9 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libbrotli1: 1.1.0-2ubuntu0.1
   ubuntu_24_04/libbsd0: 0.12.1-1build1.1
   ubuntu_24_04/libbz2-1.0: 1.0.8-5.1ubuntu0.1
-  ubuntu_24_04/libc-bin: 2.39-0ubuntu8.13
-  ubuntu_24_04/libc-dev-bin: 2.39-0ubuntu8.13
-  ubuntu_24_04/libc6: 2.39-0ubuntu8.13
+  ubuntu_24_04/libc-bin: 2.39-0ubuntu8.14
+  ubuntu_24_04/libc-dev-bin: 2.39-0ubuntu8.14
+  ubuntu_24_04/libc6: 2.39-0ubuntu8.14
   ubuntu_24_04/libcap-ng0: 0.8.4-2build2
   ubuntu_24_04/libcap2: 1:2.66-5ubuntu2.4
   ubuntu_24_04/libcap2-bin: 1:2.66-5ubuntu2.4
@@ -3635,7 +3635,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgisltr:
   ubuntu_24_04/libelf1t64: 0.190-1.1ubuntu0.2
   ubuntu_24_04/libevdev2: 1.13.1+dfsg-1build1
   ubuntu_24_04/libexiv2-27: 0.27.6-1ubuntu0.3
-  ubuntu_24_04/libexpat1: 2.6.1-2ubuntu0.9
+  ubuntu_24_04/libexpat1: 2.6.1-2ubuntu0.10
   ubuntu_24_04/libext2fs2t64: 1.47.0-2.4~exp1ubuntu4.1
   ubuntu_24_04/libfcgi0t64: 2.4.2-2.1ubuntu0.24.04.1
   ubuntu_24_04/libffi8: 3.4.6-1build1
@@ -4008,11 +4008,11 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo-gobject2: 1.18.4-3
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
@@ -4051,8 +4051,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgismaster:
   ubuntu_26_04/libevdev2: 1.13.6+dfsg-1
   ubuntu_26_04/libexiv2-28: 0.28.8+dfsg-1
   ubuntu_26_04/libexiv2-data: 0.28.8+dfsg-1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libfcgi0t64: 2.4.5-0.1build2
   ubuntu_26_04/libffi8: 3.5.2-4
@@ -4540,11 +4540,11 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-dev-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6-dev: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
   ubuntu_26_04/libcap2: 1:2.75-10ubuntu2
@@ -4571,8 +4571,8 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
   ubuntu_26_04/liberror-perl: 0.17030-1ubuntu0.26.04.1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
-  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
+  ubuntu_26_04/libexpat1-dev: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
   ubuntu_26_04/libfontconfig1: 2.17.1-3ubuntu1
@@ -5226,9 +5226,9 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
   ubuntu_26_04/libcares2: 1.34.6-1ubuntu0.2
@@ -5250,7 +5250,7 @@ camptocamp/geomapfish:latest:
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
   ubuntu_26_04/liberror-perl: 0.17030-1ubuntu0.26.04.1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
   ubuntu_26_04/libfontconfig1: 2.17.1-3ubuntu1
@@ -5851,9 +5851,9 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libbrotli1: 1.2.0-3ubuntu0.1
   ubuntu_26_04/libbsd0: 0.12.2-2build2
   ubuntu_26_04/libbz2-1.0: 1.0.8-6ubuntu0.1
-  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.8
-  ubuntu_26_04/libc6: 2.43-2ubuntu2.8
+  ubuntu_26_04/libc-bin: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc-gconv-modules-extra: 2.43-2ubuntu2.9
+  ubuntu_26_04/libc6: 2.43-2ubuntu2.9
   ubuntu_26_04/libcairo2: 1.18.4-3
   ubuntu_26_04/libcap-ng0: 0.8.5-4build5
   ubuntu_26_04/libcares2: 1.34.6-1ubuntu0.2
@@ -5875,7 +5875,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_26_04/libedit2: 3.1-20251016-1
   ubuntu_26_04/libelf1t64: 0.194-4
   ubuntu_26_04/liberror-perl: 0.17030-1ubuntu0.26.04.1
-  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.5
+  ubuntu_26_04/libexpat1: 2.7.4-1ubuntu0.6
   ubuntu_26_04/libext2fs2t64: 1.47.2-3ubuntu4
   ubuntu_26_04/libffi8: 3.5.2-4
   ubuntu_26_04/libfontconfig1: 2.17.1-3ubuntu1
