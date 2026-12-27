@@ -1,3 +1,7 @@
+##### 2.10.rc.259
+
+- Audit Dpkg 2.10 [c2cgeoportal#14017](https://github.com/camptocamp/c2cgeoportal/pull/14017)
+
 ##### 2.10.rc.258
 
 - [Backport 2.10] Rename the QGIS server version 3.44-gdal3.10 to 3.44-gdal3.11 [c2cgeoportal#14010](https://github.com/camptocamp/c2cgeoportal/pull/14010)
