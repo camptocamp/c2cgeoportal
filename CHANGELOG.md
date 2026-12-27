@@ -1,3 +1,7 @@
+##### 2.9.0.708
+
+- Audit Dpkg 2.9 [c2cgeoportal#14016](https://github.com/camptocamp/c2cgeoportal/pull/14016)
+
 ##### 2.9.0.707
 
 - Update dependency ujson to v6 [SECURITY] (2.9) [c2cgeoportal#14013](https://github.com/camptocamp/c2cgeoportal/pull/14013)
