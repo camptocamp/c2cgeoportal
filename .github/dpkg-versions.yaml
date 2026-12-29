@@ -11,7 +11,7 @@ camptocamp/geomapfish-config:latest:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -56,8 +56,8 @@ camptocamp/geomapfish-config:latest:
   ubuntu_22_04/libcrypt1: 1:4.4.27-1
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdebconfclient0: 0.261ubuntu1
   ubuntu_22_04/libdeflate0: 1.10-2
@@ -180,7 +180,7 @@ camptocamp/geomapfish-config:latest:
   ubuntu_22_04/libxml2: 2.9.13+dfsg-1ubuntu0.14
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -205,7 +205,7 @@ camptocamp/geomapfish-config:latest:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-setuptools: 59.6.0-1.2ubuntu0.22.04.4
@@ -241,7 +241,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -297,8 +297,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
   ubuntu_22_04/libdebconfclient0: 0.261ubuntu1
@@ -542,7 +542,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzip4: 1.7.3-1ubuntu2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -567,7 +567,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pyqt5: 5.15.6+dfsg-1ubuntu3
@@ -622,7 +622,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -678,8 +678,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
   ubuntu_22_04/libdebconfclient0: 0.261ubuntu1
@@ -917,7 +917,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.6:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzip4: 1.7.3-1ubuntu2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -996,7 +996,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -1052,8 +1052,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
   ubuntu_22_04/libdebconfclient0: 0.261ubuntu1
@@ -1297,7 +1297,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzip4: 1.7.3-1ubuntu2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -1322,7 +1322,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.28-gdal3.7:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pyqt5: 5.15.6+dfsg-1ubuntu3
@@ -1377,7 +1377,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -1443,8 +1443,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdav1d5: 0.9.2-1ubuntu0.1
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
@@ -1731,7 +1731,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzip4: 1.7.3-1ubuntu2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -1758,7 +1758,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pyqt5: 5.15.6+dfsg-1ubuntu3
@@ -1815,7 +1815,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -1881,8 +1881,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdav1d5: 0.9.2-1ubuntu0.1
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
@@ -2169,7 +2169,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzip4: 1.7.3-1ubuntu2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -2196,7 +2196,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.7:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pyqt5: 5.15.6+dfsg-1ubuntu3
@@ -2253,7 +2253,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
   ubuntu_22_04/cpp: 4:11.2.0-1ubuntu1
   ubuntu_22_04/cpp-11: 11.4.0-1ubuntu1~22.04.5
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/debconf: 1.5.79ubuntu1
   ubuntu_22_04/debianutils: 5.5-1ubuntu2
@@ -2319,8 +2319,8 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libctf-nobfd0: 2.38-4ubuntu2.14
   ubuntu_22_04/libctf0: 2.38-4ubuntu2.14
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdav1d5: 0.9.2-1ubuntu0.1
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
@@ -2607,7 +2607,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzip4: 1.7.3-1ubuntu2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -2634,7 +2634,7 @@ camptocamp/geomapfish-qgisserver:gmflatest-qgis3.34-gdal3.8:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pyqt5: 5.15.6+dfsg-1ubuntu3
@@ -2689,7 +2689,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/bsdutils: 1:2.37.2-4ubuntu3.6
   ubuntu_22_04/ca-certificates: 20261130ubuntu0.22.04.1
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/cython3: 0.29.28-1ubuntu3
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/dbus: 1.12.20-2ubuntu4.3
@@ -2773,8 +2773,8 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/libcrypt1: 1:4.4.27-1
   ubuntu_22_04/libcryptsetup12: 2:2.4.3-1ubuntu1.3
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdatrie1: 0.2.13-2
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
@@ -2975,7 +2975,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libyaml-0-2: 0.2.2-1build2
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -3012,7 +3012,7 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pip-whl: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
@@ -3051,15 +3051,15 @@ camptocamp/geomapfish-tools:latest:
   ubuntu_22_04/unzip: 6.0-26ubuntu3.2
   ubuntu_22_04/usrmerge: 25ubuntu2
   ubuntu_22_04/util-linux: 2.37.2-4ubuntu3.6
-  ubuntu_22_04/vim: 2:8.2.3995-1ubuntu2.37
+  ubuntu_22_04/vim: 2:8.2.3995-1ubuntu2.38
   ubuntu_22_04/vim-addon-manager: 0.5.10
-  ubuntu_22_04/vim-common: 2:8.2.3995-1ubuntu2.37
+  ubuntu_22_04/vim-common: 2:8.2.3995-1ubuntu2.38
   ubuntu_22_04/vim-editorconfig: 0.3.3+dfsg-2.1
-  ubuntu_22_04/vim-nox: 2:8.2.3995-1ubuntu2.37
-  ubuntu_22_04/vim-runtime: 2:8.2.3995-1ubuntu2.37
+  ubuntu_22_04/vim-nox: 2:8.2.3995-1ubuntu2.38
+  ubuntu_22_04/vim-runtime: 2:8.2.3995-1ubuntu2.38
   ubuntu_22_04/x11-common: 1:7.7+23ubuntu2
   ubuntu_22_04/xkb-data: 2.33-1
-  ubuntu_22_04/xxd: 2:8.2.3995-1ubuntu2.37
+  ubuntu_22_04/xxd: 2:8.2.3995-1ubuntu2.38
   ubuntu_22_04/zlib1g: 1:1.2.11.dfsg-2ubuntu9.2
 camptocamp/geomapfish:latest:
   ubuntu_22_04/adduser: 3.118ubuntu5
@@ -3072,7 +3072,7 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/bsdutils: 1:2.37.2-4ubuntu3.6
   ubuntu_22_04/ca-certificates: 20261130ubuntu0.22.04.1
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/cython3: 0.29.28-1ubuntu3
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/dbus: 1.12.20-2ubuntu4.3
@@ -3148,8 +3148,8 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/libcrypt1: 1:4.4.27-1
   ubuntu_22_04/libcryptsetup12: 2:2.4.3-1ubuntu1.3
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdatrie1: 0.2.13-2
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
@@ -3331,7 +3331,7 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/libxtst6: 2:1.2.3-1ubuntu0.22.04.1
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -3359,7 +3359,7 @@ camptocamp/geomapfish:latest:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pkgconfig: 1.5.5-1
@@ -3397,7 +3397,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/bsdutils: 1:2.37.2-4ubuntu3.6
   ubuntu_22_04/ca-certificates: 20261130ubuntu0.22.04.1
   ubuntu_22_04/coreutils: 8.32-4.1ubuntu1.4
-  ubuntu_22_04/curl: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/curl: 7.81.0-1ubuntu1.33
   ubuntu_22_04/cython3: 0.29.28-1ubuntu3
   ubuntu_22_04/dash: 0.5.11+git20210903+057cd650a4ed-3build1
   ubuntu_22_04/dbus: 1.12.20-2ubuntu4.3
@@ -3473,8 +3473,8 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/libcrypt1: 1:4.4.27-1
   ubuntu_22_04/libcryptsetup12: 2:2.4.3-1ubuntu1.3
   ubuntu_22_04/libcups2: 2.4.1op1-1ubuntu4.24
-  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.32
-  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.32
+  ubuntu_22_04/libcurl3-gnutls: 7.81.0-1ubuntu1.33
+  ubuntu_22_04/libcurl4: 7.81.0-1ubuntu1.33
   ubuntu_22_04/libdatrie1: 0.2.13-2
   ubuntu_22_04/libdb5.3: 5.3.28+dfsg1-0.8ubuntu3
   ubuntu_22_04/libdbus-1-3: 1.12.20-2ubuntu4.3
@@ -3656,7 +3656,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/libxtst6: 2:1.2.3-1ubuntu0.22.04.1
   ubuntu_22_04/libxxhash0: 0.8.1-1
   ubuntu_22_04/libzstd1: 1.4.8+dfsg-3build1
-  ubuntu_22_04/linux-libc-dev: 5.15.0-208.218
+  ubuntu_22_04/linux-libc-dev: 5.15.0-217.227
   ubuntu_22_04/login: 1:4.8.1-2ubuntu2.3
   ubuntu_22_04/logsave: 1.46.5-2ubuntu1.2
   ubuntu_22_04/lsb-base: 11.1.0ubuntu4
@@ -3684,7 +3684,7 @@ camptocamp/geomapfishapp-geoportal:latest:
   ubuntu_22_04/python3-lib2to3: 3.10.8-1~22.04
   ubuntu_22_04/python3-minimal: 3.10.6-1~22.04.1
   ubuntu_22_04/python3-numpy: 1:1.21.5-1ubuntu22.04.1
-  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.7
+  ubuntu_22_04/python3-pil: 9.0.1-1ubuntu0.8
   ubuntu_22_04/python3-pip: 22.0.2+dfsg-1ubuntu0.7
   ubuntu_22_04/python3-pkg-resources: 59.6.0-1.2ubuntu0.22.04.4
   ubuntu_22_04/python3-pkgconfig: 1.5.5-1
