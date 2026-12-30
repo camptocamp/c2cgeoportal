@@ -96,7 +96,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Origin": self.ORIGIN2,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Access-Control-Allow-Credentials": "true",
         }
 
@@ -139,7 +139,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
@@ -152,7 +152,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
@@ -182,7 +182,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Credentials": "true",
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
@@ -212,7 +212,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
             "Access-Control-Allow-Headers": "X-Foo, X-Bar",
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 
@@ -230,7 +230,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Allow": CORS_METHODS,
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
@@ -243,7 +243,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Allow": CORS_METHODS,
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
@@ -276,7 +276,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Origin": self.ORIGIN1,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Access-Control-Allow-Credentials": "true",
         }
 
@@ -290,7 +290,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
         }
 
         # 7. If the resource supports credentials add a single
@@ -310,7 +310,7 @@ class TestSetCorsHeaders(TestCase):
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Max-Age": self.MAX_AGE,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            "Access-Control-Expose-Headers": "Allow",
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
             "Cache-Control": "max-age=" + self.MAX_AGE,
         }
 

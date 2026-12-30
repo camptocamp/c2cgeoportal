@@ -296,7 +296,7 @@ class TestLoginView(TestCase):
 
         request.path = "/for_test"
         response = login.loginform403()
-        assert response["login_params"] == {"came_from": "/for_test?"}
+        assert response["login_params"] == {"came_from": "/for_test"}
 
         request.path = "/for_test"
         request.GET = {"test": "123"}
@@ -377,6 +377,414 @@ class TestLoginView(TestCase):
             request.response.headers["Vary"]
             == "Origin, Access-Control-Request-Headers, Cookie, Authorization"
         )
+
+    def test_loginform403_oidc(self) -> None:
+        import urllib.parse
+
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.user = None
+        request.path = "/for_test"
+        request.headers["Accept"] = "text/html,application/xhtml+xml"
+        request.route_url = lambda name, **kwargs: (
+            f"/{name}?{urllib.parse.urlencode(kwargs.get('_query', {}))}"
+        )
+
+        response = Login(request).loginform403()
+
+        assert response.status_int == 302
+        assert response.headers["Location"] == "/oidc_login?came_from=%2Ffor_test"
+
+        # A form navigation POST has an Origin header but must still be redirected to the login
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Sec-Fetch-Mode"] = "navigate"
+        request.headers["Accept"] = "text/html,application/xhtml+xml"
+        response = Login(request).loginform403()
+        assert response.status_int == 302
+        assert "Sec-Fetch-Mode" in response.headers["Vary"]
+
+        # A form navigation POST without the Fetch Metadata request headers, that still sends
+        # an Origin header, a form content type and accepts text/html, must be redirected
+        del request.headers["Sec-Fetch-Mode"]
+        request.method = "POST"
+        request.headers["Content-Type"] = "application/x-www-form-urlencoded"
+        response = Login(request).loginform403()
+        assert response.status_int == 302
+
+        # A form with enctype=text/plain is also a form navigation
+        request.headers["Content-Type"] = "text/plain"
+        response = Login(request).loginform403()
+        assert response.status_int == 302
+
+        # A cross-origin JSON POST accepting text/html is a fetch request and not a form
+        request.headers["Content-Type"] = "application/json"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # text/plain+json is not the text/plain form encoding
+        request.headers["Content-Type"] = "text/plain+json"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # A fetch request with a string body sends text/plain with a charset parameter
+        request.headers["Content-Type"] = "text/plain;charset=UTF-8"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # The HTML form encoding is the bare text/plain media type
+        request.headers["Content-Type"] = "text/plain"
+        response = Login(request).loginform403()
+        assert response.status_int == 302
+
+        # A fetch request with a URLSearchParams body sends URL-encoded with a charset
+        request.headers["Content-Type"] = "application/x-www-form-urlencoded;charset=UTF-8"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # A multipart form navigation keeps its boundary parameter
+        request.headers["Content-Type"] = "multipart/form-data; boundary=----WebKitFormBoundary"
+        response = Login(request).loginform403()
+        assert response.status_int == 302
+
+        # A cross-origin GET without the Fetch Metadata request headers is a fetch request
+        request.method = "GET"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # A request that explicitly rejects text/html with the quality value q=0 is a fetch
+        # request and not a navigation, even without an Origin header
+        del request.headers["Origin"]
+        request.headers["Accept"] = "application/json, text/html;q=0"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # A request that accepts text/html with a non-zero quality value is still a navigation
+        request.headers["Accept"] = "application/json, text/html;q=0.5"
+        response = Login(request).loginform403()
+        assert response.status_int == 302
+
+    def test_loginform403_oidc_cors(self) -> None:
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.user = None
+        request.path = "/for_test"
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Sec-Fetch-Mode"] = "cors"
+
+        response = Login(request).loginform403()
+
+        assert response.status_int == 401
+        assert response.headers["Access-Control-Allow-Origin"] == "https://example.com"
+        assert response.headers["Access-Control-Allow-Credentials"] == "true"
+        assert response.headers["WWW-Authenticate"] == "Bearer"
+        assert "Sec-Fetch-Mode" in response.headers["Vary"]
+        assert "Referer" in response.headers["Vary"]
+
+        # An XMLHttpRequest without the Fetch Metadata request headers is also a 401
+        del request.headers["Sec-Fetch-Mode"]
+        request.headers["X-Requested-With"] = "XMLHttpRequest"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+        # A fetch request without the Fetch Metadata and without X-Requested-With is also a 401
+        del request.headers["X-Requested-With"]
+        request.headers["Accept"] = "application/json"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+    def test_loginform403_oidc_bearer_client(self) -> None:
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.user = None
+        request.path = "/for_test"
+        # A native client like QGIS, without Origin nor Fetch Metadata headers
+        request.headers["Authorization"] = "Bearer rejected_token"
+        request.headers["Accept"] = "*/*"
+
+        response = Login(request).loginform403()
+
+        assert response.status_int == 401
+        # The invalid_token challenge is only added when the token was effectively rejected by
+        # the user resolution, the forbidden view cannot distinguish it from an invalid referrer
+        assert response.headers["WWW-Authenticate"] == "Bearer"
+
+        # The authentication scheme is case-insensitive
+        request.headers["Authorization"] = "bearer lowercase_scheme"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+
+    def test_loginform403_legacy_webview(self) -> None:
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.user = None
+        request.path = "/for_test"
+        # Android WebViews add their package name to the X-Requested-With header of the
+        # ordinary navigations, they must be redirected to the login and not answer a 401
+        request.headers["X-Requested-With"] = "org.example.app"
+        request.headers["Accept"] = "text/html,application/xhtml+xml"
+
+        response = Login(request).loginform403()
+
+        assert response.status_int == 302
+
+    def test_loginform403_cross_origin_html_fetch(self) -> None:
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.user = None
+        request.path = "/for_test"
+        # A fetch request with an Origin header is never a link navigation, even when it
+        # accepts text/html and doesn't send the Fetch Metadata request headers
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Accept"] = "text/html"
+
+        response = Login(request).loginform403()
+
+        assert response.status_int == 401
+
+    def test_loginform403_authenticated_lookup_unauthorized(self) -> None:
+        from unittest.mock import PropertyMock, patch
+
+        from pyramid.httpexceptions import HTTPUnauthorized
+
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        request.headers["Origin"] = "https://example.com"
+
+        # The lookup of the authenticated user id resolves the user through the groups finder,
+        # a rejected Bearer token raises here, the exception view must answer it with the
+        # CORS headers and not let it escape
+        rejected = HTTPUnauthorized(
+            "See server logs for details",
+            headers=[("WWW-Authenticate", 'Bearer error="invalid_token"')],
+        )
+        with patch.object(
+            type(request), "authenticated_userid", new_callable=PropertyMock, side_effect=rejected
+        ):
+            response = Login(request).loginform403()
+
+        assert response.status_int == 401
+        assert response.headers["Access-Control-Allow-Origin"] == "https://example.com"
+        assert response.headers["WWW-Authenticate"] == 'Bearer error="invalid_token"'
+        assert "Referer" in response.headers["Vary"]
+
+    def test_loginform403_user_unauthorized(self) -> None:
+        from unittest.mock import PropertyMock, patch
+
+        from pyramid.httpexceptions import HTTPUnauthorized
+
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Authorization"] = "Bearer rejected_token"
+
+        rejected = HTTPUnauthorized(
+            "See server logs for details",
+            headers=[("WWW-Authenticate", 'Bearer error="invalid_token"')],
+        )
+        with patch.object(
+            type(request), "user", new_callable=PropertyMock, side_effect=rejected
+        ) as mock_user:
+            response = Login(request).loginform403()
+            mock_user.assert_called_once()
+
+        # The invalid Bearer token 401 is returned with its challenge and the error headers
+        # instead of escaping this exception view
+        assert response.status_int == 401
+        assert response.headers["WWW-Authenticate"] == 'Bearer error="invalid_token"'
+        assert response.headers["Access-Control-Allow-Origin"] == "https://example.com"
+        assert "Sec-Fetch-Mode" in response.headers["Vary"]
+
+    def test_loginform403_basic_auth(self) -> None:
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.static import User
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj()
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        # The unauthenticated user id of the Basic authentication is set even with a rejected
+        # password, the user must not be resolved in this case, the login form must be shown
+        request.user = DBSession.query(User).filter_by(username="__test_user1").one()
+        request.headers["Origin"] = "https://example.com"
+
+        response = Login(request).loginform403()
+
+        # No OpenID Connect, the default login form is returned
+        assert isinstance(response, dict)
+        assert response["login_params"] == {"came_from": "/for_test"}
+
+    def test_loginform403_bearer_user(self) -> None:
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.static import User
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        request.user = DBSession.query(User).filter_by(username="__test_user1").one()
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Sec-Fetch-Mode"] = "cors"
+        request.headers["Authorization"] = "Bearer some_token"
+
+        response = Login(request).loginform403()
+
+        # A user identified by its Bearer token without the permission gets a 403,
+        # a 401 would incorrectly ask the client to authenticate again
+        assert response.status_int == 403
+        assert response.headers["Access-Control-Allow-Origin"] == "https://example.com"
+
+    def test_loginform403_basic_rejected(self) -> None:
+        from c2cgeoportal_commons.models import DBSession
+        from c2cgeoportal_commons.models.static import User
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "basicauth": "True",
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        # The unauthenticated user id of the Basic authentication is set even with a rejected
+        # password, the request must not be classified as an identified user
+        request.user = DBSession.query(User).filter_by(username="__test_user1").one()
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Authorization"] = "Basic dGVzdA=="
+        request.headers["Accept"] = "*/*"
+
+        response = Login(request).loginform403()
+
+        # An authentication failure answer a 401, not a 403 nor the login form, with a Basic
+        # challenge as the client used the Basic scheme
+        assert response.status_int == 401
+        assert response.headers["WWW-Authenticate"] == 'Basic realm="Access to the application"'
+
+        # Without the Basic scheme enabled, no credentials prompt is triggered
+        request.registry.settings["basicauth"] = "False"
+        response = Login(request).loginform403()
+        assert response.status_int == 401
+        assert response.headers["WWW-Authenticate"] == "Bearer"
+
+    def test_loginform403_insufficient_scope_dispatch(self) -> None:
+        from pyramid.httpexceptions import HTTPForbidden
+
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        request.headers["Origin"] = "https://example.com"
+        request.headers["Authorization"] = "Bearer token_without_scope"
+        # The user resolution already cached no user and raised this forbidden exception
+        request.user = None
+        request.exception = HTTPForbidden(
+            "See server logs for details",
+            headers=[("WWW-Authenticate", 'Bearer error="insufficient_scope"')],
+        )
+
+        response = Login(request).loginform403()
+
+        # The 403 status and its challenge are preserved
+        assert response.status_int == 403
+        assert response.headers["WWW-Authenticate"] == 'Bearer error="insufficient_scope"'
+        assert response.headers["Access-Control-Allow-Origin"] == "https://example.com"
+
+    def test_loginform403_authenticated(self) -> None:
+        from unittest.mock import PropertyMock, patch
+
+        from c2cgeoportal_geoportal.views.login import Login
+
+        request = self._create_request_obj(
+            additional_settings={
+                "authentication": {"openid_connect": {"enabled": True}},
+                "headers": {"error": {"access_control_allow_origin": ["https://example.com"]}},
+            }
+        )
+        request.get_organization_role = lambda role_type: role_type
+        request.is_valid_referer = True
+        request.path = "/for_test"
+        request.headers["Origin"] = "https://example.com"
+
+        with patch.object(type(request), "authenticated_userid", new_callable=PropertyMock) as mock_userid:
+            mock_userid.return_value = "__test_user1"
+            response = Login(request).loginform403()
+
+        assert response.status_int == 403
+        assert response.headers["Access-Control-Allow-Origin"] == "https://example.com"
+        assert response.headers["Access-Control-Allow-Credentials"] == "true"
 
     def test_intranet(self) -> None:
         from c2cgeoportal_geoportal.views.login import Login

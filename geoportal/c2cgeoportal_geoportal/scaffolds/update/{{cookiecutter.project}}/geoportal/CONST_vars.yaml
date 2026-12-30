@@ -1208,7 +1208,13 @@ vars:
     profile: *header
     raster: *header
     vector_tiles: *header
-    error: *header
+    error:
+      <<: *header
+      # Echo the allowed origins (with credentials) also on error responses, otherwise the
+      # client can't read the 4xx/5xx error responses of its CORS requests
+      access_control_allow_origin:
+        - '{VISIBLE_WEB_PROTOCOL}://{VISIBLE_WEB_HOST}'
+        - '*'
     feedback: *header
     altcha: *header
     themes: &auth_header

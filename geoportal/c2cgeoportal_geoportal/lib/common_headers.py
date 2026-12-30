@@ -89,8 +89,9 @@ def _set_cors_headers(
         {
             "Access-Control-Allow-Origin": origin,
             "Access-Control-Allow-Methods": CORS_METHODS,
-            # To let the client read the Allow header of the responses to OPTIONS requests
-            "Access-Control-Expose-Headers": "Allow",
+            # To let the client read the Allow header of the responses to OPTIONS requests,
+            # and the WWW-Authenticate challenge of the 401 responses
+            "Access-Control-Expose-Headers": "Allow, WWW-Authenticate",
         },
     )
 
