@@ -1,3 +1,7 @@
+##### 2.8.1.457
+
+- Update used ngeo [c2cgeoportal#14037](https://github.com/camptocamp/c2cgeoportal/pull/14037)
+
 ##### 2.8.1.456
 
 - Audit Dpkg 2.8 [c2cgeoportal#14032](https://github.com/camptocamp/c2cgeoportal/pull/14032)
