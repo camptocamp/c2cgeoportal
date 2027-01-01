@@ -171,13 +171,13 @@
     {
       matchBaseBranches: ['2.7'],
       matchFileNames: ['Pipfile'],
-      constraints: {python: '3.10'},
+      constraints: {python: '3.15'},
       constraintsFiltering: 'strict',
     },
     {
       matchBaseBranches: ['2.7'],
       matchFileNames: ['doc/Pipfile'],
-      constraints: {python: '3.8'},
+      constraints: {python: '3.15'},
       constraintsFiltering: 'strict',
     },
     /**
@@ -255,7 +255,7 @@
       matchBaseBranches: ['2.8'],
       matchFileNames: ['pyproject.toml'],
       constraints: {
-        python: '3.9',
+        python: '3.15',
       },
       constraintsFiltering: 'strict',
       force: {
