@@ -167,17 +167,30 @@
       groupName: null,
       skipArtifactsUpdate: true,
     },
+    /**
+     * Since Renovate 45.x, the `renovate-config` manager proposes updating every `constraints` value
+     * of this file whose name is a known tool, including the branch-specific values of the rules
+     * below (pull request #14041 bumped them all to 3.15). They are not tool versions to keep up to
+     * date: they pin the Python runtime of the old branches (2.7 and 2.8) so that the strict
+     * constraint filtering never proposes dependencies incompatible with those environments, so
+     * disable these updates.
+     */
+    {
+      matchManagers: ['renovate-config'],
+      matchDepTypes: ['tool-constraint'],
+      enabled: false,
+    },
     /** Don't propose Pipfile updates that require a newer Python than branch 2.7 uses */
     {
       matchBaseBranches: ['2.7'],
       matchFileNames: ['Pipfile'],
-      constraints: {python: '3.15'},
+      constraints: {python: '3.10'},
       constraintsFiltering: 'strict',
     },
     {
       matchBaseBranches: ['2.7'],
       matchFileNames: ['doc/Pipfile'],
-      constraints: {python: '3.15'},
+      constraints: {python: '3.8'},
       constraintsFiltering: 'strict',
     },
     /**
@@ -255,7 +268,7 @@
       matchBaseBranches: ['2.8'],
       matchFileNames: ['pyproject.toml'],
       constraints: {
-        python: '3.15',
+        python: '3.9',
       },
       constraintsFiltering: 'strict',
       force: {
