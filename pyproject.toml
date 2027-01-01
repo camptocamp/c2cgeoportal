@@ -82,7 +82,7 @@ certifi = "2026.11.20"
 cryptography = "51.0.1"
 cryptojwt = "1.11.0"
 setuptools = "78.1.1"
-urllib3 = "2.8.0"
+urllib3 = "2.8.1"
 azure-core = "1.38.2"
 pillow = "12.3.0"
 pyjwt = "2.15.1"
@@ -118,7 +118,7 @@ responses = "0.25.8"
 waitress = "3.0.2"
 # Used on upgrade
 pre-commit = "4.6.2"
-prek = "0.6.1"
+prek = "0.6.2"
 # To be able to upgrade project from version <= 2.8
 # c2cciutils < 1.5.18 depends on markdown-table, removed from PyPI
 c2cciutils = { version = "1.5.19", extras = ["checks"] }
