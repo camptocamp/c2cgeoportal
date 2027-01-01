@@ -11,13 +11,13 @@ touch "${HOME}/workspace/testgeomapfishapp/qgisserver/project.qgz.raster"
 cp ci/empty.qgs "${HOME}/workspace/testgeomapfishapp/qgisserver/project.qgs"
 touch "${HOME}/workspace/testgeomapfishapp/qgisserver/project.qgs.raster"
 cp ci/tileindex/* "${HOME}/workspace/testgeomapfishapp/mapserver/"
-cp -r ci/test-app-db "${HOME}/workspace/testgeomapfishapp/ci/"
-cp -r ci/test-external-db "${HOME}/workspace/testgeomapfishapp/ci/"
+cp -R ci/test-app-db "${HOME}/workspace/testgeomapfishapp/ci/"
+cp -R ci/test-external-db "${HOME}/workspace/testgeomapfishapp/ci/"
 
 cd "${HOME}/workspace/testgeomapfishapp/"
 
 folder=geoportal/interfaces
-cp -r CONST_create_template/${folder} ${folder}
+cp -R CONST_create_template/${folder} ${folder}
 file=tests/test_testapp.py
 cp CONST_create_template/${file} ${file}
 
