@@ -40,7 +40,7 @@ jobs:
 
       # `tag-publish` comes from the `.github/publish` uv project of the checked out branch, with
       # its dependencies fully locked, instead of the `ci/requirements.txt` of that branch.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: latest-known
           cache-python: true

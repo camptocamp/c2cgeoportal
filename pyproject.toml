@@ -29,9 +29,9 @@ runtime-evaluated-base-classes = ["c2cgeoportal_commons.models.Base"]
 [tool.poetry.dependencies]
 python = ">=3.14,<4"
 alembic = "1.20.1" # geoportal
-altcha = "2.5.0" # geoportal
+altcha = "2.6.0" # geoportal
 "c2c.template" = "2.6.1" # geoportal
-c2cgeoform = "2.6.2" # commons
+c2cgeoform = "2.7.0" # commons
 colander = "2.0" # commons, admin
 ColanderAlchemy = "0.3.4" # commons
 cookiecutter = "2.7.1" # geoportal
@@ -47,10 +47,10 @@ Mako = "1.4.3" # geoportal
 OWSLib = "0.36.0" # geoportal
 papyrus = "2.6.2" # commons, geoportal
 passwordgenerator = "1.5.1" # geoportal
-psycopg = { version = "3.3.9", extras = ["binary"] } # geoportal
-pycryptodome = "4.6.0" # geoportal
+psycopg = { version = "3.3.11", extras = ["binary"] } # geoportal
+pycryptodome = "4.8.0" # geoportal
 pyproj = "3.8.0" # admin, other?
-pyotp = "2.12.1" # geoportal
+pyotp = "2.12.5" # geoportal
 pyramid = "2.1" # geoportal
 pyramid_debugtoolbar = "4.13" # geoportal
 pyramid-jinja2 = "2.11" # admin
@@ -61,9 +61,9 @@ python-dateutil = "2.9.0.post0" # geoportal
 PyYAML = "6.0.1" # geoportal
 rasterio = "1.5.2" # geoportal raster
 requests = "2.34.2" # geoportal
-redis = "8.2.0" # geoportal cache
+redis = "8.2.1" # geoportal cache
 Shapely = "2.2.0" # geoportal
-SQLAlchemy = "2.1.9"
+SQLAlchemy = "2.1.10"
 transaction = "5.1" # commons, geoportal
 translationstring = "1.4" # admin
 "zope.event" = "6.2" # commons, geoportal
@@ -86,7 +86,7 @@ setuptools = "80.10.2"
 pylint = "4.1.5"
 
 [tool.poetry.group.dev.dependencies]
-applications-download = "1.7.0" # Download applications in the tools Docker image
+applications-download = "1.8.2" # Download applications in the tools Docker image
 Babel = "2.19.0" # i18n
 beautifulsoup4 = "4.15.0" # admin tests
 Jinja2 = "3.1.6" # c2c.template
@@ -97,19 +97,19 @@ pykwalify = "1.8.0" # Validate config
 pytest = "9.2.0" # tests
 pytest-asyncio = "1.5.0" # tests
 WebTest = "3.0.7" # admin tests
-types-pytz = "2026.6.0.20261122"
-types-pyyaml = "6.0.12.20261122"
-types-python-dateutil = "2.9.0.20261122"
+types-pytz = "2026.6.0.20261223"
+types-pyyaml = "6.0.12.20261226"
+types-python-dateutil = "2.9.0.20261223"
 types-requests = "2.*"
-types-setuptools = "84.2.0.20261122"
+types-setuptools = "84.2.0.20261204"
 mappyfile = "1.2.0"
-mapbox-vector-tile = "2.2.0"
+mapbox-vector-tile = "2.3.0"
 responses = "0.26.3"
 waitress = "3.0.2"
-boto3 = "1.44.12"
+boto3 = "1.45.8"
 # Used on upgrade
 pre-commit = "4.7.0"
-prek = "0.5.11"
+prek = "0.6.2"
 
 [project]
 name = "c2cgeoportal"

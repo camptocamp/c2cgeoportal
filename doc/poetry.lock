@@ -3059,27 +3059,27 @@ files = [
 
 [[package]]
 name = "myst-parser"
-version = "5.2.0"
+version = "5.2.1"
 description = "An extended [CommonMark](https://spec.commonmark.org/) compliant parser,"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "myst_parser-5.2.0-py3-none-any.whl", hash = "sha256:517c91da81e6898c6aaa223c236f384e6f5cc5d14ab7df38b11164862c1b6e1a"},
-    {file = "myst_parser-5.2.0.tar.gz", hash = "sha256:749cc02793f2be6b984b0b59b1fe33b6ed61d77644499b85db436d0d20117fa4"},
+    {file = "myst_parser-5.2.1-py3-none-any.whl", hash = "sha256:7fa3531303efc8f8818d0f9fddc3dc0b674979ecade48d7de4ff11e8390ea077"},
+    {file = "myst_parser-5.2.1.tar.gz", hash = "sha256:abafc07e5ed7f78f1fe4d47281bbae5a0fcce28adeb5ba751203a0f38214fc09"},
 ]
 
 [package.dependencies]
 docutils = ">=0.20,<0.24"
 jinja2 = "*"
-markdown-it-py = ">=4.2,<5.0"
-mdit-py-plugins = ">=0.7,<1.0"
+markdown-it-py = ">=4.4,<5.0"
+mdit-py-plugins = ">=0.8,<1.0"
 pyyaml = "*"
 sphinx = ">=8,<10"
 
 [package.extras]
 code-style = ["pre-commit (>=4.0,<5.0)"]
-linkify = ["linkify-it-py (>=2.0,<3.0)"]
+linkify = ["linkify-it-py (>=2.2.2,<3)"]
 rtd = ["ipython", "sphinx (>=8)", "sphinx-autodoc2 (>=0.5.0,<0.6.0)", "sphinx-book-theme (>=1.1,<2.0)", "sphinx-copybutton", "sphinx-design", "sphinx-pyscript", "sphinx-syntax-example (>=0.2.0,<0.3.0)", "sphinx-tippy (>=0.4.3)", "sphinx-togglebutton", "sphinxext-opengraph (>=0.13.0,<0.14.0)", "sphinxext-rediraffe (>=0.3.0,<0.4.0)"]
 testing = ["beautifulsoup4", "coverage[toml]", "defusedxml", "pygments (<2.22)", "pytest (>=9,<10)", "pytest-cov", "pytest-param-files (>=0.6.0,<0.7.0)", "pytest-regressions", "sphinx-pytest (>=0.3.0,<0.4.0)"]
 testing-docutils = ["pygments", "pytest (>=9,<10)", "pytest-param-files (>=0.6.0,<0.7.0)"]
@@ -4137,14 +4137,14 @@ yaml = ["pyyaml (>=6.0.1)"]
 
 [[package]]
 name = "pygments"
-version = "2.21.0"
+version = "2.21.1"
 description = "Pygments is a syntax highlighting package written in Python."
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"},
-    {file = "pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"},
+    {file = "pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"},
+    {file = "pygments-2.21.1.tar.gz", hash = "sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"},
 ]
 
 [package.extras]
@@ -5184,22 +5184,21 @@ urllib3 = "*"
 
 [[package]]
 name = "sphinx-substitution-extensions"
-version = "2026.10.9"
+version = "2026.12.12"
 description = "Extensions for Sphinx which allow for substitutions."
 optional = false
-python-versions = ">=3.11"
+python-versions = ">=3.13"
 groups = ["main"]
 files = [
-    {file = "sphinx_substitution_extensions-2026.10.9-py3-none-any.whl", hash = "sha256:e1b9365f462eaaaca50dd80f21504255345a08ce980a8b10c35be5afd972e73d"},
-    {file = "sphinx_substitution_extensions-2026.10.9.tar.gz", hash = "sha256:8778fbb7816199238a3cd2df3acb01e9d99f792a9c9d9456f03704e79285d5ad"},
+    {file = "sphinx_substitution_extensions-2026.12.12-py3-none-any.whl", hash = "sha256:472b2622a6268d198bf99e0284eb35e05595408ed2fb3311a28713bb1a159024"},
+    {file = "sphinx_substitution_extensions-2026.12.12.tar.gz", hash = "sha256:9c369bae7383edbc4a0de6da195e39961d5c7b025649302f69f517d21cca676e"},
 ]
 
 [package.dependencies]
-beartype = ">=0.23.0rc2"
+beartype = ">=0.23.0"
 docutils = ">=0.19"
 myst-parser = ">=4.0.0"
 sphinx = ">=8.1.0"
-typing-extensions = ">=4.6.0"
 
 [[package]]
 name = "sphinxcontrib-applehelp"
@@ -5517,14 +5516,14 @@ redis = ["redis"]
 
 [[package]]
 name = "tilecloud-chain"
-version = "2.0.3"
+version = "2.1.0"
 description = "Tools to generate tiles from WMS or Mapnik, to S3, Berkeley DB, MBTiles, or local filesystem in WMTS layout using Amazon cloud services."
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "tilecloud_chain-2.0.3-py3-none-any.whl", hash = "sha256:829da306d206b13bf1b96bf4c05ef48ead897dcebe784f6212d99ee56c518f4e"},
-    {file = "tilecloud_chain-2.0.3.tar.gz", hash = "sha256:210defe0662e1ef1051da3fe24c3ed11f1f68aa5d35d8e63a035be364f2d613c"},
+    {file = "tilecloud_chain-2.1.0-py3-none-any.whl", hash = "sha256:e0a068cd5a076d3ca32f1c248a8b4925dbbba7d729980dcc23b202c25d5a0d8b"},
+    {file = "tilecloud_chain-2.1.0.tar.gz", hash = "sha256:9ee1a018076a628d2abd24a555d503ff09a5934b3ba5d1c0f07be1cad7cb1dad"},
 ]
 
 [package.dependencies]
@@ -6543,4 +6542,4 @@ test = ["packaging", "zope.testing"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<4"
-content-hash = "d8664a8e0031abbabe06ad30e47bb34706392ff556f2099e4d44289284c96aac"
+content-hash = "6436a8ed2bb80cdb8b0782c8ce3d4f557cdfb0611f883dff1e5cd58fc69d4d3a"

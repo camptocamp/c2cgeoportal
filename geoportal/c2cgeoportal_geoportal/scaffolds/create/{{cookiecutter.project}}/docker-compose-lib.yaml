@@ -192,7 +192,7 @@ services:
       - redis_slave
 
   tilecloudchain:
-    image: &tilecloudchain-image ghcr.io/camptocamp/tilecloud-chain:2.0
+    image: &tilecloudchain-image ghcr.io/camptocamp/tilecloud-chain:2.1
     user: www-data
     restart: unless-stopped
     environment:
@@ -449,7 +449,7 @@ services:
     build: *geoportal-build
 
   front:
-    image: haproxy:3.4
+    image: haproxy:3.5
     restart: unless-stopped
     volumes:
       - ${FRONT_LOG_DIRECTORY}:/dev/log:rw
